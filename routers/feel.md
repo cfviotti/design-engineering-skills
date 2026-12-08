@@ -9,6 +9,7 @@ Routes motion and interaction work to Emil Kowalski's skills, then applies the h
 
 ## How to route
 
+0. If the user names skills, by bare name or in any spelling (`/{{PLUGIN}}:feel animate gestures`, `feel:animate`, `/{{PLUGIN}}:feel:animate`), use exactly those, in the order named, and skip the table: read each `{{V}}/emil/<name>/SKILL.md` in full. This is how several skills run in one message, since only one slash command is allowed per message. A named skill from the other router (`look:`, `feel:`) or `frame` is read from its own router's folder or run as its own skill. Then go to step 4.
 1. Match the request to rows in the table. Most tasks match one; a build that coordinates several elements may add `choreograph`.
 2. Read each matched `SKILL.md` in full and follow it. Links inside a skill are relative to its own folder.
 3. Emil's skills name each other (`animate`, `review-animations`). Each one lives at `{{V}}/emil/<name>/SKILL.md`; read it there. The same skills are installed manual-only as `{{PLUGIN}}:feel:<name>` for the user to call one directly.

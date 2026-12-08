@@ -9,6 +9,7 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 
 ## How to route
 
+0. If the user names skills, by bare name or in any spelling (`/{{PLUGIN}}:look better-ui variant`, `look:better-ui`, `/{{PLUGIN}}:look:better-ui`), use exactly those, in the order named, and skip the table: read each `{{V}}/krehel/<name>/SKILL.md` in full. This is how several skills run in one message, since only one slash command is allowed per message. A named skill from the other router (`look:`, `feel:`) or `frame` is read from its own router's folder or run as its own skill. Then go to step 4.
 1. Match the request to rows in the table. Most tasks match one or two; a review matches its review row only, because the review skill loads the domain skills itself.
 2. Read each matched `SKILL.md` in full and follow it. Links inside a skill are relative to its own folder.
 3. Krehel's skills name each other (`better-layout`, `better-writing`). Each one lives at `{{V}}/krehel/<name>/SKILL.md`; read it there. The same skills are installed manual-only as `{{PLUGIN}}:look:<name>` for the user to call one directly.
