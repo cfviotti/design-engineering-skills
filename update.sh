@@ -34,14 +34,6 @@ while read -r set repo commit notes; do
       cp "$TMP/$set/LICENSE" "$TMP/$set/ui-cheatsheet.md" "$TMP/$set/performance-cheatsheet.md" "$ROOT/vendor/emil/" ;;
     vercel)
       rsync -a --delete "$TMP/$set/skills/web-design-guidelines/" "$ROOT/vendor/vercel/web-design-guidelines/" ;;
-    uxcel|dembrandt)
-      # notes = "files: <upstream path> ..."; each path keeps its folder minus the top level (ux/, skills/)
-      rm -rf "$ROOT/vendor/$set"; mkdir -p "$ROOT/vendor/$set"
-      for f in ${notes#files: }; do
-        dest="$ROOT/vendor/$set/${f#*/}"; mkdir -p "$dest"
-        cp "$TMP/$set/$f/SKILL.md" "$dest/"
-      done
-      cp "$TMP/$set/LICENSE" "$ROOT/vendor/$set/LICENSE" ;;
     *) echo "unknown set $set" >&2; exit 1 ;;
   esac
   echo "$set $repo $head $notes" >> "$newlock"

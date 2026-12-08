@@ -2,5 +2,3 @@
 krehel https://github.com/jakubkrehel/skills 102958398bc713f27ac352d84c0d3efce0544e95 all skills
 emil https://github.com/emilkowalski/skills f2a50de0df80919bea4a498af1c7d2b38bce5ebf excluded: write-swift animate-expo ask-sonner pick-ui-library ask-emil
 vercel https://github.com/vercel-labs/agent-skills 5a37a6329fbad3666c3207392a6a7c0110e92efb skills/web-design-guidelines only
-uxcel https://github.com/Uxcel-Lab/product-skills 5007cd0241ccaa51ae2e4681f9618912dc10e239 files: ux/flows/error-recovery ux/flows/onboarding ux/screens/empty-states ux/screens/dashboard ux/screens/settings ux/components/tables ux/components/inputs-and-forms ux/audits/information-architecture
-dembrandt https://github.com/dembrandt/dembrandt-skills 6e0a27dc3ca9f5780adfc4b4e87e808bd60e32f1 files: skills/information-architecture skills/ui-context-and-scope skills/ui-density skills/operational-expert-tool-ui skills/notifications-and-recovery skills/user-flows-and-guided-paths

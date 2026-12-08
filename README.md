@@ -30,8 +30,7 @@ State (offsets, the sweep log, the last digest) lives in the git-ignored `.learn
 ## How it fits together
 
 - `vendor/` holds exact copies of the upstream skills, pinned in `vendor/VENDOR.lock`. They are never edited by hand and never installed as skills, so they cannot trigger on their own.
-- `patches/` changes the few vendor lines that contradict the house rules (dashes, title case, overflow masking, accessibility as blockers, disabled submit buttons). A patch that stops applying after an update fails the build loudly.
-- `parked/` holds work that is not built or installed (see its README).
+- `patches/` changes the few vendor lines that contradict the house rules (dashes, title case, overflow masking, accessibility as blockers). A patch that stops applying after an update fails the build loudly.
 - `routers/` holds the three router skills, `frame` (a house skill, not a router, with no house rules inlined since they cover UI) and `house-rules.md`, which is inlined into each router at build time, followed by a final check the agent runs before answering.
 - `learn/` holds the method, the candidate format, the inbox and the archive; `hooks/` and `tools/` run the capture.
 - `install.sh` builds `dist/` as the `design-eng` plugin (vendor copies with the patches applied, the routers, `frame`, the learn skills and each vendor skill on its own), registers `.claude-plugin/marketplace.json` as a local marketplace in Claude Code and Codex, installs the plugin in both, and adds the two learn hooks to `~/.claude/settings.json`. Claude Code reads `dist/` in place, so a rebuild shows at the next session or after `/reload-plugins`. Codex keeps a copy, which every install refreshes.
@@ -51,4 +50,4 @@ After `./update.sh`, read `git diff vendor/`, run `./install.sh`, then commit.
 
 ## Licenses
 
-Krehel's and Emil's skills are MIT (`vendor/krehel/LICENSE`, `vendor/emil/LICENSE`). Uxcel's and dembrandt's files are MIT (`vendor/uxcel/LICENSE`, `vendor/dembrandt/LICENSE`). Vercel's guidelines carry their own license in `vendor/vercel/`.
+Krehel's and Emil's skills are MIT (`vendor/krehel/LICENSE`, `vendor/emil/LICENSE`). Vercel's guidelines carry their own license in `vendor/vercel/`.
