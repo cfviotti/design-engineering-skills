@@ -11,7 +11,7 @@ Routes motion and interaction work to Emil Kowalski's skills, then applies the h
 
 1. Match the request to rows in the table. Most tasks match one; a build that coordinates several elements may add `choreograph`.
 2. Read each matched `SKILL.md` in full and follow it. Links inside a skill are relative to its own folder.
-3. Emil's skills name each other (`animate`, `review-animations`). Each one lives at `{{V}}/emil/<name>/SKILL.md`. Never look for them as installed skills.
+3. Emil's skills name each other (`animate`, `review-animations`). Each one lives at `{{V}}/emil/<name>/SKILL.md`; read it there. The same skills are installed manual-only as `{{PLUGIN}}:feel:<name>` for the user to call one directly.
 4. Apply the house rules over anything the vendor file says (his bounce of 0.1 to 0.3 becomes 0; his 0.95 to 0.98 press range becomes 0.97), then run the final check.
 
 | The request is about | Skill |

@@ -1,0 +1,11 @@
+{
+  "name": "design-engineering-skills",
+  "owner": { "name": "Caio Viotti" },
+  "plugins": [
+    {
+      "name": "design-eng",
+      "source": "./dist",
+      "description": "Caio's design-engineering skills: look, feel, audit, frame, each vendor skill on its own, and the learn review loop."
+    }
+  ]
+}

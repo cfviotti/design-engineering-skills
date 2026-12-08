@@ -11,7 +11,7 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 
 1. Match the request to rows in the table. Most tasks match one or two; a review matches its review row only, because the review skill loads the domain skills itself.
 2. Read each matched `SKILL.md` in full and follow it. Links inside a skill are relative to its own folder.
-3. Krehel's skills name each other (`better-layout`, `better-writing`). Each one lives at `{{V}}/krehel/<name>/SKILL.md`. Never look for them as installed skills.
+3. Krehel's skills name each other (`better-layout`, `better-writing`). Each one lives at `{{V}}/krehel/<name>/SKILL.md`; read it there. The same skills are installed manual-only as `{{PLUGIN}}:look:<name>` for the user to call one directly.
 4. Apply the house rules over anything the vendor file says, then run the final check.
 
 | The request is about | Skill |
@@ -26,10 +26,9 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 | Stress test with worst-case data | `{{V}}/krehel/break/SKILL.md`, adding the scenarios in `{{V}}/emil/break-ui/SKILL.md` |
 | Every state of one component on a throwaway page | `{{V}}/krehel/state-machine/SKILL.md` |
 | Several variants of a component to compare and pick | `{{V}}/krehel/variant/SKILL.md` |
-{{UX_ROWS}}
 Run only when the user names them: `afk`, `upskill`, `build-design`, `explain-interface`, `better-accessibility` (same folder pattern).
 
-A new feature, flow, screen or page gets a frame first: run `frame` before routing here (it sizes itself and skips small changes).
+A new feature, flow, screen or page gets a frame first: run `{{PLUGIN}}:frame` before routing here (it sizes itself and skips small changes).
 
 Animation, transitions, gestures and interaction feel are not routed here. If the task needs them, apply the motion house rules and tell the user that `feel` owns the details.
 
