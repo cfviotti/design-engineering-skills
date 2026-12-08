@@ -41,7 +41,7 @@ BUILD="$ROOT/.dist.tmp"
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
 cp -R "$ROOT/vendor" "$BUILD/vendor"
-cp -R "$ROOT/house" "$BUILD/house"
+[ -d "$ROOT/house" ] && cp -R "$ROOT/house" "$BUILD/house"
 
 # Patches fail loudly: one that no longer applies stops the build and nothing changes.
 cd "$ROOT"

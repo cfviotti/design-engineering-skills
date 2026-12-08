@@ -29,7 +29,7 @@ These rules settle every clash between the vendor skills. When a vendor file say
 ### Forms and actions
 
 - The main button stays enabled. Validate when the user submits (or presses Continue in a step), show each error under its field and focus the first one; after that, recheck a field as it is edited.
-- Disable a control only when the action is impossible, and show why. An unavailable action is never hidden: it stays visible and disabled with a tooltip giving the reason, or stays enabled and shows the backend's reason.
+- Disable a control only when the action is impossible, and show why.
 - Confirm only what cannot be undone; offer undo for the rest.
 
 ### Layout and overflow
@@ -73,6 +73,6 @@ Run this on your output and on any copy or code you wrote. Fix what fails, silen
 3. No `overflow-x-hidden` added to hide overflow.
 4. Spring bounce 0; press scale 0.97 at 160ms; no animation on high-frequency or keyboard surfaces; reduced motion respected.
 5. Accessibility items appear as notes, not blockers, and no bespoke ARIA was added unasked.
-6. Main buttons enabled with validation on submit; no unavailable action hidden.
+6. Main buttons enabled with validation on submit.
 7. The project's own components and tokens were used where they exist.
 8. Review output: evidence for every finding, at most 15.

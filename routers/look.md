@@ -1,6 +1,6 @@
 ---
 name: look
-description: Visual design and UX for interfaces, from Jakub Krehel's skills under house rules. Layout, spacing, grouping, hierarchy, typography, color and tokens, surfaces, radius, shadows, icons, interface copy, user flows, edge cases with worst-case data, component states, design variants, and ranked design reviews of a screen, a flow or a diff. Use when building or changing UI and the question is how it should look, read or be structured, or when asked to review a design. Motion goes to feel; a guidelines checklist goes to audit.
+description: Visual design and UX for interfaces, from Jakub Krehel's skills under house rules. Layout, spacing, grouping, hierarchy, typography, color and tokens, surfaces, radius, shadows, icons, interface copy, edge cases with worst-case data, component states, design variants, and ranked design reviews of a screen, a flow or a diff. Use when building or changing UI and the question is how it should look, read or be structured, or when asked to review a design. Motion goes to feel; a guidelines checklist goes to audit.
 {{CLAUDE_INVOCATION}}---
 
 # look
