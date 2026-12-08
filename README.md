@@ -1,12 +1,13 @@
 # design-engineering-skills
 
-Caio's design-engineering setup for Claude Code and Codex: three design skills (each a router over one author's skills, all bound by one set of house rules), his two reviewed profiles, and a learning loop that captures his corrections without enforcing them until he approves them.
+Caio's design-engineering setup for Claude Code and Codex: three design skills (each a router over one author's skills, all bound by one set of house rules), a problem-framing skill that runs before them, his two reviewed profiles, and a learning loop that captures his corrections without enforcing them until he approves them.
 
 | Skill | What it covers | Built from |
 | --- | --- | --- |
 | `look` | Layout, type, color, surfaces, copy, edge cases, states, variants, design reviews | Jakub Krehel's skills |
 | `feel` | Animation, transitions, gestures, press and hover feel, jank, layout shift | Emil Kowalski's skills |
 | `audit` | A checklist pass against the Web Interface Guidelines, reported as `file:line` | Vercel's web-design-guidelines |
+| `frame` | Before a new feature or flow: who it is for, the job, tagged evidence, today, company effect, one signal and one guardrail, then directions | House skill; sources listed at its end |
 
 | `learn-taste` | Review captured UI and UX corrections into the design profile (manual only) | Adapted from Emil Kowalski's learn-taste |
 | `learn-standards` | Review captured engineering corrections into the engineering profile (manual only) | Same loop, engineering lens |
@@ -29,15 +30,15 @@ State (offsets, the sweep log, the last digest) lives in the git-ignored `.learn
 - `vendor/` holds exact copies of the upstream skills, pinned in `vendor/VENDOR.lock`. They are never edited by hand and never installed as skills, so they cannot trigger on their own.
 - `patches/` changes the few vendor lines that contradict the house rules (dashes, title case, overflow masking, accessibility as blockers, disabled submit buttons). A patch that stops applying after an update fails the build loudly.
 - `parked/` holds work that is not built or installed (see its README).
-- `routers/` holds the three router skills and `house-rules.md`, which is inlined into each router at build time, followed by a final check the agent runs before answering.
+- `routers/` holds the three router skills, `frame` (a house skill, not a router, with no house rules inlined since they cover UI) and `house-rules.md`, which is inlined into each router at build time, followed by a final check the agent runs before answering.
 - `learn/` holds the method, the candidate format, the inbox and the archive; `hooks/` and `tools/` run the capture.
-- `install.sh` builds `dist/` (vendor copies with the patches applied, plus the routers) and links `dist/look`, `dist/feel` and `dist/audit` (plus the two learn skills) into `~/.claude/skills` and `~/.agents/skills`, and adds the two learn hooks to `~/.claude/settings.json`.
+- `install.sh` builds `dist/` (vendor copies with the patches applied, plus the routers) and links `dist/look`, `dist/feel`, `dist/audit` and `dist/frame` (plus the two learn skills) into `~/.claude/skills` and `~/.agents/skills`, and adds the two learn hooks to `~/.claude/settings.json`.
 
 ## Commands
 
 ```bash
 ./install.sh            # rebuild and link, keeping the current mode
-./install.sh --auto     # agents may pick look, feel or audit on their own (default)
+./install.sh --auto     # agents may pick look, feel, audit or frame on their own (default)
 ./install.sh --manual   # they run only when called by name: /look in Claude Code, $look in Codex
 ./install.sh --check    # prove the patches still apply, without touching anything
 ./install.sh --uninstall  # removes the links and the learn hooks

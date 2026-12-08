@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Builds dist/ (vendor copies + house-rule patches + the three routers) and links
-# the routers into Claude Code and Codex.
+# Builds dist/ (vendor copies + house-rule patches + the routers and frame) and links
+# them into Claude Code and Codex.
 #   ./install.sh            rebuild with the current mode (auto by default)
-#   ./install.sh --auto     agents may pick look/feel/audit on their own
+#   ./install.sh --auto     agents may pick look/feel/audit/frame on their own
 #   ./install.sh --manual   they run only when called by name (/look, $look)
 #   ./install.sh --check    build into a temp folder only; proves the patches apply
 #   ./install.sh --uninstall  remove the links and the learn hooks (the repo stays)
-# look/feel/audit follow the mode; learn-taste and learn-standards are always manual-only.
+# look/feel/audit/frame follow the mode; learn-taste and learn-standards are always manual-only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-ROUTERS=(look feel audit)
+ROUTERS=(look feel audit frame)
 LEARN=(learn-taste learn-standards)
 ALL=("${ROUTERS[@]}" "${LEARN[@]}")
 SETTINGS="$HOME/.claude/settings.json"
@@ -93,6 +93,7 @@ blurbs = {
     "look": ("Look", "Layout, type, color, copy, UX and design reviews (Krehel)"),
     "feel": ("Feel", "Motion and interaction feel (Emil Kowalski)"),
     "audit": ("Audit", "Web Interface Guidelines checklist (Vercel)"),
+    "frame": ("Frame", "Problem framing before design: who, job, evidence, signal"),
     "learn-taste": ("Learn Taste", "Review captured design taste into the design profile"),
     "learn-standards": ("Learn Standards", "Review captured engineering standards into the engineering profile"),
 }
@@ -149,4 +150,4 @@ for t in "${TARGETS[@]}"; do
 done
 [ -f "$ROOT/.learn-state/offsets.json" ] || python3 "$ROOT/tools/digest.py" init
 hooks add
-echo "installed look, feel, audit ($MODE mode) and learn-taste, learn-standards (manual) for Claude Code and Codex; learn hooks in $SETTINGS"
+echo "installed look, feel, audit, frame ($MODE mode) and learn-taste, learn-standards (manual) for Claude Code and Codex; learn hooks in $SETTINGS"

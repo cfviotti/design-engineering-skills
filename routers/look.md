@@ -29,6 +29,8 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 {{UX_ROWS}}
 Run only when the user names them: `afk`, `upskill`, `build-design`, `explain-interface`, `better-accessibility` (same folder pattern).
 
+A new feature, flow, screen or page gets a frame first: run `frame` before routing here (it sizes itself and skips small changes).
+
 Animation, transitions, gestures and interaction feel are not routed here. If the task needs them, apply the motion house rules and tell the user that `feel` owns the details.
 
 {{HOUSE_RULES}}
