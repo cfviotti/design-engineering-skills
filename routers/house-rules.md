@@ -1,0 +1,78 @@
+## House rules
+
+These rules settle every clash between the vendor skills. When a vendor file says otherwise, the rule here wins. When the project's own CLAUDE.md, AGENTS.md or design system says otherwise, the project wins over both.
+
+### Precedence for anything not settled here
+
+1. The project's own rules and components.
+2. These house rules.
+3. The vendor rule with the stronger evidence: a measured value, a cited source or a platform behavior beats an opinion.
+4. For layout, type, color and copy, Krehel. For motion and feel, Emil. For a checklist audit, Vercel.
+
+### Copy
+
+- Buttons use APA title case ("Save as Draft"). Short modal titles and field labels use APA title case; at six or more words, or with sentence punctuation, they use sentence case ("Are you sure?"). Full sentences (helper text, empty states, toasts) use sentence case.
+- Rendered text and your own replies never contain an em dash or an en dash. Ranges read "2 to 5". Asides use a comma, a colon, parentheses or a new sentence.
+- Copy work combines Krehel's `better-writing` with the `ux-writing`, `easy-to-read` and `read-the-room` skills where they are installed. `easy-to-read` decides sentence shape.
+
+### Motion (owned by /feel)
+
+- Spring bounce is 0. No overshoot in product UI.
+- Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
+- A modal or popover enters from `scale(0.98)` to `scale(1)`, never from `scale(0)`.
+- Stagger 30 to 80ms between items, never equal delays for everything, no blur by default.
+- Exits: drawers and toasts leave the way they entered. Popovers and menus use a short fixed exit (about 150ms).
+- Menus and surfaces used many times a day, and anything triggered from the keyboard, do not animate.
+- `prefers-reduced-motion` is real: motion that ignores it is a HIGH finding, in every skill.
+- Krehel's `better-motion` is not routed. When a Krehel review reaches the motion domain, these rules and Emil's standards supply the values.
+
+### Forms and actions
+
+- The main button stays enabled. Validate when the user submits (or presses Continue in a step), show each error under its field and focus the first one; after that, recheck a field as it is edited.
+- Disable a control only when the action is impossible, and show why. An unavailable action is never hidden: it stays visible and disabled with a tooltip giving the reason, or stays enabled and shows the backend's reason.
+- Confirm only what cannot be undone; offer undo for the rest.
+
+### Layout and overflow
+
+- Fix overflow at its cause. Never mask it with `overflow-x-hidden` on a container.
+
+### Edge cases and states
+
+- Use realistic values or the real schema limits, never lorem ipsum. Krehel's `break` runs the stress test; it takes its scenario list from Emil's `break-ui` worst cases as well as its own.
+- Krehel's `state-machine` renders every state of one component.
+
+### Variants
+
+- Krehel's `variant` builds variants. They live on a separate, throwaway route or page, never in production code. Emil's `prototype` is not routed.
+
+### Reviews
+
+- Evidence only: every finding cites a file and line or a screenshot you actually took. At most 15 findings. A short review is a valid result.
+- Visual checking is each skill's call, or yours when the user asks to look. Do not force a screenshot pass on every task.
+
+### Accessibility
+
+- Accessibility findings are notes, never blockers, and never the reason to drop a design direction. `prefers-reduced-motion` is the exception above.
+- Accessible markup is welcome when it is cheap: the native element, the browser's focus ring, a component the project already has. Do not build bespoke ARIA layers or new accessibility abstractions unless asked.
+- Krehel's `better-accessibility` runs only when the user names it or asks for an accessibility review.
+
+### Manual-only skills
+
+Run these only when the user names them: Krehel `afk`, `upskill`, `build-design`, `explain-interface`, `better-accessibility`; Emil `learn-taste`.
+
+### Tools that install things
+
+- Ask before any skill installs a package or tool (Emil's `fix-layout-shift` wants `playwright-core` and `ffmpeg`). Say what it installs and why, then wait for a yes.
+
+## Final check before you answer
+
+Run this on your output and on any copy or code you wrote. Fix what fails, silently.
+
+1. No em dash or en dash anywhere in your reply or in rendered strings.
+2. Buttons in APA title case; sentence case only where the copy rule above says so.
+3. No `overflow-x-hidden` added to hide overflow.
+4. Spring bounce 0; press scale 0.97 at 160ms; no animation on high-frequency or keyboard surfaces; reduced motion respected.
+5. Accessibility items appear as notes, not blockers, and no bespoke ARIA was added unasked.
+6. Main buttons enabled with validation on submit; no unavailable action hidden.
+7. The project's own components and tokens were used where they exist.
+8. Review output: evidence for every finding, at most 15.

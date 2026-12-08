@@ -1,0 +1,36 @@
+House rules for Vercel's guidelines: APA title case instead of Chicago, and fix overflow at its cause
+instead of masking it with overflow-x-hidden. The pinned SHA-256 in SKILL.md describes the upstream file.
+
+diff -ruN a/vercel/web-design-guidelines/SKILL.md b/vercel/web-design-guidelines/SKILL.md
+--- a/vercel/web-design-guidelines/SKILL.md	2026-12-08 03:07:17
++++ b/vercel/web-design-guidelines/SKILL.md	2026-12-08 03:07:17
+@@ -28,6 +28,8 @@
+ 
+ SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
+ 
++This copy is patched by ~/Projects/design-skills (patches/03-vercel-house.patch), so its hash no longer matches the SHA-256 above, which describes the upstream file.
++
+ The file contains all the rules and output format instructions.
+ Where it says `$ARGUMENTS`, use the files or pattern the user asked to review.
+ 
+diff -ruN a/vercel/web-design-guidelines/references/command.md b/vercel/web-design-guidelines/references/command.md
+--- a/vercel/web-design-guidelines/references/command.md	2026-12-08 03:07:17
++++ b/vercel/web-design-guidelines/references/command.md	2026-12-08 03:07:17
+@@ -112,7 +112,7 @@
+ ### Safe Areas & Layout
+ 
+ - Full-bleed layouts need `env(safe-area-inset-*)` for notches
+-- Avoid unwanted scrollbars: `overflow-x-hidden` on containers, fix content overflow
++- Avoid unwanted scrollbars: find the element that overflows and fix it; never mask it with `overflow-x-hidden` on a container
+ - Flex/grid over JS measurement for layout
+ 
+ ### Dark Mode & Theming
+@@ -142,7 +142,7 @@
+ ### Content & Copy
+ 
+ - Active voice: "Install the CLI" not "The CLI will be installed"
+-- Title Case for headings/buttons (Chicago style)
++- APA title case for buttons, and for short headings and labels; sentence case at six or more words or with sentence punctuation
+ - Numerals for counts: "8 deployments" not "eight"
+ - Specific button labels: "Save API Key" not "Continue"
+ - Error messages include fix/next step, not just problem

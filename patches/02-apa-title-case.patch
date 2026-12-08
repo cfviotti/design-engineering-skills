@@ -1,0 +1,15 @@
+House rule: buttons use APA title case; short titles and labels too; sentence case at six or more words,
+with sentence punctuation, and for full sentences. Krehel defaulted to sentence case everywhere.
+
+diff -ruN a/krehel/better-writing/SKILL.md b/krehel/better-writing/SKILL.md
+--- a/krehel/better-writing/SKILL.md	2026-12-08 03:07:17
++++ b/krehel/better-writing/SKILL.md	2026-12-08 03:07:17
+@@ -64,7 +64,7 @@
+ 
+ ## One capitalization policy
+ 
+-Pick title case or sentence case per element type, then apply it to every instance of that type. Sentence case is the default where the project has no policy. "Save Changes" beside "Discard changes" reads as sloppiness.
++Pick a capitalization per element type, then apply it to every instance of that type. Where the project has no policy: buttons use APA title case ("Save as Draft", "Export Dataset"); modal titles and field labels use APA title case when short, and sentence case at six or more words or with sentence punctuation ("Are you sure?"); full sentences such as helper text, empty states and toasts use sentence case. "Save Changes" beside "Discard changes" reads as sloppiness.
+ 
+ ## Settings describe the ON state
+ 

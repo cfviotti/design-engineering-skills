@@ -1,0 +1,38 @@
+House rule: rendered text never uses em or en dashes.
+Krehel's typography skill recommends both; this swaps them for "to", commas, colons and parentheses.
+
+diff -ruN a/krehel/better-typography/SKILL.md b/krehel/better-typography/SKILL.md
+--- a/krehel/better-typography/SKILL.md	2026-12-08 03:07:17
++++ b/krehel/better-typography/SKILL.md	2026-12-08 03:07:17
+@@ -80,7 +80,7 @@
+ 
+ Store text in natural case and set case with `text-transform`, so a redesign never means rewriting copy.
+ 
+-Rendered text uses typographic characters, never their keyboard stand-ins. Curly quotes, en dashes, the ellipsis character and non-breaking spaces are in the [substitution table](wrapping-and-punctuation.md#smart-punctuation). Code keeps straight quotes.
++Rendered text uses typographic characters, never their keyboard stand-ins. Ranges read "2010 to 2020" and asides use a comma, colon or parentheses: em and en dashes never appear. Curly quotes, the ellipsis character and non-breaking spaces are in the [substitution table](wrapping-and-punctuation.md#smart-punctuation). Code keeps straight quotes.
+ 
+ ## Underlines from the font
+ 
+@@ -142,7 +142,7 @@
+ | `text-align: justify` in application UI | `text-align: start` |
+ | `-webkit-line-clamp` without `display: -webkit-box` | Add `display: -webkit-box` and `-webkit-box-orient: vertical` |
+ | A timer, counter, price or numeric column without `tabular-nums` | `font-variant-numeric: tabular-nums` |
+-| `...`, `--` or a hyphenated range in rendered strings | `…`, an em dash or an en dash |
++| `...`, `--` or a hyphenated range in rendered strings | `…`; a comma, colon or parentheses for an aside; "to" for a range |
+ | `text-decoration-skip-ink: none` | Remove it; set `text-underline-offset` or `from-font` instead |
+ | `<input>` with `text-sm` or `14px` and no mobile override | One of the **Inputs at 16px on mobile** fixes |
+ | `-webkit-font-smoothing` or `antialiased` inside a component | Move it to the root |
+diff -ruN a/krehel/better-typography/wrapping-and-punctuation.md b/krehel/better-typography/wrapping-and-punctuation.md
+--- a/krehel/better-typography/wrapping-and-punctuation.md	2026-12-08 03:07:17
++++ b/krehel/better-typography/wrapping-and-punctuation.md	2026-12-08 03:07:17
+@@ -11,8 +11,8 @@
+ | Instead of | Use |
+ | --- | --- |
+ | Straight quotes `"..."` | Curly quotes that curve around the text (keep straight quotes in code) |
+-| Hyphen in ranges | En dash: `2010–2020` |
+-| Two hyphens for an aside | Em dash character |
++| Hyphen in ranges | The word "to": `2010 to 2020` (house rule: no en dashes) |
++| Two hyphens for an aside | A comma, colon, parentheses or a new sentence (house rule: no em dashes) |
+ | Three periods `...` | The single ellipsis character `…` |
+ | Regular space in `10 km` | `&nbsp;` so the value never breaks apart |
+ | Uncontrolled word breaks | `&shy;` to mark where a word may break, or `hyphens: auto` with the correct `lang` |

@@ -1,0 +1,145 @@
+House rule: accessibility findings are notes, never blockers, and never a reason to drop a design direction.
+Fixes come from the platform or existing accessible components, never a bespoke ARIA layer.
+prefers-reduced-motion is the exception: it stays a HIGH trigger everywhere.
+better-accessibility loads only when the user names it or asks for an accessibility review.
+
+diff -ruN a/krehel/better-interface/SKILL.md b/krehel/better-interface/SKILL.md
+--- a/krehel/better-interface/SKILL.md	2026-12-08 03:07:17
++++ b/krehel/better-interface/SKILL.md	2026-12-08 03:07:17
+@@ -43,7 +43,7 @@
+ 
+ Load every owning skill below and complete each domain review before consolidation. Review in this order so foundational failures are not hidden by polish:
+ 
+-1. `better-accessibility`
++1. `better-accessibility`: load it only when the user named it or asked for an accessibility review. Otherwise mark the domain `Notes only`, check `prefers-reduced-motion` through `better-motion`, and list accessibility issues you noticed in passing as notes.
+ 2. `better-layout`
+ 3. `better-writing`
+ 4. `better-typography`
+@@ -77,19 +77,25 @@
+ 
+ **Escalation triggers.** Once the owning skill confirms one of these, it is `HIGH` on sight, never averaged down because the surface is minor:
+ 
+-- An interactive control with no accessible name.
+-- A keyboard-reachable control with no visible focus indicator.
+-- A control or path reachable by pointer but not by keyboard.
+ - Motion or auto-playing content that ignores `prefers-reduced-motion`.
+-- Content or a control clipped, overlapped or unreachable at 320px width or 200% zoom.
+-- Body or control text whose rendered contrast pair fails its required ratio.
+-- State or meaning carried by color alone.
++- Content or a control clipped, overlapped or unreachable at 320px width.
+ - A destructive action with no confirmation, undo or distinct treatment.
+ - Truncated content with no way to reach the full value.
+ - Content or a control reachable only past a scroll edge or behind a disclosure that has no visible cue.
+ - An error that names no way to recover from it.
+ - A semantic color used against its meaning, such as the danger hue on a non-destructive action.
+ - A state change carried by motion alone, with no color, icon or label left behind when the animation does not run.
++
++**Accessibility notes.** These are never `HIGH`, never count toward the cap and never cause a `Block`. List them after the findings table as notes:
++
++- An interactive control with no accessible name.
++- A keyboard-reachable control with no visible focus indicator.
++- A control or path reachable by pointer but not by keyboard.
++- Content clipped or unreachable at 200% zoom.
++- Body or control text whose rendered contrast pair fails its required ratio.
++- State or meaning carried by color alone.
++
++A note's fix uses the platform (the native element, the browser's focus ring) or a component the project already has. Never propose a bespoke ARIA layer or new accessibility abstraction. `prefers-reduced-motion` is not a note: it stays a trigger.
+ 
+ Triggers rank above every other finding and are exempt from the cap, so list every one. A cap may shorten a report; it may never be why a blocker went unreported.
+ 
+diff -ruN a/krehel/better-interface/review-format.md b/krehel/better-interface/review-format.md
+--- a/krehel/better-interface/review-format.md	2026-12-08 03:07:17
++++ b/krehel/better-interface/review-format.md	2026-12-08 03:07:17
+@@ -18,7 +18,7 @@
+ 
+ | Severity | Domain | Location | Before | After | Why |
+ | --- | --- | --- | --- | --- | --- |
+-| HIGH | Accessibility | `src/Dialog.tsx:42` | `<button><XIcon /></button>` | Add `aria-label="Close"` and hide the icon from the accessibility tree | The icon-only control has no accessible name |
++| HIGH | Writing | `src/ExportDialog.tsx:42` | `"Something went wrong"` | `"Export failed: the dataset has no images. Add images, then export again."` | The error names no way to recover |
+ 
+ - **Severity** comes from **Rank by user impact**.
+ - **Domain** is the owning skill without the `better-` prefix.
+@@ -26,6 +26,8 @@
+ - **Before** and **After** show the current implementation and an actionable replacement, each in its own cell.
+ - **Why** names the violated principle and its user impact.
+ 
++Accessibility notes follow the table as plain bullets: location, issue and a platform or existing-component fix. They are outside the cap and the verdict.
++
+ When the cap excluded findings, say how many under the table. With no findings, omit the table and state "No actionable interface findings."
+ 
+ ## Verification
+@@ -38,6 +40,8 @@
+ 
+ - `Block`: one or more `HIGH` findings remain. Do not ship until they are fixed.
+ - `Approve`: no `HIGH` findings remain. Any `MEDIUM` and `LOW` findings stay in the table as work to do.
++
++Accessibility notes never cause a `Block`.
+ 
+ `Approve` covers only the domains the coverage table shows as inspected. Name every `Not reviewed` domain in the verdict line.
+ 
+diff -ruN a/krehel/interface-review/SKILL.md b/krehel/interface-review/SKILL.md
+--- a/krehel/interface-review/SKILL.md	2026-12-08 03:07:17
++++ b/krehel/interface-review/SKILL.md	2026-12-08 03:07:17
+@@ -57,7 +57,7 @@
+ 
+ Regressions are invisible in the post-change state. Read the `-` side of every hunk against [Removed signals](removed-signals.md).
+ 
+-A signal is a lead, not a finding. A removal is a regression only when nothing in the change replaces it, and the domain skill owns that judgement. Route each unmatched removal to its owner, report only what that skill confirms and status it `Regression`.
++A signal is a lead, not a finding. A removal is a regression only when nothing in the change replaces it, and the domain skill owns that judgement. Route each unmatched removal to its owner, report only what that skill confirms and status it `Regression`. An accessibility removal other than `prefers-reduced-motion` becomes an accessibility note, never a `Regression` finding.
+ 
+ ## 5. Classify every finding
+ 
+@@ -136,7 +136,7 @@
+ 
+ | Severity | Domain | Status | Location | Before | After | Why |
+ | --- | --- | --- | --- | --- | --- | --- |
+-| HIGH | Accessibility | Regression | `src/Dialog.tsx:42` | `aria-label="Close"` removed in this change | Restore `aria-label="Close"` on the icon-only control | The close control had an accessible name before this change and no longer does |
++| HIGH | Motion | Regression | `src/Drawer.tsx:42` | `@media (prefers-reduced-motion: reduce)` guard removed in this change | Restore the guard so the drawer appears without sliding | The drawer now slides for users who asked their system for less motion |
+ 
+ With no `Introduced` or `Regression` findings, omit the table and state "No actionable interface findings in this change."
+ 
+diff -ruN a/krehel/interface-review/removed-signals.md b/krehel/interface-review/removed-signals.md
+--- a/krehel/interface-review/removed-signals.md	2026-12-08 03:07:17
++++ b/krehel/interface-review/removed-signals.md	2026-12-08 03:07:17
+@@ -8,13 +8,15 @@
+ | `alt=`, `<label`, `for=`, `htmlFor`, `scope=` | `better-accessibility` | Image, field or table cell lost its programmatic association |
+ | `<button>`, `<a>`, `<nav>`, `<main>`, `<ul>` replaced by `div` or `span` | `better-accessibility` | Keyboard and assistive-technology behavior was traded for styling |
+ | `:focus-visible`, `:focus`, `outline`, `tabindex` | `better-accessibility` | Keyboard users lost the focus indicator or the element left the tab order |
+-| `prefers-reduced-motion` | `better-accessibility` | Motion now ignores the user's system preference |
++| `prefers-reduced-motion` | `better-motion` | Motion now ignores the user's system preference (a real finding, never a note) |
+ | `prefers-contrast` | `better-colors` | Colors now ignore the user's contrast preference |
+ | Logical properties swapped for `left` / `right` | `better-layout` | Direction-aware layout was dropped |
+ | `lang=`, `dir=` | `better-typography` | Language metadata or text direction was dropped |
+ | `text-wrap`, `line-clamp`, `overflow-wrap`, `tabular-nums`, `font-feature-settings` | `better-typography` | Text rendering, wrapping or numeral alignment silently changed |
+ | A color token swapped for a literal, or a token swapped for a lighter one | `better-colors` | The rendered contrast pair may now fail; measure it |
+ | A user-facing string deleted or shortened | `better-writing` | A label, error or empty state lost the information it carried |
++
++Rows owned by `better-accessibility` produce accessibility notes, not findings.
+ 
+ ## Equivalent replacements
+ 
+diff -ruN a/krehel/variant/SKILL.md b/krehel/variant/SKILL.md
+--- a/krehel/variant/SKILL.md	2026-12-08 03:07:17
++++ b/krehel/variant/SKILL.md	2026-12-08 03:07:17
+@@ -28,17 +28,16 @@
+ 
+ Before a variant enters the picker it clears `better-interface`'s escalation triggers, which are:
+ 
+-- Every control has an accessible name and a visible focus indicator.
+-- Keyboard reaches everything a pointer does.
+ - Motion and auto-playing content respect `prefers-reduced-motion`.
+-- Nothing clips, overlaps or becomes unreachable at 320px width or 200% zoom.
+-- Body and control text pass their required contrast ratio.
+-- No state or meaning rides on color alone, and no state change on motion alone.
++- Nothing clips, overlaps or becomes unreachable at 320px width.
++- No state change rides on motion alone.
+ - A destructive action has a confirmation, an undo or a distinct treatment.
+ - Truncated content has a way to reach the full value.
+ - Nothing hides past a scroll edge or behind a disclosure with no visible cue.
+ - Every error names a way to recover.
+ - No semantic color is used against its meaning, such as the danger hue on a non-destructive action.
++
++Accessibility basics (names, focus, keyboard, contrast) come from the platform and the project's components. They are welcome when they cost nothing, and never a reason to drop a direction.
+ 
+ That floor is identical across variants. It is not an axis and never trades against one. Where a direction can only work by breaking it, say so and drop the direction.
+ 
