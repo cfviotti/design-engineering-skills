@@ -2,3 +2,8 @@ dist/
 .dist.tmp/
 .mode
 .learn-state/
+
+__pycache__/
+# Suggestions can contain excerpts from private conversations.
+learn/inbox/*.md
+learn/archive/*.md
