@@ -11,6 +11,8 @@ Start with what someone needs to accomplish. A manager wants to change the shipp
 
 For example, the existing **read cutoff** returns the effective value and whether it follows the default. A proposed **review cutoff** shows which orders would change without updating them. **Save reviewed cutoff** must verify that the reviewed scope still holds. If an order leaves and another joins, an unchanged count cannot justify saving. An experiment might let the manager exclude individual orders. Keep the normal path and experimental choices distinct.
 
+Choose the policy that fits the promise. If a manager approved an exact list, a change in membership matters. If they chose a rule for all future orders, new arrivals are expected. Try both with the same new order before deciding which experience the user needs. Keep any unsettled policy visible in Handoff.
+
 ## Keep the real client path where it matters
 
 Choose the boundary the reviewer needs to trust. Follow the destination and local preferences, then the shared stack defaults. Implement only the adapters the task needs.
@@ -31,6 +33,7 @@ Trace where each call actually runs. A browser worker cannot intercept a server-
 
 - Check the installed version and host capabilities. For a browser worker, verify the script URL, scope and permission to register on the actual host. Use an isolated origin or scope. Wait for startup before mounting consumers. If setup fails, stop with a useful explanation or enter an explicitly isolated offline mode. Never fall through to the live service.
 - Route requests to a dedicated test destination. Reject unmatched API traffic and allow only required assets. Check other paths such as uploads, background jobs, telemetry and notifications. Test a missing handler and failed startup. Keep the worker, fixtures and demo entry point out of the product build.
+- Check how the client interprets each failure. An unmatched request can reject in one runtime and return an HTTP error response in another. Verify that neither reaches the real service and that the interface shows a failure. A handler error must never look like a successful save, a business conflict or an empty list.
 - Use one interceptor for a request. [Playwright routing can miss worker-intercepted requests](https://playwright.dev/docs/network#missing-network-events-and-service-workers). Observe the handler and UI together. Verify containment independently, for example with an isolated server that records unexpected requests. A silent browser route alone proves little.
 
 ## Make scenarios reveal mistakes

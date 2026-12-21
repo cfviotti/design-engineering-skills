@@ -21,7 +21,7 @@ Give someone a real task they can finish without you explaining the controls. Gi
 
 When a session changes, resume from the project's handoff, current source and actual running version. Reconcile newer feedback against them. If they disagree, identify which observation or decision changed. Do not silently turn a bug into the new requirement.
 
-For a question or a read-only assessment, answer from the supplied evidence and whatever you can inspect. Attribute brief-only claims to the brief. If the repository is unavailable, label product behavior unverified and omit repository citations. Leave the project, guide and delivery untouched. Apply the build and critic steps only to work you actually build or change.
+For a plan, question or read-only assessment, read the relevant guides before recommending tools or behavior. Mark which facts came from the brief, which you verified and which are proposals. An existing HTTP client tells you nothing about the app's cache library. A review before saving need not add a separate confirmation step. If the repository is unavailable, label product behavior unverified and omit repository citations. Leave the project, guide and delivery untouched. Apply the build and critic steps only to work you actually build or change.
 
 ## Bring in the relevant skills
 
