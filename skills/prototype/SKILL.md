@@ -13,6 +13,8 @@ Give someone a real task they can finish without you explaining the controls. Gi
 
 **Design for the task the user wants to make possible.** When a flow depends on a service, read [services and the conceptual API](references/services.md) before choosing a mock, changing the operation or migrating it. Inspect what exists, identify what the experience needs and make any difference explicit. A missing endpoint can be a design opportunity. A promise made by a simulation remains unverified in the product.
 
+Check the plan against the delivery format and the moment a change takes effect. Could someone run the demo exactly as delivered? A double-clicked HTML file must work without a server or service worker. Could the receipt promise a change before it takes effect, or a retry accidentally perform a second action? Trace a concrete example before answering.
+
 ## Pick up the right work
 
 - **New prototype.** Identify the user, the decision the prototype should help settle, what happens today and a task that would expose a bad design. Read [the build guide](references/build.md) before scaffolding. State the destination, what you will reuse, what you will simulate and the first thing the user can try.
