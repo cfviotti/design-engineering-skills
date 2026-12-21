@@ -1,4 +1,4 @@
-Route component selection through the installed house rules. The pinned vendor copy does not include its library picker. Apply the project and prototype motion preferences before the generic examples.
+Route component selection through the installed house rules. The pinned vendor copy does not include its library picker. Preserve specialist guidance where the destination allows it.
 
 --- a/emil/animate/SKILL.md
 +++ b/emil/animate/SKILL.md
@@ -6,7 +6,7 @@ Route component selection through the installed house rules. The pinned vendor c
  ### 3. Pick the tool — cheapest that works
  
 -Walk down; stop at the first that fits.
-+For product work and prototypes, follow the component and motion choices in the Design Eng house rules first. Use the table below only for choices left open by the project and those rules.
++Respect the project and the Design Eng house rules. Walk down the table for the behavior at hand. Use stack defaults for choices left open.
  
  | Need | Tool |
 @@ -79,5 +79,5 @@
@@ -22,6 +22,6 @@ Route component selection through the installed house rules. The pinned vendor c
  ## First decision: build it, or use a solution that exists?
  
 -Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and Escape-to-close. That is weeks of edge cases, not an afternoon. **For a bottom sheet / drawer, default to [Base UI's Drawer](https://base-ui.com/react/components/drawer)** (`@base-ui/react/drawer`): swipe-to-dismiss, snap points, and focus trapping, because this is hard to hand-roll. If the project already uses another drawer library, such as Vaul, keep it. Build the gesture yourself only when no library covers the interaction (custom swipe cards, bespoke drag interactions). When unsure, read `../pick-ui-library/SKILL.md`.
-+Check the project's own drawer or sheet first. Keep its focus management, Escape handling and exit behavior. Follow the Design Eng house rules for component selection. Where the project allows it, [Base UI's Drawer](https://base-ui.com/react/components/drawer) is one option for swipe-to-dismiss and snap points. Build a custom gesture only when the allowed components cannot cover it.
++Check the project's own drawer or sheet first. Keep its focus management, Escape handling and exit behavior. Follow the Design Eng house rules for component selection. When free to choose a drawer, default to [Base UI's Drawer](https://base-ui.com/react/components/drawer) for swipe-to-dismiss and snap points. Keep an existing drawer library such as Vaul. Build a custom gesture only when the allowed components cannot cover it.
  
  ## The two phases of every gesture

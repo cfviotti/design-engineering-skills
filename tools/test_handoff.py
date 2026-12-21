@@ -9,7 +9,7 @@ import unittest
 class HandoffTest(unittest.TestCase):
     def setUp(self):
         source = Path(__file__).resolve().parents[1]
-        self.script = source / "routers/prototype/scripts/check_handoff.py"
+        self.script = source / "skills/prototype/scripts/check_handoff.py"
         state = source / ".learn-state"
         state.mkdir(exist_ok=True)
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory(dir=state)))

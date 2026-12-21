@@ -140,7 +140,11 @@ final_vendor = f"{final}/vendor"
 build_p = pathlib.Path(build)
 
 # Only the path enters the plugin. Edits to private rules need no rebuild.
-local_path = pathlib.Path(root) / "house-rules.local.md"
+preferences = pathlib.Path(root) / "preferences"
+local_path = preferences / "overrides.local.md"
+if not local_path.is_file():
+    # Existing installations can move their private file on their own schedule.
+    local_path = pathlib.Path(root) / "house-rules.local.md"
 local_note = ""
 if local_path.is_file():
     local_note = (
@@ -149,10 +153,15 @@ if local_path.is_file():
         "then local preferences, then plugin defaults.\n\n"
     )
 
-rules = pathlib.Path(f"{root}/routers/house-rules.md").read_text().rstrip().replace("{{ROOT}}", final).replace("{{PLUGIN}}", plugin) + "\n"
+# Keep the installed entry points stable for shortcuts, hooks and prototypes.
+design = (preferences / "design.md").read_text()
+stack = (preferences / "stack.md").read_text().strip()
+rules = (design.replace("{{STACK}}", stack)
+               .replace("{{ROOT}}", final)
+               .replace("{{PLUGIN}}", plugin))
 (build_p / "house-rules.md").write_text(local_note + rules)
 # carve is about code, so it inlines its own rules; the design rules cover UI.
-code_rules = pathlib.Path(f"{root}/routers/house-rules-code.md").read_text().rstrip().replace("{{PLUGIN}}", plugin) + "\n"
+code_rules = (preferences / "engineering.md").read_text().rstrip().replace("{{PLUGIN}}", plugin) + "\n"
 (build_p / "house-rules-code.md").write_text(local_note + code_rules)
 rules_for = {"carve": ("house-rules-code.md", code_rules)}
 blurbs = {
@@ -197,9 +206,8 @@ def codex_yaml(folder, name, short, implicit):
 
 skills = build_p / "skills"
 for r in routers:
-    source = pathlib.Path(root) / "routers" / r
-    entry = source / "SKILL.md" if source.is_dir() else source.with_suffix(".md")
-    s = entry.read_text()
+    source = pathlib.Path(root) / "skills" / r
+    s = (source / "SKILL.md").read_text()
     s = s.replace("{{CLAUDE_INVOCATION}}", "disable-model-invocation: true\n" if mode == "manual" else "")
     if r in learn_vars:
         s = s.replace("{{LEARN_METHOD}}", method)
@@ -217,12 +225,11 @@ for r in routers:
     d = skills / r
     d.mkdir(parents=True)
     (d / "SKILL.md").write_text(s)
-    if source.is_dir():
-        for folder, pattern in (("references", "*.md"), ("scripts", "*.py"), ("assets", "*.cjs")):
-            for resource in sorted((source / folder).glob(pattern)):
-                no_dashes(resource.read_text(), resource.name)
-                (d / folder).mkdir(exist_ok=True)
-                shutil.copy2(resource, d / folder / resource.name)
+    for folder, pattern in (("references", "*.md"), ("scripts", "*.py"), ("assets", "*.cjs")):
+        for resource in sorted((source / folder).glob(pattern)):
+            no_dashes(resource.read_text(), resource.name)
+            (d / folder).mkdir(exist_ok=True)
+            shutil.copy2(resource, d / folder / resource.name)
     name, short = blurbs[r]
     codex_yaml(d, name, short, mode == "auto" and r not in learn_vars)
 

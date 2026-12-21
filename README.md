@@ -40,33 +40,45 @@ Start with `/design-eng:prototype` in Claude Code or `$design-eng:prototype` in 
 - **Review.** “Which behaviors and tests must carry over from this demo? Check both the calendar and meeting detail entry points. Report gaps only.”
 - **Migrate.** “Implement the agreed flow in the app. Use the real components and services. Verify both entry points and preserve existing reminders.”
 
-The skill checks [how the target is built](routers/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
+The skill checks [how the target is built](skills/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
 
-For a new React app or prototype without a design system, my [UI defaults](routers/house-rules.md#reuse-the-projects-design-system) are Tailwind, shadcn/ui and Motion-Primitives. A hover color needs only a utility class. For a list that rearranges as rows leave, I use Motion for React. [See the prototype examples](routers/prototype/references/build.md#choose-components-and-motion).
+A prototype for an existing app follows its component and motion conventions from the first build. My [stack defaults](preferences/stack.md) fill the gaps for a new project. [See how to check the destination](skills/prototype/references/build.md#choose-components-and-motion).
 
-Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. It stays open while you change settings and switch scenarios. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
+Every working build includes a [prototype bar](skills/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. It stays open while you change settings and switch scenarios. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
 
-Keep [the guide](routers/prototype/references/handoff.md) and [executable checks](routers/prototype/references/checks.md) current as you change the flow. For example, edit a reminder, leave to read the guide, then come back. A browser test should catch a lost draft. Handoff explains why the draft belongs to that meeting and what a save affects. At [migration](routers/prototype/references/migrate.md), replay those checks in the destination, even when the implementation changes completely.
+Keep [the guide](skills/prototype/references/handoff.md) and [executable checks](skills/prototype/references/checks.md) current as you change the flow. For example, edit a reminder, leave to read the guide, then come back. A browser test should catch a lost draft. Handoff explains why the draft belongs to that meeting and what a save affects. At [migration](skills/prototype/references/migrate.md), replay those checks in the destination, even when the implementation changes completely.
 
 ## Customize the house rules
 
-I check Storybook before building a new component, reuse Tailwind tokens where available and write button labels in title case. See the [design](routers/house-rules.md) and [code](routers/house-rules-code.md) defaults for the full set.
+| Change | Where to look |
+| --- | --- |
+| Layout, interaction and review standards | [preferences/design.md](preferences/design.md) |
+| Code boundaries and ownership | [preferences/engineering.md](preferences/engineering.md) |
+| Component libraries, styling and animation choices | [preferences/stack.md](preferences/stack.md) |
+| Personal or project-specific exceptions | Copy [preferences/overrides.example.md](preferences/overrides.example.md) as shown below. |
 
-Prefer “Save changes” over “Save Changes”? The [example file](house-rules.example.md) shows how to change that across projects and how to limit a rule to a single repo.
+Project instructions come first. Local preferences apply only where they match. The shared design rules guide the work, upstream skills supply specialist advice and the stack fills open technology choices. For example, a project may require its own dialog while leaving animation choices open.
 
 From your Design Eng checkout, create a local file once.
 
 ```sh
-cp -n house-rules.example.md house-rules.local.md
-# Edit house-rules.local.md with your preferences, then run
+cp -n preferences/overrides.example.md preferences/overrides.local.md
+# Edit preferences/overrides.local.md, then run
 ./install.sh
 ```
 
-**Project instructions come first**, then your matching local preferences, then the plugin defaults. For a rule that belongs to one repo, name it in a heading. For a convention every contributor should share, use that project's own instructions.
+Upgrading from `house-rules.local.md`? It still works. To move it, use `mv -n house-rules.local.md preferences/overrides.local.md` and reinstall. If both exist, the file under `preferences/` wins. Update any personal instructions that refer to the old path.
 
 The installer puts a reference to your file in `look`, `feel`, `audit`, `frame`, `prototype`, `carve` and `seam-check`. Their bundled design and code skills read it through the same house rules. Git ignores the file. Its contents stay out of the plugin bundle, but an agent can read them when it uses a skill. Keep secrets out.
 
 Edit the file and start a new session to pick up changes. To remove the reference, move the file outside the checkout and rerun the installer. For future updates, run `git pull --ff-only` followed by `./install.sh`. Your local rules stay in place.
+
+## How the files fit together
+
+- [skills/](skills/) contains the source templates for each workflow. Prototype keeps its guides, checks and bar assets together.
+- [preferences/](preferences/) holds the shared decisions. The [installer](install.sh) includes the stack in the design rules for Look, Feel and Audit. Prototype reads the same rules plus the engineering rules used by Carve.
+- [vendor/](vendor/) holds pinned upstream sources. The installer applies [patches/](patches/) to generated copies. Use [update.sh](update.sh) to review upstream changes.
+- `dist/` is the local plugin both clients use. Edit the sources and rerun `./install.sh` to rebuild it.
 
 ## Using Comms alongside Design Eng
 

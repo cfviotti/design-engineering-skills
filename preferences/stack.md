@@ -1,0 +1,8 @@
+### Stack defaults
+
+Apply each choice independently to apps and prototypes. A project can settle component imports while leaving motion open.
+
+- **New UI.** When the platform is open, use React and TypeScript with compatible versions. For React projects without a design system, start with [shadcn/ui](https://ui.shadcn.com/docs) for controls and [Motion-Primitives](https://github.com/ibelick/motion-primitives) for animated patterns. Consider [ReUI](https://reui.io/), [Magic UI](https://magicui.design/) or [Aceternity UI](https://ui.aceternity.com/) for a specific gap. Bring in only what the feature needs.
+- **Styling.** Prefer Tailwind, including arbitrary values and variants. Keep state-driven transitions in the component even when selectors are complex. Use stylesheets for shared foundations, typed custom properties, third-party overrides and gaps in the available utilities or legacy setup. Reserve new animation utilities for reusable patterns.
+- **Motion.** Use native transitions through utilities for feedback such as a reversible hover tint. Prefer [Motion for React](https://motion.dev/docs/react-installation) for coordinated exits, layout changes, gestures, springs and sequences. Choose by behavior. Having Motion installed does not authorize adding the separate Motion-Primitives kit.
+- **SVG illustrations.** Keep scoped CSS and keyframes inside standalone SVGs, with a still reduced-motion state. For inline SVG, try inheriting a CSS variable from the parent. An SVG loaded through an image element cannot inherit page variables. Use inline SVG with the host driving it through React, JavaScript or Motion when needed.

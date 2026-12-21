@@ -1,21 +1,20 @@
 ## House rules
 
-These rules settle every clash between the vendor skills. When a vendor file says otherwise, the rule here wins. When the project's own CLAUDE.md, AGENTS.md or design system says otherwise, the project wins over both.
+### How to decide
 
-### Precedence for anything not settled here
-
-1. The project's own rules and components.
-2. Matching preferences from the local house rules, if configured.
-3. These plugin defaults.
-4. The vendor rule with the stronger evidence: a measured value, a cited source or a platform behavior beats an opinion.
-5. For layout, type, color and copy, Krehel. For motion and feel, Emil. For a checklist audit, Vercel.
+1. Follow the destination project's instructions, supported components and design system.
+2. Apply the local preferences that match the destination, including when a prototype lives elsewhere.
+3. Apply the design rules below over conflicting upstream examples.
+4. Use specialist guidance for the behavior at hand. Favor evidence from the platform or a measurement. For layout, type, color and copy, consult Krehel. For motion and gestures, consult Emil. For a checklist audit, consult Vercel.
+5. Use the stack defaults for open technology choices. A library appearing in an example alone does not settle the choice.
 
 ### Reuse the project's design system
 
 - **Storybook first.** When the project has Storybook, find the closest existing story and check the states it covers. Check full features such as selectors, panels and dialogs as well as individual controls. Verify the current public import and migration rules before copying a caller. Reuse or extend a suitable component before building your own. If it falls short, explain what it cannot do before introducing a new primitive.
-- **Styling.** Default to Tailwind when the project leaves styling open. Use the project's tokens, utilities and class helper. Follow an established styling system even when it uses something else.
-- **React components.** For a new app or prototype with no design system or stated preference, start with shadcn/ui for controls and Motion-Primitives for animated patterns. Only consult ReUI, Magic UI or Aceternity UI for a specific gap in those options. Bring in just the pieces needed. If an established system lacks a control, use its supported extension path. A missing component never resets the project to these defaults.
+- **Missing controls.** Extend or compose supported components first. Preserve the project's tokens, class helper and import boundaries. A missing control does not make the entire stack open for replacement.
 - **Compatibility.** Before choosing dependencies, check the destination's manifest, lockfile and a real caller. Match its framework and renderer versions even when building in a separate folder.
+
+{{STACK}}
 
 ### Copy
 
@@ -28,9 +27,6 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 - Motion has a job. Add it where it confirms that the interface heard the user, shows where something came from or went, makes a state change readable, or stops content from jumping (Emil's purposes). A new screen, flow or component gets a motion pass before it is called done; `feel` describes the pass. Motion with no such job stays out, and so does anything that loops or moves data the user is reading.
 - **Existing components.** Preserve built-in transitions and exit behavior, especially when a component manages focus or waits for a CSS event before unmounting. One animation system per property on a given element.
-- **Simple feedback.** Use Tailwind utilities for hover colors, press feedback, chevron rotation and built-in animations. A readable arbitrary value is fine. Reserve new Tailwind animation utilities for patterns reused across the product. Keep instant interactions instant.
-- **Coordinated changes in React.** Prefer Motion for React (`motion/react`) for exits that need to finish before removal, layout changes, gestures, springs and sequences. Also prefer it when utilities would require complex selectors or hand-written keyframes. Motion-Primitives is a separate component kit. Having Motion installed does not authorize adding that kit.
-- **SVG illustrations.** Embed scoped CSS and keyframes in a standalone SVG, with a useful reduced-motion state. For an inline SVG, try inheriting a CSS custom property from the parent first. An SVG loaded through `<img>` cannot inherit page variables or run its own scripts. When CSS falls short, use inline SVG and let the host drive it with React, JavaScript or Motion.
 - When several things change at once, follow Emil's `choreograph` for order and overlap.
 - Spring bounce is 0. No overshoot in product UI.
 - Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
@@ -115,7 +111,7 @@ Run this on your output and on any copy or code you wrote. Fix what fails, silen
 4. Spring bounce 0; press scale 0.97 at 160ms; no animation on high-frequency or keyboard surfaces; reduced motion respected.
 5. Accessibility items appear as notes, not blockers, and no bespoke ARIA was added unasked.
 6. Main buttons enabled with validation on submit.
-7. The project's own components and tokens were used where they exist.
+7. Check the actual imports and rendered controls against the destination's components or the chosen defaults. Explain any necessary exception.
 8. Review output: evidence for every finding, at most 15.
 9. You opened the result and used it, and said what you opened. A critic ran where the rule above asks for one.
 10. A new screen, flow or component had a motion pass, and you said what moves and why.

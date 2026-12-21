@@ -15,3 +15,4 @@ profiles/
 
 # Personal overrides live outside the published plugin.
 /house-rules.local.md
+/preferences/overrides.local.md

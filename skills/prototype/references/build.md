@@ -19,12 +19,10 @@ If the destination is unknown, ask for it when that changes the build. For a sta
 
 Resolve **components** and **animation** separately. A product might specify one and leave the other open. Respect its framework, versions, design system and import boundaries in both the prototype bar and product. Verify the actual lint rules and an existing import. A library using a dependency internally does not make it an approved public entry point.
 
-- **A product with wrappers.** Use the public wrapper for a dialog, even when it contains shadcn/ui. If the wrapper lacks an interaction, look for a supported composition, extension or isolated substitute. Do not bypass it by copying another dialog. Check the built feature for disallowed imports and duplicate controls.
-- **An unconstrained React prototype.** Apply the shared house rules for UI defaults. If no platform is prescribed, use compatible React and TypeScript versions. Keep one design language. Inspect a new component's source, license, dependencies, keyboard behavior and theme before adopting it.
+- **A product with wrappers.** Use the public wrapper for a dialog. If it lacks an interaction, look for a supported composition, extension or isolated substitute. Check the built feature for disallowed imports and duplicate controls.
+- **A new project.** Use the stack defaults in the shared design rules for open choices. Keep one design language. Inspect a new component's source, license, dependencies, keyboard behavior and theme before adopting it.
 
-Use the same motion rules as the destination. For example, let a library popover finish its own CSS exit and restore focus. A chevron inside can rotate with a Tailwind class. If React removes a row and its neighbors need to move into place, use [Motion for React](https://motion.dev/docs/react-installation) with stable keys. Test rapid reversal, keyboard input and reduced motion. Test animated SVGs in their actual embedding context. If the page controls a value, try inline SVG with an inherited CSS variable. Verify that changing the parent actually changes the drawing.
-
-For a new project, see [shadcn/ui](https://ui.shadcn.com/docs) and [Motion-Primitives](https://github.com/ibelick/motion-primitives). For gaps in those libraries, see [ReUI](https://reui.io/), [Magic UI](https://magicui.design/) and [Aceternity UI](https://ui.aceternity.com/).
+Verify interactions in the built prototype. Check that a popover finishes its exit and restores focus. Try reversing a transition halfway through. When rows leave, verify stable identity and movement of the remaining rows. Check keyboard input and reduced motion. Test animated SVGs in their actual embedding context. Verify that a value controlled by the parent changes the drawing.
 
 ## Reuse a package that is not published
 
