@@ -42,7 +42,7 @@ Start with `/design-eng:prototype` in Claude Code or `$design-eng:prototype` in 
 
 The skill checks [how the target is built](routers/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
 
-For a React prototype with no existing component preference, start with shadcn/ui and Motion-Primitives. Prefer Motion for UI animation. Keep standalone animated illustrations self-contained in SVG. [How to choose a component](routers/prototype/references/build.md#choose-components-and-motion) covers the exceptions and the other libraries to consider when a piece is missing.
+For a new React app or prototype without a design system, my [UI defaults](routers/house-rules.md#reuse-the-projects-design-system) are Tailwind, shadcn/ui and Motion-Primitives. A hover color needs only a utility class. For a list that rearranges as rows leave, I use Motion for React. [See the prototype examples](routers/prototype/references/build.md#choose-components-and-motion).
 
 Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
 

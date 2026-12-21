@@ -38,7 +38,7 @@ Emil's files spend most of their words on restraint, and restraint is right for 
 
 1. List each moment in this work where something changes on screen: it appears, leaves, moves, changes state, or responds to a press or a drag.
 2. Read `{{V}}/emil/find-animation-opportunities/SKILL.md` and put each moment through its Gate. Skip that file's canned first reply, and ignore its rule against editing code: here you build what survives. Each moment ends up with a purpose in Emil's words (feedback, spatial consistency, state indication, preventing a jarring change) or with "no motion" and the gate question that rejected it.
-3. Build the moments that have a purpose: `{{V}}/emil/animate/SKILL.md` for one element, `{{V}}/emil/choreograph/SKILL.md` when several move together. Values come from those files and the house rules.
+3. For each useful change, apply the house rules below to choose between the existing component, a utility class and an animation library. Then use `{{V}}/emil/animate/SKILL.md` for one element, `{{V}}/emil/choreograph/SKILL.md` when several move together. Values come from those files and the house rules.
 4. Use the result in the browser and watch each change. A change you cannot follow at normal speed is not done.
 5. Tell the user in two to four lines what moves and why, and what stays instant and why.
 

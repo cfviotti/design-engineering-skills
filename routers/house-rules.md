@@ -13,8 +13,9 @@ These rules settle every clash between the vendor skills. When a vendor file say
 ### Reuse the project's design system
 
 - **Storybook first.** When the project has Storybook, find the closest existing story and check the states it covers. Reuse that component before building your own. If it falls short, explain what it cannot do before introducing a new primitive.
-- **Use the project's Tailwind tokens.** Reuse its spacing, color and type scales and its class composition helper. If it uses a different styling system, follow that system.
-- **When a React prototype has no component system or preference**, start with shadcn/ui and Motion-Primitives. Check ReUI, Magic UI or Aceternity UI only for a specific gap. A missing control in an established design system does not switch the project to those defaults. Keep using the project's public components and extension rules.
+- **Styling.** Default to Tailwind when the project leaves styling open. Use the project's tokens, utilities and class helper. Follow an established styling system even when it uses something else.
+- **React components.** For a new app or prototype with no design system or stated preference, start with shadcn/ui for controls and Motion-Primitives for animated patterns. Only consult ReUI, Magic UI or Aceternity UI for a specific gap in those options. Bring in just the pieces needed. If an established system lacks a control, use its supported extension path. A missing component never resets the project to these defaults.
+- **Compatibility.** Before choosing dependencies, check the destination's manifest, lockfile and a real caller. Match its framework and renderer versions even when building in a separate folder.
 
 ### Copy
 
@@ -26,7 +27,10 @@ These rules settle every clash between the vendor skills. When a vendor file say
 ### Motion (owned by /feel)
 
 - Motion has a job. Add it where it confirms that the interface heard the user, shows where something came from or went, makes a state change readable, or stops content from jumping (Emil's purposes). A new screen, flow or component gets a motion pass before it is called done; `feel` describes the pass. Motion with no such job stays out, and so does anything that loops or moves data the user is reading.
-- In React prototypes, prefer Motion for React (`motion/react`, formerly Framer Motion). Use CSS only where it fits better, such as an existing primitive whose unmount depends on CSS animation events. Keep standalone animated illustrations self-contained with scoped CSS inside the SVG. Reach for React or JavaScript there only for actual interaction or runtime data. Respect project restrictions and reduced motion in either case.
+- **Existing components.** Preserve built-in transitions and exit behavior, especially when a component manages focus or waits for a CSS event before unmounting. One animation system per property on a given element.
+- **Simple feedback.** Use Tailwind utilities for hover colors, press feedback, chevron rotation and built-in animations. A readable arbitrary value is fine. Keep instant interactions instant.
+- **Coordinated changes in React.** Prefer Motion for React (`motion/react`) for exits that need to finish before removal, layout changes, gestures, springs and sequences. Also prefer it when utilities would require complex selectors or hand-written keyframes. Motion-Primitives is a separate component kit. Having Motion installed does not authorize adding that kit.
+- **Standalone animated SVGs.** Embed scoped CSS and keyframes in the asset. Provide a useful still state for reduced motion. Use JavaScript or React when interaction, live data or application state needs to drive the drawing.
 - When several things change at once, follow Emil's `choreograph` for order and overlap.
 - Spring bounce is 0. No overshoot in product UI.
 - Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
