@@ -52,8 +52,8 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 ### Product prototypes
 
-- For an interactive product prototype, follow `{{PLUGIN}}:prototype` at `{{ROOT}}/skills/prototype/SKILL.md`. Start with the destination's actual runtime, styling system, components and feature conventions. Use isolated mock services for the intended experience, including behavior the product cannot support yet.
-- Every prototype has **Handoff** in its prototype bar from the first usable build. Keep observable behavior, rationale, interactions, motion, examples and evidence current on every change. Retire obsolete instructions. Keep the prototype controls separate from the product.
+- When working on an interactive product prototype, use the workflow in `{{PLUGIN}}:prototype` at `{{ROOT}}/skills/prototype/SKILL.md`. Start with the destination's actual runtime, styling system, components and feature conventions. Use isolated mock services for the intended experience, including behavior the product cannot support yet.
+- Every prototype has **Handoff** in its prototype bar from the first usable build. Keep observable behavior, rationale, interactions, motion, examples and evidence current on every change. Automate verifiable behavior and link the tests to the guide. Retire obsolete instructions. Keep the prototype controls separate from the product.
 
 ### Variants
 
@@ -72,7 +72,7 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 ### Reviews
 
-- Evidence only: every finding cites a file and line or a screenshot you actually took. At most 15 findings. A short review is a valid result.
+- Evidence only: every finding cites a file and line or a directly observed screen, interaction or recording with reproduction steps. Attribute user reports separately when you could not reproduce them. At most 15 findings. A short review is a valid result.
 
 ### Hand-offs
 

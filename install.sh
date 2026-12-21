@@ -218,10 +218,11 @@ for r in routers:
     d.mkdir(parents=True)
     (d / "SKILL.md").write_text(s)
     if source.is_dir():
-        for ref in sorted((source / "references").glob("*.md")):
-            no_dashes(ref.read_text(), ref.name)
-            (d / "references").mkdir(exist_ok=True)
-            shutil.copy2(ref, d / "references" / ref.name)
+        for folder, pattern in (("references", "*.md"), ("scripts", "*.py"), ("assets", "*.cjs")):
+            for resource in sorted((source / folder).glob(pattern)):
+                no_dashes(resource.read_text(), resource.name)
+                (d / folder).mkdir(exist_ok=True)
+                shutil.copy2(resource, d / folder / resource.name)
     name, short = blurbs[r]
     codex_yaml(d, name, short, mode == "auto" and r not in learn_vars)
 

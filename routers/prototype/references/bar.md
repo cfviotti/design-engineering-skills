@@ -23,3 +23,18 @@ Let the caller supply real content, such as a list, thumbnail gallery, error sim
 - Pointer press, open and close should feel anchored. Use the house popover treatment. Keyboard and reduced motion are immediate. Escape closes the innermost layer first. Restore focus to its trigger. Do not let a shortcut in the product fire while typing in Options.
 - Handoff replaces or covers the work area without remounting the task. Name the return action **Back to Prototype**. Closing returns to the same draft. Following a scenario link is a separate action. Preserve or explicitly protect unfinished work.
 - Test both extremes in the running artifact. Try two options, then a long searchable list with a form. Check focus, short windows, narrow embeds, zoom, reset and return with an unsaved edit. The product viewport must keep its position when the panel opens.
+
+## Reuse across prototypes
+
+Look for an existing shell in the allowed workspace first. Reuse or adapt it. Keep the frame independent of the example, with a slot for arbitrary controls, a scenario summary, reset behavior and an entry to the guide. Use a single source of truth for the active scenario. Changing a setting must keep the panel and focus stable unless the action explicitly opens a different example.
+
+For Playwright, copy the [bar check](../assets/check-bar.cjs) into the prototype's tests or adapt its assertions to the existing runner. The example expects the English accessible names above. Keep the check in the normal test command. The callback reads real unsaved state from the feature. Run it in a narrow host as well as the normal layout.
+
+```js
+const { checkBar } = require("./check-bar.cjs")
+const field = page.getByRole("textbox", { name: "Meeting Title" })
+await field.fill("Discuss the launch")
+await checkBar(page, () => field.inputValue())
+```
+
+Add cases specific to the product. For an editor, also check selection, scroll and the undo stack. Test the actual reset scope using a second scenario. This helper deliberately leaves the task intact.

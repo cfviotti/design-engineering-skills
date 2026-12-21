@@ -2,7 +2,7 @@
 
 Start it with the first working state. Give **Handoff** a place in the prototype bar in the same artifact. Keep it outside the proposed product. A small prototype can have one screen of notes. For a larger one, separate the task guide, interaction details and history, with direct links between them.
 
-Write once in the project's maintained source. Render the guide from it. Avoid a separate manually updated copy. Put a short maintenance instruction beside the project entry point so a new session can find the source, build, tests and review command. Keep private implementation and migration notes separate from the guide people will share.
+Use [the checks guide](checks.md) to turn each reliable expectation into a runnable test. Keep the reason and important expected behavior readable even when the test repeats them. Write the guide once in the project's maintained source. Render the guide from it. Avoid a separate manually updated copy. Put a short maintenance instruction beside the project entry point so a new session can find the source, build, tests and review command. Keep private implementation and migration notes separate from the guide people will share.
 
 ## What to show
 
@@ -32,3 +32,19 @@ Write once in the project's maintained source. Render the guide from it. Avoid a
 - **On handoff**, another person or agent should be able to start from the guide alone, reproduce an edge case and tell what is still an experiment. If they need chat history, put the missing behavior or reason in the source.
 
 A change that affects only implementation can leave the prose intact after a check. A change that breaks an agreed outcome needs a fix or a visible discrepancy. A new review date cannot turn that discrepancy into agreement.
+
+## Catch a skipped review
+
+This is a reminder for the agent after running the behavior tests. It never requires the user to sign off. Use the project's existing check when available. Otherwise copy [check_handoff.py](../scripts/check_handoff.py) into the prototype's own tools directory. It uses Python 3.11+ and works offline. Run it from the project root. Choose the actual source files or directories covering the app, styles, scenarios, fixtures, guide, relevant assets, dependencies, build inputs and checks. Omit generated outputs, secrets and dependency trees. Keep the record outside the reviewed directories.
+
+For example, after opening the build and performing the checks above, a project might record this review.
+
+```sh
+python3 tools/check_handoff.py review --inputs src examples handoff tests package-lock.json \
+  --evidence "S1 passed in the local demo. North stayed at 30 after South followed the new default."
+python3 tools/check_handoff.py check
+```
+
+Track `handoff-review.json` with the project. Run **check** before delivery. A changed file, addition or removal inside the chosen inputs requires another look. Check for new source roots too. The script cannot detect files outside its scope. When review is complete, run **review** with fresh evidence. Omit `--inputs` to keep the scope or supply the full replacement list. Then run **check** again.
+
+Never run **review** automatically on build or as the fallback for a failed check. A matching record means only that the inputs match the last review. It cannot tell whether the behavior is correct, the guide is accurate or the reviewer actually tried the flow.

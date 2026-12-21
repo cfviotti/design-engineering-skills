@@ -1,13 +1,15 @@
 ---
 name: prototype
-description: Build or iterate a high-fidelity interactive product prototype with realistic mock services, a living behavioral handoff and browser checks. Also use to move an agreed prototype into its target app or assess that migration. For a static mockup, a layout comparison alone or a routine product change, use the relevant design or code skill directly.
+description: Build or iterate a high-fidelity interactive product prototype with realistic mock services, a living handoff and executable checks. Use for working demos, prototype handoff reviews, moving an agreed flow into the app, or deciding which behaviors and tests should carry over from a demo. For a static mockup, a layout comparison alone or a routine product change, use the relevant design or code skill directly.
 {{CLAUDE_INVOCATION}}---
 
 # Prototype
 
 Give someone a real task they can finish without you explaining the controls. Give the next implementer enough evidence to reproduce the experience even if they discard the code.
 
-**Every prototype ships with a living Handoff, starting with the first working build.** Keep its size proportional to the behavior. Use the [standard prototype bar](references/bar.md) for the stable frame and project-specific options. A single interaction can fit in one short entry. Read [the handoff guide](references/handoff.md) when starting or changing one.
+**Every prototype ships with a living Handoff, starting with the first working build.** Keep its size proportional to the behavior. Use the [standard prototype bar](references/bar.md) for the stable frame and project-specific options. A single interaction can fit in one short entry. Read [the handoff guide](references/handoff.md) when creating, revising or reviewing one. In an older prototype, add a missing guide on the first requested iteration and mark inherited assumptions.
+
+**Turn behavior into executable checks.** Read [what to automate](references/checks.md) for every build, iteration and migration. Write the tests with the feature. Link behavior IDs to runnable evidence. The guide explains intent and judgment that a test alone cannot convey.
 
 ## Pick up the right work
 
@@ -21,7 +23,7 @@ For a question or a read-only assessment, answer from the supplied evidence and 
 
 ## Bring in the relevant skills
 
-Use the project's instructions, then matching local rules, then the plugin defaults. Read `{{ROOT}}/house-rules.md` for interface work and `{{ROOT}}/house-rules-code.md` for code. For each applicable row below, read `{{ROOT}}/skills/<name>/SKILL.md` and follow its routing, including the relevant underlying files. Apply each pass once. No separate invocation from the user is needed.
+Use the project's instructions, then matching local rules, then the plugin defaults. Read `{{ROOT}}/house-rules.md` for interface work and `{{ROOT}}/house-rules-code.md` for code. For each applicable row below, read `{{ROOT}}/skills/<name>/SKILL.md` and follow its routing, including the relevant underlying files. Apply each relevant pass once per change. If a house rule points back here, continue where you were. No separate invocation from the user is needed.
 
 | When | Use it for |
 | --- | --- |
@@ -34,10 +36,10 @@ Use `comms:write` if installed when explaining a tradeoff, writing the handoff o
 
 ## Iterate around the task
 
-1. Build one complete path through the intended product context. Include a meaningful consequence and a way to recover. Use the real stack and controls. Let mock services supply the future behavior. Keep previews, variants, reset and **Handoff** in a separate prototype bar.
+1. Build one complete path through the intended product context. Include a meaningful consequence and a way to recover. Use the real stack and controls. Let mock services supply the future behavior. Keep demo scenarios, variants, reset and **Handoff** in a separate prototype bar.
 2. Use it from the normal starting point with no shortcuts. Before a consequential action, can someone tell what will change, for whom, what stays untouched and what happens on return? Change the flow if an explanation in the guide is carrying the interface.
-3. For a consequential fork, give a recommendation, the strongest objection and a concrete case that distinguishes the options. Ask about the decision that changes the experience. Continue independent work. When feedback repeats, reassess the whole task before another local adjustment.
+3. For a consequential fork, give a recommendation, the strongest objection and a concrete case that distinguishes the options. Ask about the decision that changes the experience. Continue independent work. When feedback repeats, trace the failure back to the decision the user could not make. Check earlier steps. Ask yourself what would still confuse someone after your proposed fix. A louder confirmation may leave the real problem intact if the person never chose what they were confirming.
 4. Update the behavior, rationale, motion, examples, checks and Handoff in the same iteration. Retire superseded behavior. Run a targeted regression and replay the surrounding journey on the built artifact. Check the default as well as an alternative you changed.
-5. Have a fresh reviewer try the goal first, without a click script or an explanation of the solution. Follow the house critic rules. Then give them a targeted failure case. Fix the finding at its cause or say what remains. If independent review is unavailable, say so and perform the task yourself.
+5. When the house critic rule applies, have a fresh reviewer try the goal first, without a click script or an explanation of the solution. Follow the house critic rules. Then give them a targeted failure case. Fix the finding at its cause or say what remains. If independent review is unavailable, say so and perform the task yourself.
 
-Before delivery, verify the handoff against the build. Give the user the entry point, a task worth trying, the change in behavior and any simulated or unverified boundaries. If sharing was requested, verify that exact version, working links and intended access after upload. Keep private context out of the deliverable.
+Before calling an update ready, run the relevant checks, resolve discrepancies and verify the embedded guide against the actual build. Use the [review check](references/handoff.md#catch-a-skipped-review) to catch unreviewed edits. Keep working builds usable throughout. Handle the review yourself. Give the user the entry point, a task worth trying, the change in behavior and any simulated or unverified boundaries. If sharing was requested, verify that exact version, working links and intended access after upload. Keep private context out of the deliverable.

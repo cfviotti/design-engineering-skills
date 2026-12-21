@@ -20,6 +20,7 @@ Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a scre
 | Skill | When to use it |
 | --- | --- |
 | `frame` | Identify the problem, audience and evidence before choosing a solution. |
+| `prototype` | Build and iterate a working product flow, keep its handoff and checks current, or move agreed behavior into the app. |
 | `look` | Compare layouts, improve hierarchy, review copy or check edge cases. |
 | `feel` | Tune transitions, press feedback, gestures and motion. |
 | `audit` | Check a UI against Vercel's Web Interface Guidelines. |
@@ -29,6 +30,21 @@ Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a scre
 | `learn-taste` and `learn-standards` | Review suggested preferences and approve or reject each one. Manual only. |
 
 The default mode lets agents select relevant skills. Use `./install.sh --manual` for explicit invocation or `./install.sh --auto` to switch back. Bundled skills can also be selected directly, for example `design-eng:look:better-layout`. These individual skills are manual only.
+
+## Prototype a feature
+
+Start with `/design-eng:prototype` in Claude Code or `$design-eng:prototype` in Codex. Name the target project if you have one. You can use the same skill throughout the work.
+
+- **Build.** “Prototype changing a reminder for one meeting in our calendar app. I want to see whether someone understands who will get notified. Keep all changes local.”
+- **Iterate.** “Try editing an entire series. Keep the single meeting as the default. Make it possible to recover from a failed save.”
+- **Review.** “Which behaviors and tests must carry over from this demo? Check both the calendar and meeting detail entry points. Report gaps only.”
+- **Migrate.** “Implement the agreed flow in the app. Use the real components and services. Verify both entry points and preserve existing reminders.”
+
+The skill checks [how the target is built](routers/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
+
+Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
+
+Keep [the guide](routers/prototype/references/handoff.md) and [executable checks](routers/prototype/references/checks.md) current as you change the flow. For example, edit a reminder, leave to read the guide, then come back. A browser test should catch a lost draft. Handoff explains why the draft belongs to that meeting and what a save affects. At [migration](routers/prototype/references/migrate.md), replay those checks in the destination, even when the implementation changes completely.
 
 ## Customize the house rules
 
@@ -46,7 +62,7 @@ cp -n house-rules.example.md house-rules.local.md
 
 **Project instructions come first**, then your matching local preferences, then the plugin defaults. For a rule that belongs to one repo, name it in a heading. For a convention every contributor should share, use that project's own instructions.
 
-The installer puts a reference to your file in `look`, `feel`, `audit`, `frame`, `carve` and `seam-check`. Their bundled design and code skills read it through the same house rules. Git ignores the file. Its contents stay out of the plugin bundle, but an agent can read them when it uses a skill. Keep secrets out.
+The installer puts a reference to your file in `look`, `feel`, `audit`, `frame`, `prototype`, `carve` and `seam-check`. Their bundled design and code skills read it through the same house rules. Git ignores the file. Its contents stay out of the plugin bundle, but an agent can read them when it uses a skill. Keep secrets out.
 
 Edit the file and start a new session to pick up changes. To remove the reference, move the file outside the checkout and rerun the installer. For future updates, run `git pull --ff-only` followed by `./install.sh`. Your local rules stay in place.
 
@@ -74,7 +90,7 @@ This registers both plugins. It does not enable background reviews or change you
 ## Maintenance
 
 - Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
-- `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules` for reminder, inbox and local customization tests.
+- `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules tools.test_handoff` for reminder, inbox, installation and prototype review checks.
 - `./update.sh` refreshes upstream copies for maintainers. Review the diff and check the patches before installing.
 - If you enabled the Codex reminder, run `python3 tools/codex_reminder.py remove` first. Then `./install.sh --uninstall` removes Design Eng and its Claude learning hooks. It keeps Comms, the local profiles and agreed details.
 

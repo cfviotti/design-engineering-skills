@@ -41,3 +41,11 @@ Follow the target's existing boundaries. For example, the host supplies identity
 Keep the normal start intact. Put optional examples and alternatives outside the product surface, with reproducible starting data. Use the same task, content, viewport and input across alternatives. Change one decision, reuse the rest and isolate drafts where the rules differ. Explain what switching preserves or resets. Preserve an accessible reference revision before a large redesign.
 
 Test real journeys in the built app using the project's browser runner, such as Playwright. Drive by visible names and actions. Assert the visible outcome, affected records and an unaffected neighbor. Include keyboard, back, cancel, undo, retry and reopening where meaningful. Check real pointer paths, changing density, overflow and motion visually. A screenshot cannot show whether rapid input causes flicker or a later response overwrites a draft.
+
+## Make the next edit work in either client
+
+At the prototype root, use the project's existing agent instructions. For an independent project, keep one short maintenance note and point both clients to it through their normal project instructions. For example, put this in the prototype's AGENTS.md and reference it from CLAUDE.md. Replace the examples with real paths and commands. Do not overwrite unrelated instructions or change the target product's global guidance.
+
+> For a prototype edit, open the current task, read the affected entries in src/guide and reproduce the problem. Keep the behavior, examples, automated checks and embedded Handoff together in this change. Remove obsolete advice. Run the documented verification command and check the built example before sharing. See the project README for the target revision, preparation, test commands and the boundaries of the mock service.
+
+This also works when a later editor lacks the plugin. Record assumptions close to the behavior they affect. Avoid depending on the original chat, a personal configuration or a session hook to explain how to maintain the prototype.

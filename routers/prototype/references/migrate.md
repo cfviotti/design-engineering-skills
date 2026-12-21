@@ -27,10 +27,12 @@ Seeing the same control in both places does not prove the same action belongs th
 
 ## Prove behavior without freezing implementation
 
-Replay each agreed scenario against both builds using the same data, host size, theme and input. Keep the expected outcome independent of the test driver. Adapt selectors, setup and renderer probes. Compare the moving interaction and its end state. A native control can look different and still pass. A new overlay covering its target fails even if the totals and final screenshot match.
+Compare the agreement, the [current Handoff](handoff.md#every-iteration-including-removals) and both running builds. Both builds can share the same bug. If returning to a saved result should stay quiet, two identical replays still fail. Preserve that case as a regression. A [review record](handoff.md#catch-a-skipped-review) cannot settle a disagreement.
+
+Start with the [executable checks](checks.md) and the outcomes in the guide. If only a brief is available, identify its claims as supplied and name what you could not verify. Replay each agreed scenario against both builds using the same data, host size, theme and input. Keep the expected outcome independent of the test driver. Adapt selectors, setup and renderer probes. Compare the moving interaction and its end state. A native control can look different and still pass. A new overlay covering its target fails even if the totals and final screenshot match.
 
 Include a hidden failure. For example, a drag producing dozens of updates should undo as one gesture. Escape in an input should dismiss that layer before the editor. After a canceled save, reopen and check a sibling entry. Choose cases that matter for this product.
 
 Track each behavior ID against each affected host with its revision, observed result and evidence. Separate verified, discrepant, intentionally changed, deferred and unchecked. Distinguish a local fixture, a mounted app route, a signed-in environment and a real service round trip. A unit test proves none of the later stages by itself.
 
-Move the maintained behavior checks to the destination's normal documentation and tests. Link the frozen reference. Keep active requirements in one place. Report remaining gaps separately from accepted release conditions. Include an exact way to reproduce the most consequential case without reconstructing the conversation.
+During implementation, move the maintained behavior checks to the destination's normal documentation and tests. Link the frozen reference. Keep active requirements in one place. Report remaining gaps separately from accepted release conditions. Include an exact way to reproduce the most consequential case without reconstructing the conversation.
