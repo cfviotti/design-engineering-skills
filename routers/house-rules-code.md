@@ -5,8 +5,9 @@ These rules settle every clash with the vendor skills. When a vendor file says o
 ### Precedence for anything not settled here
 
 1. The project's own rules, docs and words. Where the project's docs say "API", "boundary" or "adapter", use the project's word, even though `codebase-design` asks for its own terms.
-2. These house rules.
-3. The vendor skill.
+2. Matching preferences from the local house rules, if configured.
+3. These plugin defaults.
+4. The vendor skill.
 
 ### A library and the app that uses it
 
@@ -59,6 +60,8 @@ Inside one code base the vendor's own test stands: one caller means direct code,
 - Use `comms:write` for the report and reply where installed.
 
 ## Final check before you answer
+
+Apply the precedence above to every check. When project instructions or a matching local preference replace a default, check against the replacement.
 
 Run this on your output. Fix what fails, silently.
 

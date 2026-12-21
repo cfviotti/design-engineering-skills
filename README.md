@@ -1,6 +1,6 @@
 # Design Eng
 
-A plugin for Claude Code and Codex. Ask for a second look at a screen, try different layouts, tune an interaction or review where a design decision belongs in the code. The project's own design system and engineering guidance take precedence.
+A plugin for Claude Code and Codex. Ask for a second look at a screen, try different layouts, tune an interaction or review where a design decision belongs in the code. These are my own defaults. [Customize the house rules](#customize-the-house-rules) without maintaining a fork.
 
 ## Install
 
@@ -32,7 +32,9 @@ The default mode lets agents select relevant skills. Use `./install.sh --manual`
 
 ## Customize the house rules
 
-Start with the [design defaults](routers/house-rules.md) and [code defaults](routers/house-rules-code.md). For example, a team with Storybook can specify which component library to check first. A team using Tailwind can name its preferred tokens and helper. Neither tool is required.
+I check Storybook before building a new component, reuse Tailwind tokens where available and write button labels in title case. See the [design](routers/house-rules.md) and [code](routers/house-rules-code.md) defaults for the full set.
+
+Prefer “Save changes” over “Save Changes”? The [example file](house-rules.example.md) shows how to change that across projects and how to limit a rule to a single repo.
 
 From your Design Eng checkout, create a local file once.
 

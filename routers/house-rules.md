@@ -5,14 +5,15 @@ These rules settle every clash between the vendor skills. When a vendor file say
 ### Precedence for anything not settled here
 
 1. The project's own rules and components.
-2. These house rules.
-3. The vendor rule with the stronger evidence: a measured value, a cited source or a platform behavior beats an opinion.
-4. For layout, type, color and copy, Krehel. For motion and feel, Emil. For a checklist audit, Vercel.
+2. Matching preferences from the local house rules, if configured.
+3. These plugin defaults.
+4. The vendor rule with the stronger evidence: a measured value, a cited source or a platform behavior beats an opinion.
+5. For layout, type, color and copy, Krehel. For motion and feel, Emil. For a checklist audit, Vercel.
 
 ### Reuse the project's design system
 
-- If the project uses Storybook, check its stories for an existing component and its states before building a new control. Follow the project's component APIs.
-- If the project uses Tailwind, prefer its configured tokens and class composition helper over one-off values or a new utility. Keep the existing styling approach in projects that use other tools.
+- **Storybook first.** When the project has Storybook, find the closest existing story and check the states it covers. Reuse that component before building your own. If it falls short, explain what it cannot do before introducing a new primitive.
+- **Use the project's Tailwind tokens.** Reuse its spacing, color and type scales and its class composition helper. If it uses a different styling system, follow that system.
 
 ### Copy
 
@@ -92,6 +93,8 @@ Run these only when the user names them: Krehel `afk`, `upskill`, `build-design`
 - Ask before any skill installs a package or tool (Emil's `fix-layout-shift` wants `playwright-core` and `ffmpeg`). Say what it installs and why, then wait for a yes.
 
 ## Final check before you answer
+
+Apply the precedence above to every check. When project instructions or a matching local preference replace a default, check against the replacement.
 
 Run this on your output and on any copy or code you wrote. Fix what fails, silently.
 
