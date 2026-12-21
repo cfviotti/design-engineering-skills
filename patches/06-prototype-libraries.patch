@@ -1,0 +1,27 @@
+Route component selection through the installed house rules. The pinned vendor copy does not include its library picker. Apply the project and prototype motion preferences before the generic examples.
+
+--- a/emil/animate/SKILL.md
++++ b/emil/animate/SKILL.md
+@@ -67,5 +67,5 @@
+ ### 3. Pick the tool — cheapest that works
+ 
+-Walk down; stop at the first that fits.
++For a prototype, follow the component and motion choices in the Design Eng house rules first. Use the table below only for choices left open by the project and those rules.
+ 
+ | Need | Tool |
+@@ -79,5 +79,5 @@
+ CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
+ 
+-If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and read `../pick-ui-library/SKILL.md` to pick one. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
++If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — use the component selection rules in the Design Eng house rules. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
+ 
+ ### 4. Pick the properties
+--- a/emil/gestures/SKILL.md
++++ b/emil/gestures/SKILL.md
+@@ -10,5 +10,5 @@
+ ## First decision: build it, or use a solution that exists?
+ 
+-Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and Escape-to-close. That is weeks of edge cases, not an afternoon. **For a bottom sheet / drawer, default to [Base UI's Drawer](https://base-ui.com/react/components/drawer)** (`@base-ui/react/drawer`): swipe-to-dismiss, snap points, and focus trapping, because this is hard to hand-roll. If the project already uses another drawer library, such as Vaul, keep it. Build the gesture yourself only when no library covers the interaction (custom swipe cards, bespoke drag interactions). When unsure, read `../pick-ui-library/SKILL.md`.
++Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and Escape-to-close. That is weeks of edge cases, not an afternoon. **For a bottom sheet / drawer, default to [Base UI's Drawer](https://base-ui.com/react/components/drawer)** (`@base-ui/react/drawer`): swipe-to-dismiss, snap points, and focus trapping, because this is hard to hand-roll. If the project already uses another drawer library, such as Vaul, keep it. Build the gesture yourself only when no library covers the interaction (custom swipe cards, bespoke drag interactions). For component selection, follow the project and the Design Eng house rules first.
+ 
+ ## The two phases of every gesture

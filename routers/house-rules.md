@@ -14,6 +14,7 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 - **Storybook first.** When the project has Storybook, find the closest existing story and check the states it covers. Reuse that component before building your own. If it falls short, explain what it cannot do before introducing a new primitive.
 - **Use the project's Tailwind tokens.** Reuse its spacing, color and type scales and its class composition helper. If it uses a different styling system, follow that system.
+- **When a React prototype has no component system or preference**, start with shadcn/ui and Motion-Primitives. Check ReUI, Magic UI or Aceternity UI only for a specific gap. A missing control in an established design system does not switch the project to those defaults. Keep using the project's public components and extension rules.
 
 ### Copy
 
@@ -25,6 +26,7 @@ These rules settle every clash between the vendor skills. When a vendor file say
 ### Motion (owned by /feel)
 
 - Motion has a job. Add it where it confirms that the interface heard the user, shows where something came from or went, makes a state change readable, or stops content from jumping (Emil's purposes). A new screen, flow or component gets a motion pass before it is called done; `feel` describes the pass. Motion with no such job stays out, and so does anything that loops or moves data the user is reading.
+- In React prototypes, prefer Motion for React (`motion/react`, formerly Framer Motion). Use CSS only where it fits better, such as an existing primitive whose unmount depends on CSS animation events. Keep standalone animated illustrations self-contained with scoped CSS inside the SVG. Reach for React or JavaScript there only for actual interaction or runtime data. Respect project restrictions and reduced motion in either case.
 - When several things change at once, follow Emil's `choreograph` for order and overlap.
 - Spring bounce is 0. No overshoot in product UI.
 - Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.

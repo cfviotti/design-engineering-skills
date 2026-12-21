@@ -15,7 +15,7 @@ Recognizable from one prototype to the next. The user should always know where t
 
 ## One entry point, any interior
 
-Anchor a nonmodal popover below the options trigger in the prototype layer. It overlays the work area without resizing it and stays inside the visible host. For a handful of controls, use a small natural-width panel. For rich content, expand into a wide panel with named sections, optional search, navigation or a live example. A narrow container can use a single-column sheet. Keep one scroll area for the content and keep dismissal reachable in short windows.
+Anchor a nonmodal popover below the options trigger in the prototype layer. It overlays the work area without resizing it and stays inside the visible host. For a handful of controls, use a small natural-width panel. For rich content, expand into a wide panel with named sections, optional search, navigation or a live example. A narrow container can use a single-column sheet. Keep one scroll area for the content and keep dismissal reachable in short windows. Let a pinned form scroll normally if it cannot fit. Keep the first match or empty state visible after typing, before any test runner scrolls to a result. Limit tooltips that repeat the label to icon-only states.
 
 Let the caller supply real content, such as a list, thumbnail gallery, error simulator, timeline, editable dataset or nested layout. No fixed schema of switches. The shared shell owns placement, dismissal, focus, theme and sizing. The scenario owns its controls and state. For inputs and forms use normal dialog or popover semantics, never an ARIA menu of fields.
 

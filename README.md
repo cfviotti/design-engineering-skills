@@ -42,6 +42,8 @@ Start with `/design-eng:prototype` in Claude Code or `$design-eng:prototype` in 
 
 The skill checks [how the target is built](routers/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
 
+For a React prototype with no existing component preference, start with shadcn/ui and Motion-Primitives. Prefer Motion for UI animation. Keep standalone animated illustrations self-contained in SVG. [How to choose a component](routers/prototype/references/build.md#choose-components-and-motion) covers the exceptions and the other libraries to consider when a piece is missing.
+
 Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
 
 Keep [the guide](routers/prototype/references/handoff.md) and [executable checks](routers/prototype/references/checks.md) current as you change the flow. For example, edit a reminder, leave to read the guide, then come back. A browser test should catch a lost draft. Handoff explains why the draft belongs to that meeting and what a save affects. At [migration](routers/prototype/references/migrate.md), replay those checks in the destination, even when the implementation changes completely.

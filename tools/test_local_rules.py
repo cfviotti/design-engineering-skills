@@ -61,6 +61,9 @@ class LocalRulesTest(unittest.TestCase):
                     for link in re.findall(r"\]\(([^)]+)\)", text):
                         if "://" not in link:
                             self.assertTrue((doc.parent / link.split("#")[0]).is_file(), link)
+                for name in ("animate", "gestures"):
+                    routed = (dist / "skills" / ("feel-" + name) / "SKILL.md").read_text()
+                    self.assertNotIn("../pick-ui-library/SKILL.md", routed)
                 self.assertTrue((skill / "assets" / "check-bar.cjs").is_file())
                 subprocess.run([sys.executable, skill / "scripts/check_handoff.py", "--help"],
                                cwd=root, env=env, check=True, stdout=subprocess.PIPE)

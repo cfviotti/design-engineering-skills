@@ -13,9 +13,23 @@ Record a short compatibility note in the project's engineering notes. Keep inter
 | Reuse | Shared and domain components, supported imports, stories, tokens, class helper, existing data hooks and schemas | Use the real controls and domain conventions. Follow the app's styling restrictions throughout. |
 | Ownership | A neighboring feature's folders, state, queries, validation and tests | Mirror the boundaries you actually need. Avoid generating empty layers from a generic template. |
 
-If the destination is unknown, ask for it when that changes the build. For a standalone idea, choose and document a provisional stack and the assumptions to revisit. Never claim compatibility you could not check.
+If the destination is unknown, ask for it when that changes the build. For a standalone idea, record a provisional stack and the assumptions to revisit. Never claim compatibility you could not check.
 
-### Reuse a package that is not published
+## Choose components and motion
+
+Resolve **components** and **animation** separately. A product might specify one and leave the other open. Respect its framework, versions, design system and import boundaries in both the prototype bar and product. Verify the actual lint rules and an existing import. A library using a dependency internally does not make it an approved public entry point.
+
+- **A product with wrappers.** Use the public wrapper for a dialog, even when it contains shadcn/ui. If the wrapper lacks an interaction, look for a supported composition, extension or isolated substitute. Do not bypass it by copying another dialog. Check the built feature for disallowed imports and duplicate controls.
+- **An unconstrained React prototype.** Start with [shadcn/ui](https://ui.shadcn.com/docs) for controls, Tailwind for styling and [Motion-Primitives](https://github.com/ibelick/motion-primitives) for suitable animated patterns. If no platform is prescribed, use a compatible React and TypeScript setup. Bring in only the pieces the task calls for.
+- **A specific unmet need.** Identify the missing behavior before considering [ReUI](https://reui.io/), [Magic UI](https://magicui.design/) or [Aceternity UI](https://ui.aceternity.com/). Pick an established compatible component. Inspect its source, license, dependencies, focus, theme and motion. Keep one design language. Skip unrelated effects and extra providers. Do not install an entire collection for one control.
+
+Prefer [Motion for React](https://motion.dev/docs/react-installation) (`motion/react`, formerly Framer Motion) for UI animation, including transitions between states, gesture feedback, layout, sequencing and interrupted exits. Keep stable keys. Respect existing motion policy, reduced motion and keyboard input. Never animate the same property on the same element with two engines.
+
+Use CSS for UI motion only when it has a concrete advantage. For example, a library popover can own its CSS exit and focus lifecycle while Motion reveals a newly selected panel inside. A CSS state selector can handle a native press before hydration. Use the target's allowed styling path. A familiar snippet alone is no reason to choose CSS.
+
+For a **standalone animated illustration**, put scoped CSS and keyframes inside the SVG file. Give it a useful still state and honor reduced motion within the file. Test it in its real embedding context. Use interactive SVG with React or JavaScript when a gesture, live data or app state actually drives the drawing.
+
+## Reuse a package that is not published
 
 Prefer a supported workspace dependency or a pinned published version. When redistribution is permitted within the intended audience, a local package works too.
 
