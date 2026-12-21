@@ -116,7 +116,7 @@ fi
 MODE="$(cat "$MODE_FILE" 2>/dev/null || echo auto)"
 [ "$MODE" = auto ] || [ "$MODE" = manual ] || die "bad mode in .mode: $MODE"
 
-python3 "$ROOT/tools/test_keep_active.py" || die "keep_active.py no longer recognises skill names correctly; see the failures above"
+python3 -B "$ROOT/tools/test_keep_active.py" || die "keep_active.py no longer recognises skill names correctly; see the failures above"
 
 BUILD="$ROOT/.dist.tmp"
 rm -rf "$BUILD"
@@ -247,7 +247,10 @@ shutil.rmtree(dest / "agents", ignore_errors=True)
 codex_yaml(dest, "Grilling", "A relentless interview about a plan, decision or idea (Matt Pocock)", mode == "auto")
 
 # plugin/ ships as it is: the hooks that keep look and feel in force, and the design critic agent.
-shutil.copytree(f"{root}/plugin", build_p, dirs_exist_ok=True)
+shutil.copytree(
+    f"{root}/plugin", build_p, dirs_exist_ok=True,
+    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+)
 no_dashes((build_p / "agents" / "design-critic.md").read_text(), "design critic")
 
 # Claude caches local plugins by version, including a switch between manual and auto.
