@@ -35,6 +35,23 @@ test("S1 keeps a deliberate choice equal to the old default", async ({ page }) =
 
 Stopping at "Saved" would miss the defect. If the promise is visual, assert the user-visible result as well as any event or underlying data. If the renderer changes, replace the probe and replay the same scenario. Avoid assertions about component names, CSS strings or drawing calls as the only proof of a behavior.
 
+## Compare the operation across implementations
+
+For service-dependent behavior, define the expected outcome once, independently of either implementation. Drive the same cases through the simulator and the destination's operation against isolated test data. Change setup, authentication, transport and field mapping as needed. Keep the intent, observable response and stored consequences the same. Never compute the expected answer from the mock. A missing implementation stays pending.
+
+For example, [S3 in Handoff](handoff.md#worked-example) assumes the user must review again after a newer edit. The [runnable Node example](../assets/check-reviewed-save.cjs) takes a driver with two functions. Seed North and South at 30 in a fresh isolated fixture for each run. Return independent snapshots from `read`. Map only an actual revision conflict to `conflict`. Pass the original request identity and revision through unchanged.
+
+```js
+const { checkReviewedSave } = require("./check-reviewed-save.cjs")
+// Each driver uses its own disposable data. Use the project's normal setup and cleanup.
+test("S3 in the simulator", () => checkReviewedSave(simulatedStores))
+test("S3 in the service", () => checkReviewedSave(integrationStores))
+```
+
+The example deliberately ignores the first acknowledgement. It catches a service that replays an outdated success and one that writes twice with a new revision. It does not drop network traffic, exercise another actor's permissions or count external effects. Where those matter, test the client losing the response after commit, a second actor changing scope, and the actual number of downstream effects at their owners. Test rejection before commit separately. Preserve the draft and verify the recovery someone sees.
+
+Adapt the case to the agreed contract. Some systems replay the original receipt and require a separate status read. In that case check that the UI reconciles with the latest state. Do not impose the example's conflict policy, field names, language or test runner on the product.
+
 ## Keep the checks useful
 
 - **On the first path**, create a documented verification command that works from a clean checkout. Include build and applicable project checks, domain cases and at least one real journey through the built artifact. Mock the service rather than the controls under test. Pin or seed variable data. Use actual user actions, explicit state and a controlled clock instead of sleeps.

@@ -22,8 +22,19 @@ Seeing the same control in both places does not prove the same action belongs th
 1. Check current services, schema validators, loaders, caches, UI primitives and adjacent feature patterns again. An operation that was missing at prototype time may already exist. Trace both reads and writes. Document what remains proposed.
 2. For each part, choose reuse, adaptation, replacement or retirement with a reason. Reuse product components first. Extend a shared capability when the need is genuinely shared and in scope. Keep product policy local. Rebuild tangled prototype code from the behavior cases. Do not port the demo host, toolbars, shortcuts for reviewers, fake data, generators, standalone packaging or test-only controls into the product.
 3. Preserve stable identity, valid zeros, unknown fields, explicit choices equal to defaults, and the distinction between display order and stored order. Test the actual round trip. Keep view state out of domain writes. Check permissions, partial failure, stale revisions, duplicate retries and affected scope where relevant.
-4. Connect available read and write paths within the requested scope. For a missing service, keep the proposed contract explicit and the simulation isolated. If an in-product trial was requested, make it reachable through the intended route with isolated data and no real writes. A component story cannot substitute for that path. Do not silently substitute a mock for a production operation.
+4. Connect the required read and write paths within scope. For a full implementation, follow the operation through the stack below. For a frontend-only request or an unavailable external dependency, name the gap and keep the simulation isolated. For an in-product trial, make the example reachable through the intended route with isolated data and no real writes. A component story cannot substitute for that path.
 5. Keep any needed fallback functional. If retiring an old path, verify every caller can use the replacement first, then remove unused routes, imports, flags and dependencies within scope. Check rollback and existing data. A request to retire a path remains outstanding until removed or explicitly deferred.
+
+## Follow the operation through the stack
+
+For each [service promise](services.md), decide whether the product can already uphold it. Recheck every caller that can change the same data. A new UI on a legacy endpoint can still lose an edit if another writer silently drops the new field.
+
+- **Existing capability.** Reuse the authorized operation, shared schemas and client. Confirm it preserves the promised scope and failure behavior. An endpoint with a similar name is only a lead.
+- **Missing capability in scope.** Implement the smallest complete path across the necessary layers, including backend work. Update the project's conceptual API and shared contract, then the service and its callers. Use the existing authorization, validation, persistence, concurrency and event mechanisms. Put guarantees at their owner. The server must recheck the reviewed scope before committing even if the UI already checked it.
+- **Changed data.** Test existing records and older writers. Plan schema compatibility, any backfill, rollout order and rollback before relying on the new fields. Keep implementation separate from applying a data migration, deploying or enabling a feature. Respect the requested scope for each.
+- **Replace the simulation.** Connect the product client, handle invalidation and recovery, and run the [same outcome checks](checks.md#compare-the-operation-across-implementations) against isolated product infrastructure. Keep useful simulations in development and tests. Verify the shipped path neither loads mock handlers nor silently falls back to simulated success.
+
+If the real operation disagrees with the prototype, compare both against the agreement. Identify a simulation error, an implementation gap or a product decision. Fix what is in scope. Record unresolved differences beside the affected behavior. A working interface with a missing required service is still incomplete.
 
 ## Prove behavior without freezing implementation
 

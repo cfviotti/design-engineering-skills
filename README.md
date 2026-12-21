@@ -38,11 +38,13 @@ Start with `/design-eng:prototype` in Claude Code or `$design-eng:prototype` in 
 - **Build.** “Prototype changing a reminder for one meeting in our calendar app. I want to see whether someone understands who will get notified. Keep all changes local.”
 - **Iterate.** “Try editing an entire series. Keep the single meeting as the default. Make it possible to recover from a failed save.”
 - **Review.** “Which behaviors and tests must carry over from this demo? Check both the calendar and meeting detail entry points. Report gaps only.”
-- **Migrate.** “Implement the agreed flow in the app. Use the real components and services. Verify both entry points and preserve existing reminders.”
+- **Migrate.** “Implement the agreed flow in our app, including the missing server operation. Verify both entry points and preserve existing reminders.”
 
 The skill checks [how the target is built](skills/prototype/references/build.md) before choosing a stack. It brings in Frame, Carve, Look and Feel when their decisions arise. Comms helps with explanations when available.
 
 A prototype for an existing app follows its component and motion conventions from the first build. My [stack defaults](preferences/stack.md) fill the gaps for a new project. [See how to check the destination](skills/prototype/references/build.md#choose-components-and-motion).
+
+You can try capabilities the product doesn't have yet. For example, the current calendar might save immediately. Prototype reviewing the affected meetings before saving. Keep the actual client when possible and [simulate the proposed operation](skills/prototype/references/services.md). Try losing a response after the save and retrying after someone else edits the series. Replay the same checks against the real service during migration.
 
 Every working build includes a [prototype bar](skills/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. It stays open while you change settings and switch scenarios. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
 
@@ -54,7 +56,7 @@ Keep [the guide](skills/prototype/references/handoff.md) and [executable checks]
 | --- | --- |
 | Layout, interaction and review standards | [preferences/design.md](preferences/design.md) |
 | Code boundaries and ownership | [preferences/engineering.md](preferences/engineering.md) |
-| Component libraries, styling and animation choices | [preferences/stack.md](preferences/stack.md) |
+| Component libraries, styling, motion and API mocking defaults | [preferences/stack.md](preferences/stack.md) |
 | Personal or project-specific exceptions | Copy [preferences/overrides.example.md](preferences/overrides.example.md) as shown below. |
 
 Project instructions come first. Local preferences apply only where they match. The shared design rules guide the work, upstream skills supply specialist advice and the stack fills open technology choices. For example, a project may require its own dialog while leaving animation choices open.
@@ -105,6 +107,7 @@ This registers both plugins. It does not enable background reviews or change you
 
 - Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
 - `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules tools.test_handoff` for reminder, inbox, installation and prototype review checks.
+- Run `node --test tools/test_reviewed_save.cjs` to exercise the example save contract, including two deliberately broken behaviors. Use the [prototype trials](tools/prototype-evals.md) to check what a fresh agent actually builds in Claude Code and Codex.
 - `./update.sh` refreshes upstream copies for maintainers. Review the diff and check the patches before installing.
 - If you enabled the Codex reminder, run `python3 tools/codex_reminder.py remove` first. Then `./install.sh --uninstall` removes Design Eng and its Claude learning hooks. It keeps Comms, the local profiles and agreed details.
 

@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build or iterate a high-fidelity interactive product prototype with realistic mock services, a living handoff and executable checks. Use for working demos, prototype handoff reviews, moving an agreed flow into the app, or deciding which behaviors and tests should carry over from a demo. For a static mockup, a layout comparison alone or a routine product change, use the relevant design or code skill directly.
+description: Build or iterate a high-fidelity interactive prototype, explore future APIs with realistic mocks, review a prototype handoff, or migrate an agreed experience across the product stack. Use for working demos and deciding which behaviors and tests should carry over. For static mockups, layout comparisons alone or routine product changes, use the relevant design or code skill directly.
 {{CLAUDE_INVOCATION}}---
 
 # Prototype
@@ -11,11 +11,13 @@ Give someone a real task they can finish without you explaining the controls. Gi
 
 **Turn behavior into executable checks.** Read [what to automate](references/checks.md) for every build, iteration and migration. Write the tests with the feature. Link behavior IDs to runnable evidence. The guide explains intent and judgment that a test alone cannot convey.
 
+**Design for the task the user wants to make possible.** When a flow depends on a service, read [services and the conceptual API](references/services.md) before choosing a mock, changing the operation or migrating it. Inspect what exists, identify what the experience needs and make any difference explicit. A missing endpoint can be a design opportunity. A promise made by a simulation remains unverified in the product.
+
 ## Pick up the right work
 
 - **New prototype.** Identify the user, the decision the prototype should help settle, what happens today and a task that would expose a bad design. Read [the build guide](references/build.md) before scaffolding. State the destination, what you will reuse, what you will simulate and the first thing the user can try.
 - **Iteration.** Open the current version at the reported state. Read the active requirements, past decisions and relevant tests. Recheck [the target stack](references/build.md#choose-components-and-motion) before introducing a control or animation. Reproduce the issue before changing anything. Trace what else uses the same behavior. Preserve the user's other decisions. A question about a design calls for reasoning. A request to try an alternative can leave the original available.
-- **Migration or readiness review.** Read [the migration guide](references/migrate.md). Assess if asked to assess. Change the product only when asked to implement there. A working prototype grants no permission to enable real writes, publish or remove another route.
+- **Migration or readiness review.** Read [the migration guide](references/migrate.md). Assess if asked to assess. For implementation, follow the agreed behavior through the necessary layers, including missing backend capabilities within scope. A working prototype grants no permission to enable real writes, publish or remove another route.
 
 When a session changes, resume from the project's handoff, current source and actual running version. Reconcile newer feedback against them. If they disagree, identify which observation or decision changed. Do not silently turn a bug into the new requirement.
 
@@ -23,7 +25,7 @@ For a question or a read-only assessment, answer from the supplied evidence and 
 
 ## Bring in the relevant skills
 
-Use the project's instructions, then matching local rules, then the plugin defaults. Read `{{ROOT}}/house-rules.md` for interface work and `{{ROOT}}/house-rules-code.md` for code. For each applicable row below, read `{{ROOT}}/skills/<name>/SKILL.md` and follow its routing, including the relevant underlying files. Apply each relevant pass once per change. If a house rule points back here, continue where you were. No separate invocation from the user is needed.
+Use the project's instructions, then matching local rules, then the plugin defaults. Read `{{ROOT}}/house-rules.md` for interface work and open stack choices, including API mocks. Read `{{ROOT}}/house-rules-code.md` for code. For each applicable row below, read `{{ROOT}}/skills/<name>/SKILL.md` and follow its routing, including the relevant underlying files. Apply each relevant pass once per change. If a house rule points back here, continue where you were. No separate invocation from the user is needed.
 
 | When | Use it for |
 | --- | --- |
@@ -36,7 +38,7 @@ Use `comms:write` if installed when explaining a tradeoff, writing the handoff o
 
 ## Iterate around the task
 
-1. Build one complete path through the intended product context. Include a meaningful consequence and a way to recover. Use the real stack and controls. Let mock services supply the future behavior. Keep demo scenarios, variants, reset and **Handoff** in a separate prototype bar. Keep **Prototype Options** open while the reviewer adjusts multiple settings. Close it when they dismiss it.
+1. Build one complete path through the intended product context. Include a meaningful consequence and a way to recover. Use the destination's stack and controls. Keep demo scenarios, variants, reset and **Handoff** in a separate prototype bar. Keep **Prototype Options** open while the reviewer adjusts multiple settings. Close it when they dismiss it.
 2. Use it from the normal starting point with no shortcuts. Before a consequential action, can someone tell what will change, for whom, what stays untouched and what happens on return? Change the flow if an explanation in the guide is carrying the interface.
 3. For a consequential fork, give a recommendation, the strongest objection and a concrete case that distinguishes the options. Ask about the decision that changes the experience. Continue independent work. When feedback repeats, trace the failure back to the decision the user could not make. Check earlier steps. Ask yourself what would still confuse someone after your proposed fix. A louder confirmation may leave the real problem intact if the person never chose what they were confirming.
 4. Update the behavior, rationale, motion, examples, checks and Handoff in the same iteration. Retire superseded behavior. Run a targeted regression and replay the surrounding journey on the built artifact. Check the default as well as an alternative you changed.

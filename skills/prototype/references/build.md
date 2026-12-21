@@ -35,15 +35,11 @@ Prefer a supported workspace dependency or a pinned published version. When redi
 
 Recheck actual imports, new styles, dependency versions and duplicate controls after the first working slice and when the feature grows. Installing a design system proves nothing about how much of it the screen uses.
 
-## Simulate the service, exercise the feature
+## Choose a complete first task
 
-Follow the target's existing boundaries. For example, the host supplies identity and permissions, a feature hook calls the service, the domain computes the result, and UI displays it. The demo alone owns scenario selection, fixtures, reset, artificial delays and failure injection. A second consumer should be able to mount the feature without the demo bar. Prove that with a small independent consumer when reuse across hosts is part of the question.
+Trace one action from the normal starting point through its consequence and recovery. Include the surrounding product shell and a second consumer when reuse is part of the question. The feature must work without the prototype bar. Keep fixtures, scenario selection, reset and failure injection in the prototype host.
 
-- Trace what the current service really accepts and preserves. Mark future operations as proposed. Design for the intended task even when today's backend lacks an operation.
-- Route the real user action through a replaceable service using the intended request, response and errors. Simulate state changes by stable identity. Make reopening read the resulting state. Keep unsaved drafts, saved data and transient view state separate. Avoid success screens wired directly to a fixture name.
-- Use synthetic data that fits the schema and has relationships. Change the shape as well as the count. A second dataset with different names, ordering and missing optional fields should work without editing feature code.
-- Pick failures that expose the design. Try an empty start, a crowded workspace, an unsuccessful save, stale data or permission loss as appropriate. Control latency and ordering. Distinguish fresh work from an immediate return. A late response after reset or navigation must not change the new session.
-- Make simulated effects explicit in the prototype shell and guide. Keep customer copy about the intended outcome. Verify the mock path makes no real mutations, uploads or notifications.
+If an operation depends on a service, follow [the service guide](services.md) before building the first path. Establish where the artifact must run, including downloaded or embedded copies. For a local interaction such as arranging items before sharing, implement the interaction itself. Simulate only the external work.
 
 ## Make experiments comparable
 

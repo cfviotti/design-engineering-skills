@@ -12,6 +12,12 @@ Use [the checks guide](checks.md) to turn each reliable expectation into a runna
 4. **Evidence and open decisions.** Distinguish agreed behavior, an experiment someone can try, an unbuilt idea and a retired choice. Separately record what was observed, where, on which revision and what remains unchecked. A simulated pass is evidence about the simulation. Mark known discrepancies directly.
 5. **Changes.** Keep the current instructions unambiguous. Move obsolete instructions and their rationale into history. For an intentionally replaced outcome, link old and new IDs. Never recycle an ID. Keep an ID when correcting an implementation to match the same intent.
 
+## Connect the experience to the service
+
+For a consequential behavior, use its ID to connect the user's action, the [operation](services.md) and the [checks](checks.md#compare-the-operation-across-implementations). Keep the visible guide readable. State what is simulated, who is affected and what recovery looks like. Keep private schema details, source locations and test commands in the project.
+
+Track three independent facts. A behavior can be agreed, its supporting operation still proposed, and the browser check passing only against a mock. Name the environment for each result. If an operation changes, revisit dependent flows, examples, tests and recovery copy in that iteration. Avoid duplicating a separate API manual in Handoff.
+
 ## Worked example
 
 **Try it** · A manager tries a new shipping schedule before applying it. Open the example with two stores. Both inherit a 30-minute cutoff. Every change stays in this demo.
@@ -19,6 +25,8 @@ Use [the checks guide](checks.md) to turn each reliable expectation into a runna
 **S1 · Keep my own cutoff** · Agreed. In North, choose **Custom**, enter 30 and save. Reopen. North shows **Custom** even though it still reads 30. Change the shared default to 20. South follows it. North stays at 30 until **Use Shared Default**. A manager who chose a fixed cutoff should never have it silently follow a later policy change.
 
 **S2 · Preview without applying** · Experiment. Try 20 in the preview, then cancel and reopen. Neither store changes. Applying the preview to every store is an open decision.
+
+**S3 · Retry after a newer edit** · Agreed in this example. North saves 20, but the reply is lost. Another manager then saves 15. Retrying the first change should explain that the setting changed, show the current 15 and keep the original 20 available for review. South stays untouched. The proposed reviewed save is simulated. The [retry case](checks.md#compare-the-operation-across-implementations) checks the response and stored value. Check the draft separately in the interface. Real service verification is pending.
 
 **M1 · Confirm a fresh calculation** · Linked to S2. When a new calculation succeeds, trace the changed row's outline once over 240 ms, ease out, while the text updates immediately. Pointer and touch use the same cue. A new edit cancels it. Returning to saved results, keyboard use and reduced motion show the final state immediately. A failure leaves the old result labeled and offers retry. This cue distinguishes an update from a return.
 

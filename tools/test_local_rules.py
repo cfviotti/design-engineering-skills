@@ -81,5 +81,8 @@ class LocalRulesTest(unittest.TestCase):
                     routed = (dist / "skills" / ("feel-" + name) / "SKILL.md").read_text()
                     self.assertNotIn("../pick-ui-library/SKILL.md", routed)
                 self.assertTrue((skill / "assets" / "check-bar.cjs").is_file())
+                for resource in ("references/services.md", "assets/check-reviewed-save.cjs"):
+                    self.assertEqual((skill / resource).read_bytes(),
+                                     (root / "skills/prototype" / resource).read_bytes(), resource)
                 subprocess.run([sys.executable, skill / "scripts/check_handoff.py", "--help"],
                                cwd=root, env=env, check=True, stdout=subprocess.PIPE)
