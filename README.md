@@ -1,53 +1,72 @@
-# design-engineering-skills
+# Design Eng
 
-Caio's design-engineering setup for Claude Code and Codex, installed as one plugin, `design-eng`: three design skills (each a router over one author's skills, all bound by one set of house rules), a problem-framing skill that runs before them, his two reviewed profiles, and a learning loop that captures his corrections without enforcing them until he approves them.
+A plugin for Claude Code and Codex. Ask for a second look at a screen, try different layouts, tune an interaction or review where a design decision belongs in the code. The project's own design system and engineering guidance take precedence.
 
-| Skill | What it covers | Built from |
-| --- | --- | --- |
-| `design-eng:look` | Layout, type, color, surfaces, copy, edge cases, states, variants, design reviews | Jakub Krehel's skills |
-| `design-eng:feel` | Animation, transitions, gestures, press and hover feel, jank, layout shift | Emil Kowalski's skills |
-| `design-eng:audit` | A checklist pass against the Web Interface Guidelines, reported as `file:line` | Vercel's web-design-guidelines |
-| `design-eng:frame` | Before a new feature or flow: who it is for, the job, tagged evidence, today, company effect, one signal and one guardrail, then directions | House skill; sources listed at its end |
+## Install
 
-| `design-eng:learn-taste` | Review captured UI and UX corrections into the design profile (manual only) | Adapted from Emil Kowalski's learn-taste |
-| `design-eng:learn-standards` | Review captured engineering corrections into the engineering profile (manual only) | Same loop, engineering lens |
+Use Bash, Git, Python 3.11+ and at least one client CLI. Keep the checkout in place. The generated skills refer back to files in it.
 
-Every vendor skill also installs on its own, manual-only, under its router: `design-eng:look:better-layout`, `design-eng:feel:animate` and so on (`/design-eng:look:better-layout` in Claude Code, `$design-eng:look:better-layout` in Codex). Each reads the house rules first. Left out: Krehel's `better-motion` and Emil's `break-ui` and `prototype` (the house rules route that work elsewhere), Emil's `learn-taste` (ours replaces it), and Vercel's guidelines (that is `audit` itself). In Claude Code, `/look` still works as a shorthand for `/design-eng:look`.
-
-## Profiles
-
-`profiles/design-profile.md` and `profiles/engineering-profile.md` are the only rules. Both global instruction files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) point to them. New rules enter only through a review.
-
-## The learning loop
-
-1. **Capture, never enforce.** A SessionStart hook tells every Claude Code session to log corrections (explicit ones, edits to files the agent wrote, repeated nudges, rejections, confirmed non-obvious choices) as candidates in `learn/inbox/`, one file each (`learn/FORMAT.md`). Codex gets the same instruction from `~/.codex/AGENTS.md`.
-2. **Background sweep.** The same hook starts `tools/sweep.sh` at most every 20 minutes, and a PreCompact hook runs it on a long session before it is summarized. It reads only new text from Claude Code and Codex transcripts (`tools/digest.py`), and a headless Claude writes or merges candidates and flags narrow ones. Sessions that are never closed are still swept.
-3. **Review at 24.** When 24 or more candidates wait, the next session opens by offering `/design-eng:learn-taste review` and `/design-eng:learn-standards review`. You keep, narrow, kill or turn each into a code check; kept rules go to the profile, every reviewed candidate goes to `learn/archive/` with its verdict.
-4. **Blank slate.** Install marks every existing transcript as read, and nothing is imported from auto-memory, which keeps working as before.
-
-State (offsets, the sweep log, the last digest) lives in the git-ignored `.learn-state/`.
-
-## How it fits together
-
-- `vendor/` holds exact copies of the upstream skills, pinned in `vendor/VENDOR.lock`. They are never edited by hand and never installed as skills, so they cannot trigger on their own.
-- `patches/` changes the few vendor lines that contradict the house rules (dashes, title case, overflow masking, accessibility as blockers). A patch that stops applying after an update fails the build loudly.
-- `routers/` holds the three router skills, `frame` (a house skill, not a router, with no house rules inlined since they cover UI) and `house-rules.md`, which is inlined into each router at build time, followed by a final check the agent runs before answering.
-- `learn/` holds the method, the candidate format, the inbox and the archive; `hooks/` and `tools/` run the capture.
-- `install.sh` builds `dist/` as the `design-eng` plugin (vendor copies with the patches applied, the routers, `frame`, the learn skills and each vendor skill on its own), registers `.claude-plugin/marketplace.json` as a local marketplace in Claude Code and Codex, installs the plugin in both, and adds the two learn hooks to `~/.claude/settings.json`. Claude Code reads `dist/` in place, so a rebuild shows at the next session or after `/reload-plugins`. Codex keeps a copy, which every install refreshes.
-
-## Commands
-
-```bash
-./install.sh            # rebuild and link, keeping the current mode
-./install.sh --auto     # agents may pick look, feel, audit or frame on their own (default)
-./install.sh --manual   # they run only when called by name: /design-eng:look in Claude Code, $design-eng:look in Codex
-./install.sh --check    # prove the patches still apply, without touching anything
-./install.sh --uninstall  # removes the plugin, the marketplace and the learn hooks
-./update.sh             # pull upstream changes into vendor/ for review; installs nothing
+```sh
+git clone https://github.com/cfviotti/design-engineering-skills.git
+cd design-engineering-skills
+./install.sh --check
+./install.sh
 ```
 
-After `./update.sh`, read `git diff vendor/`, run `./install.sh`, then commit.
+The installer builds the plugin locally, registers it with each available client and creates empty local profiles if missing. Set `CODEX` to the executable path if needed. Review the plugin hooks in your client before trusting them. Start a new session.
 
-## Licenses
+Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a screenshot and “What can someone understand before scrolling? Show me two ways to make the next step obvious.”
 
-Krehel's and Emil's skills are MIT (`vendor/krehel/LICENSE`, `vendor/emil/LICENSE`). Vercel's guidelines carry their own license in `vendor/vercel/`.
+| Skill | When to use it |
+| --- | --- |
+| `frame` | Identify the problem, audience and evidence before choosing a solution. |
+| `look` | Compare layouts, improve hierarchy, review copy or check edge cases. |
+| `feel` | Tune transitions, press feedback, gestures and motion. |
+| `audit` | Check a UI against Vercel's Web Interface Guidelines. |
+| `carve` | Decide what a library should own and what belongs in the calling app. |
+| `seam-check` | Find places a branch duplicates a decision across modules. It reports first. |
+| `grilling` | Interview the author about unresolved choices in a plan. |
+| `learn-taste` and `learn-standards` | Review suggested preferences and approve or reject each one. Manual only. |
+
+The default mode lets agents select relevant skills. Use `./install.sh --manual` for explicit invocation or `./install.sh --auto` to switch back. Bundled skills can also be selected directly, for example `design-eng:look:better-layout`. These individual skills are manual only.
+
+## Using Comms alongside Design Eng
+
+[Comms](https://github.com/cfviotti/communication-skills) helps explain decisions and write PRs for readers who haven't seen the conversation. Design Eng works independently. To install both, keep the checkouts side by side and run these commands from this repository.
+
+```sh
+git clone https://github.com/cfviotti/communication-skills.git ../communication-skills
+./install.sh --with-comms
+```
+
+This registers both plugins. It does not enable background reviews or change your global instructions.
+
+## What stays on your machine
+
+**Session context.** The [plugin hooks](plugin/hooks/keep_active.py) keep `look` and `feel` active through context compaction and pass relevant instructions to subagents. They save session state and response lines beginning with `Agreed:` under `$XDG_STATE_HOME/design-eng` (normally `~/.local/state/design-eng`). They use local Python. Send `design skills off` as its own message to pause them for the session.
+
+**Optional transcript review.** The default install leaves any existing learning settings alone. Only run `./install.sh --learning` if you want Claude Code to process new excerpts from **both Claude Code and Codex sessions across projects**. This sends text to the Claude service through your signed-in CLI and lets it write suggestions. The first enablement marks existing history as read. Claude's session-start and pre-compaction hooks run the [review script](tools/sweep.sh). Run `./install.sh --no-learning` to remove those hooks.
+
+**Preferences.** One suggestion becomes eligible for review after two distinct conversations or an explicit general preference. Single examples expire to the archive after 30 days without a repeat. Only accept rules you want future agents to follow. Profiles, suggestions, archived decisions and review state are ignored by Git. To apply approved preferences, point your own agent instructions at the appropriate files in `profiles/`.
+
+**Reminder.** At 24 eligible suggestions, the [daily reminder](hooks/README.md) can show a single count shared across clients. It also counts writing suggestions if Comms is adjacent. The Codex reminder is a separate opt-in.
+
+## Maintenance
+
+- Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
+- `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review` for reminder and inbox tests.
+- `./update.sh` refreshes upstream copies for maintainers. Review the diff and check the patches before installing.
+- If you enabled the Codex reminder, run `python3 tools/codex_reminder.py remove` first. Then `./install.sh --uninstall` removes Design Eng and its Claude learning hooks. It keeps Comms, the local profiles and agreed details.
+
+## Credits and license
+
+Original work is [MIT licensed](LICENSE) © Caio Viotti. Keep the copyright and permission notices when redistributing. The [pinned upstream copies](vendor/VENDOR.lock) retain their own notices.
+
+| Source | Used for | License |
+| --- | --- | --- |
+| [Jakub Krehel](https://github.com/jakubkrehel/skills) | Visual design | [MIT](vendor/krehel/LICENSE) |
+| [Emil Kowalski](https://github.com/emilkowalski/skills) | Motion and interaction | [MIT](vendor/emil/LICENSE) |
+| [Vercel Labs](https://github.com/vercel-labs/agent-skills) | Web Interface Guidelines | [MIT](vendor/vercel/LICENSE-web-interface-guidelines) |
+| [Matt Pocock](https://github.com/mattpocock/skills) | Code structure and interviews | [MIT](vendor/pocock/LICENSE) |
+
+The build applies [local patches](patches/) to the generated copies and keeps the upstream originals intact.

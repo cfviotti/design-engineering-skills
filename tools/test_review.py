@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from hooks.review import counts, reminder
+from tools import inbox
 
 
 class ReviewTest(unittest.TestCase):
@@ -22,6 +23,26 @@ class ReviewTest(unittest.TestCase):
         self.env = self.enterContext(patch.dict(os.environ, {}, clear=True))
         self.day = datetime.date(2026, 12, 12)
         self.event = {"source": "startup"}
+
+    def test_expiry_preserves_prior_archive_and_eligible_suggestions(self):
+        waiting = self.root / "learn/inbox"
+        archive = self.root / "learn/archive"
+        waiting.mkdir(parents=True)
+        archive.mkdir()
+        (archive / "once.md").write_text("prior decision")
+        for name, context in [
+            ("once", "conversations: 1"),
+            ("twice", "conversations: 2"),
+            ("general", "flags: [stated-general]"),
+        ]:
+            (waiting / f"{name}.md").write_text(
+                f"---\nlens: design\nlast_seen: 2001-01-01\n{context}\n---\n"
+            )
+        with patch.object(inbox, "INBOX", waiting), patch.object(inbox, "ARCHIVE", archive):
+            inbox.expire(30)
+        self.assertEqual(sorted(p.stem for p in waiting.iterdir()), ["general", "twice"])
+        self.assertEqual((archive / "once.md").read_text(), "prior decision")
+        self.assertIn("verdict: expired", (archive / "once-1.md").read_text())
 
     def test_both_clients_at_once_and_next_day(self):
         with patch("hooks.review.counts", return_value=(15, 8, 1)):

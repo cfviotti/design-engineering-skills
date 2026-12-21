@@ -26,7 +26,7 @@ If the request already comes framed (a brief, a ticket with a problem statement,
 Look at what exists before asking the user anything:
 
 - Whether this was already built, started or decided: search open and merged pull requests, tickets and design decisions on the same topic. If it was, lead with that finding. The frame then checks the existing work against the request instead of starting over, and a past decision against it is named before anything is proposed.
-- The product as it is today: the current screen or flow, and its defaults as the code sets them. A frame that ignores today's behavior is a guess. When a ticket or doc describes "today" differently from the code, the code is today: say where they disagree.
+- The product as it is today: the current screen or flow, and its defaults as the code sets them. A frame that ignores today's behavior is a guess. When a ticket or doc describes "today" differently from the code, the code is today: say where they disagree. Today's code says what exists now. It does not limit what a prototype or a design for the future may show: note what the backend cannot do yet as a gap to build, and design the intended experience unless the user asks to stay within today's limits.
 - The ticket, doc, thread or call the request came from.
 - The project's own docs on plans, feature flags, analytics events and experiments, where they exist.
 

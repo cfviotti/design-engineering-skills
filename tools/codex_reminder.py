@@ -44,4 +44,4 @@ if __name__ == "__main__":
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
     configure(home / "hooks.json", sys.argv[1] == "add")
     if sys.argv[1] == "add":
-        print("Review and trust the daily reminder in /hooks in Codex.")
+        print("Review and trust the daily reminder in Codex hook settings.")

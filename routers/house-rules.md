@@ -13,10 +13,13 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 - Buttons use APA title case ("Save as Draft"). Short modal titles and field labels use APA title case; at six or more words, or with sentence punctuation, they use sentence case ("Are you sure?"). Full sentences (helper text, empty states, toasts) use sentence case.
 - Rendered text and your own replies never contain an em dash or an en dash. Ranges read "2 to 5". Asides use a comma, a colon, parentheses or a new sentence.
-- Copy work combines Krehel's `better-writing` with the `ux-writing`, `easy-to-read` and `read-the-room` skills where they are installed. `easy-to-read` decides sentence shape.
+- Use the product's existing words. Before writing a label, find the term the product already uses for that thing (Krehel's `better-writing`: inventory the existing strings first). A term you coin is flagged to the user as new, never slipped in.
+- For UI copy use Krehel's `better-writing` and `ux-writing` where installed. If installed, use `comms:write` for explanations. Otherwise explain what changed, who notices and what remains uncertain.
 
 ### Motion (owned by /feel)
 
+- Motion has a job. Add it where it confirms that the interface heard the user, shows where something came from or went, makes a state change readable, or stops content from jumping (Emil's purposes). A new screen, flow or component gets a motion pass before it is called done; `feel` describes the pass. Motion with no such job stays out, and so does anything that loops or moves data the user is reading.
+- When several things change at once, follow Emil's `choreograph` for order and overlap.
 - Spring bounce is 0. No overshoot in product UI.
 - Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
 - A modal or popover enters from `scale(0.98)` to `scale(1)`, never from `scale(0)`.
@@ -45,10 +48,29 @@ These rules settle every clash between the vendor skills. When a vendor file say
 
 - Krehel's `variant` builds variants. They live on a separate, throwaway route or page, never in production code. Emil's `prototype` is not routed.
 
+### Changing a screen that exists
+
+- Read the screen's real code and how it behaves today before designing a change to it (Krehel: recon before judgment). That tells you what exists and what must not be lost; it does not fix the new layout. Use realistic data (Krehel's `variant`).
+- When a redesign removes something the user could see or do, say so (Krehel's `interface-review`: read the removed lines).
+
+### Checking the result
+
+- Look before you call it done. A new or reshaped screen, flow or component is opened in the rendered interface and used, at the size the user will have, before you say it is finished. For a small visible change, look once at the part you changed. Say what you opened. If you could not open it, say that instead of calling it done. A change the user cannot see needs no look.
+- Passing tests and a screenshot with nothing clipped do not make a design good. Judge what you see against the user's task: what the screen is for at first read, where the space and the weight go, whether every word is clear to someone new, and how many steps the main task takes.
+- Critic pass. A new screen, flow or component, a redesign, and any interface work the user has already sent back once get one critic before you call them done: a fresh agent that did not build the work. In Claude Code that is the `{{PLUGIN}}:design-critic` agent; elsewhere start a fresh agent and give it the full text of `{{ROOT}}/agents/design-critic.md`. Give it the user's goal in the user's own words, where to open the result, what changed, and the path of `{{ROOT}}/house-rules.md`. Fix what it reports, or tell the user what you left and why. One round; a second only if the first said `Not ready`. A copy fix, a one-property change or a bug fix skips the critic unless the user asks for it.
+
 ### Reviews
 
 - Evidence only: every finding cites a file and line or a screenshot you actually took. At most 15 findings. A short review is a valid result.
-- Visual checking is each skill's call, or yours when the user asks to look. Do not force a screenshot pass on every task.
+
+### Hand-offs
+
+- A subagent sees only its prompt, not these rules and not the skills. Any subagent that builds, changes or reviews interface gets, in its prompt: the full paths of `{{ROOT}}/house-rules.md` and of each skill file that applies, the instruction to read them in full first, the user's goal in the user's own words, and the agreed details you were given.
+
+### Agreed details
+
+- When the user settles a design detail during a piece of work (a value, a term, a behavior, "keep this", "never that"), end that reply with one line per detail: `Agreed: <the detail, naming the screen or component it is about>`. The plugin's hook keeps those lines outside the repository and gives them back to you when design work starts again, after a compaction, and to subagents. Write the line only for what the user decided, not for your own choices.
+- A detail you were given back holds until the user changes it. It is a decision for that piece of work, not a rule for other work.
 
 ### Accessibility
 
@@ -76,3 +98,8 @@ Run this on your output and on any copy or code you wrote. Fix what fails, silen
 6. Main buttons enabled with validation on submit.
 7. The project's own components and tokens were used where they exist.
 8. Review output: evidence for every finding, at most 15.
+9. You opened the result and used it, and said what you opened. A critic ran where the rule above asks for one.
+10. A new screen, flow or component had a motion pass, and you said what moves and why.
+11. Every term new to the interface is the product's own (say where it already appears) or is flagged to the user as new.
+12. A redesign says what the earlier version showed or allowed that this one does not.
+13. Each detail the user settled in this turn has its `Agreed:` line at the end of your reply.

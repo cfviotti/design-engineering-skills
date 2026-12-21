@@ -1,11 +1,12 @@
 {
   "name": "design-engineering-skills",
   "owner": { "name": "Caio Viotti" },
+  "metadata": { "description": "Design and engineering skills for Claude Code and Codex." },
   "plugins": [
     {
       "name": "design-eng",
       "source": "./dist",
-      "description": "Caio's design-engineering skills: look, feel, audit, frame, each vendor skill on its own, and the learn review loop."
+      "description": "Design, interaction, accessibility and code review skills with optional preference learning."
     }
   ]
 }

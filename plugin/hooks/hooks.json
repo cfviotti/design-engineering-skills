@@ -1,0 +1,20 @@
+{
+  "description": "Keeps look and feel in force for the whole session: loads skills named anywhere in a message, records skills the agent opens itself, points back at them after a compaction, hands them to subagents, and keeps the reply lines that start with Agreed:. Local Python, no network.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_active.py\" prompt", "timeout": 10}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Skill", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_active.py\" tool", "timeout": 10}]}
+    ],
+    "SessionStart": [
+      {"matcher": "compact", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_active.py\" session-start", "timeout": 10}]}
+    ],
+    "SubagentStart": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_active.py\" subagent", "timeout": 10}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/keep_active.py\" stop", "timeout": 10}]}
+    ]
+  }
+}

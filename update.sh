@@ -34,6 +34,11 @@ while read -r set repo commit notes; do
       cp "$TMP/$set/LICENSE" "$TMP/$set/ui-cheatsheet.md" "$TMP/$set/performance-cheatsheet.md" "$ROOT/vendor/emil/" ;;
     vercel)
       rsync -a --delete "$TMP/$set/skills/web-design-guidelines/" "$ROOT/vendor/vercel/web-design-guidelines/" ;;
+    pocock)
+      for s in engineering/codebase-design engineering/improve-codebase-architecture engineering/domain-modeling productivity/grilling; do
+        rsync -a --delete "$TMP/$set/skills/$s/" "$ROOT/vendor/pocock/$(basename "$s")/"
+      done
+      cp "$TMP/$set/LICENSE" "$ROOT/vendor/pocock/LICENSE" ;;
     *) echo "unknown set $set" >&2; exit 1 ;;
   esac
   echo "$set $repo $head $notes" >> "$newlock"

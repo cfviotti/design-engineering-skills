@@ -5,5 +5,10 @@ dist/
 
 __pycache__/
 # Suggestions can contain excerpts from private conversations.
-learn/inbox/*.md
-learn/archive/*.md
+learn/inbox/*
+!learn/inbox/.gitkeep
+learn/archive/*
+!learn/archive/.gitkeep
+profiles/
+.tools/
+.DS_Store

@@ -2,3 +2,4 @@
 krehel https://github.com/jakubkrehel/skills 102958398bc713f27ac352d84c0d3efce0544e95 all skills
 emil https://github.com/emilkowalski/skills f2a50de0df80919bea4a498af1c7d2b38bce5ebf excluded: write-swift animate-expo ask-sonner pick-ui-library ask-emil
 vercel https://github.com/vercel-labs/agent-skills 5a37a6329fbad3666c3207392a6a7c0110e92efb skills/web-design-guidelines only
+pocock https://github.com/mattpocock/skills 1fffdf0c54d934d4cde43044cdf7477ec5284dfd codebase-design, improve-codebase-architecture, domain-modeling (skills/engineering) and grilling (skills/productivity) only

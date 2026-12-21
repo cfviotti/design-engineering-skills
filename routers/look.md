@@ -11,7 +11,7 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 
 0. If the user names skills, by bare name or in any spelling (`/{{PLUGIN}}:look better-ui variant`, `look:better-ui`, `/{{PLUGIN}}:look:better-ui`), use exactly those, in the order named, and skip the table: read each `{{V}}/krehel/<name>/SKILL.md` in full. This is how several skills run in one message, since only one slash command is allowed per message. A named skill from the other router (`look:`, `feel:`) or `frame` is read from its own router's folder or run as its own skill. Then go to step 4.
 1. Match the request to rows in the table. Most tasks match one or two; a review matches its review row only, because the review skill loads the domain skills itself.
-2. Read each matched `SKILL.md` in full and follow it. Links inside a skill are relative to its own folder.
+2. Read each matched `SKILL.md` in full and follow it. In full means the whole file, not its first lines. Links inside a skill are relative to its own folder. Before you design or write code, say in one line which files you read: `Read: better-layout, better-ui`. The router alone is not the skill: the rules are in those files.
 3. Krehel's skills name each other (`better-layout`, `better-writing`). Each one lives at `{{V}}/krehel/<name>/SKILL.md`; read it there. The same skills are installed manual-only as `{{PLUGIN}}:look:<name>` for the user to call one directly.
 4. Apply the house rules over anything the vendor file says, then run the final check.
 
@@ -31,6 +31,12 @@ Run only when the user names them: `afk`, `upskill`, `build-design`, `explain-in
 
 A new feature, flow, screen or page gets a frame first: run `{{PLUGIN}}:frame` before routing here (it sizes itself and skips small changes).
 
-Animation, transitions, gestures and interaction feel are not routed here. If the task needs them, apply the motion house rules and tell the user that `feel` owns the details.
+Animation, transitions, gestures and interaction feel are not routed here: `feel` owns them. When the work adds or reshapes a screen, flow or component, do the motion pass before you call it done: read `{{ROOT}}/skills/feel/SKILL.md` and follow its "Motion pass" section.
 
 {{HOUSE_RULES}}
+
+## What the inner files hold
+
+Each inner file is a list of rules like the ones named here. This index is so you know what is in a file before you open it; it does not replace reading the file.
+
+{{KREHEL_INDEX}}

@@ -141,7 +141,7 @@ def cmd_build(only):
             continue
         block = [f"### {tool} | {os.path.basename(os.path.dirname(path))} | {os.path.basename(path)[:44]}"]
         for agent, user in pairs:
-            block.append(f"- agent before: {clip(agent, 700) or '(none)'}\n  caio: {clip(user, 2500)}")
+            block.append(f"- agent before: {clip(agent, 700) or '(none)'}\n  user: {clip(user, 2500)}")
         chunk = "\n".join(block) + "\n"
         if parts and size + len(chunk) > MAX_CHARS:
             deferred += 1

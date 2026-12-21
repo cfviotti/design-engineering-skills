@@ -1,0 +1,27 @@
+House rules: no em or en dash, and reports stay inside the project.
+Pocock's design-it-twice brief has one en dash range; his architecture review writes its report to the OS temp folder.
+
+diff -ruN a/pocock/codebase-design/DESIGN-IT-TWICE.md b/pocock/codebase-design/DESIGN-IT-TWICE.md
+--- a/pocock/codebase-design/DESIGN-IT-TWICE.md	2026-12-10 04:41:56
++++ b/pocock/codebase-design/DESIGN-IT-TWICE.md	2026-12-10 04:41:56
+@@ -22,7 +22,7 @@
+ 
+ Prompt each sub-agent with a separate technical brief (file paths, coupling details, dependency category from [DEEPENING.md](DEEPENING.md), what sits behind the seam). The brief is independent of the user-facing problem-space explanation in Step 1. Give each agent a different design constraint:
+ 
+-- Agent 1: "Minimize the interface: aim for 1–3 entry points max. Maximise leverage per entry point."
++- Agent 1: "Minimize the interface: aim for 1 to 3 entry points max. Maximise leverage per entry point."
+ - Agent 2: "Maximise flexibility: support many use cases and extension."
+ - Agent 3: "Optimise for the most common caller: make the default case trivial."
+ - Agent 4 (if applicable): "Design around ports & adapters for cross-seam dependencies."
+diff -ruN a/pocock/improve-codebase-architecture/SKILL.md b/pocock/improve-codebase-architecture/SKILL.md
+--- a/pocock/improve-codebase-architecture/SKILL.md	2026-12-10 04:41:56
++++ b/pocock/improve-codebase-architecture/SKILL.md	2026-12-10 04:41:56
+@@ -36,7 +36,7 @@
+ 
+ ### 2. Present candidates as an HTML report
+ 
+-Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
++Write a self-contained HTML file to a git-ignored folder inside the project, so nothing lands in a commit and the report is still there after a reboot. Use the project's own notes folder when it has one; otherwise `.carve/` at the repository root, ignored through `.git/info/exclude`. Name it `architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
+ 
+ The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
+ 

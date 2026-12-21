@@ -1,11 +1,11 @@
 ---
 name: learn-standards
-description: Caio's engineering standards loop: reviews the waiting architecture, code-quality and practice candidates captured from his corrections, writes the ones he approves into his engineering profile, and prunes that profile. Run when he asks to review standards, or when a session start says candidates are waiting.
+description: Review proposed engineering preferences and add only approved changes to the local profile. Run on explicit request.
 disable-model-invocation: true
 ---
 
 # learn-standards
 
-The **engineering** lens of Caio's learning loop. Modes: `review` (default), `prune`, `sweep`.
+The **engineering** lens of the user's learning loop. Modes: `review` (default), `prune`, `sweep`.
 
 {{LEARN_METHOD}}
