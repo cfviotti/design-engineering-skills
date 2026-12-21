@@ -36,8 +36,8 @@ These rules settle every clash between the vendor skills. When a vendor file say
 - Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
 - A modal or popover enters from `scale(0.98)` to `scale(1)`, never from `scale(0)`.
 - Stagger 30 to 80ms between items, never equal delays for everything, no blur by default.
-- Exits: drawers and toasts leave the way they entered. Popovers and menus use a short fixed exit (about 150ms).
-- Menus and surfaces used many times a day, and anything triggered from the keyboard, do not animate.
+- Keep menus, frequently used surfaces and keyboard actions instant. Do not add motion to them. Preserve any built-in behavior needed for correct focus and dismissal.
+- When an exit is appropriate, drawers and toasts leave the way they entered. Use a short fixed exit for an occasional pointer-opened popover (about 150ms).
 - `prefers-reduced-motion` is real: motion that ignores it is a HIGH finding, in every skill.
 - Krehel's `better-motion` is not routed. When a Krehel review reaches the motion domain, these rules and Emil's standards supply the values.
 
