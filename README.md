@@ -30,6 +30,24 @@ Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a scre
 
 The default mode lets agents select relevant skills. Use `./install.sh --manual` for explicit invocation or `./install.sh --auto` to switch back. Bundled skills can also be selected directly, for example `design-eng:look:better-layout`. These individual skills are manual only.
 
+## Customize the house rules
+
+Start with the [design defaults](routers/house-rules.md) and [code defaults](routers/house-rules-code.md). For example, a team with Storybook can specify which component library to check first. A team using Tailwind can name its preferred tokens and helper. Neither tool is required.
+
+From your Design Eng checkout, create a local file once.
+
+```sh
+cp -n house-rules.example.md house-rules.local.md
+# Edit house-rules.local.md with your preferences, then run
+./install.sh
+```
+
+**Project instructions come first**, then your matching local preferences, then the plugin defaults. For a rule that belongs to one repo, name it in a heading. For a convention every contributor should share, use that project's own instructions.
+
+The installer puts a reference to your file in `look`, `feel`, `audit`, `frame`, `carve` and `seam-check`. Their bundled design and code skills read it through the same house rules. Git ignores the file. Its contents stay out of the plugin bundle, but an agent can read them when it uses a skill. Keep secrets out.
+
+Edit the file and start a new session to pick up changes. To remove the reference, move the file outside the checkout and rerun the installer. For future updates, run `git pull --ff-only` followed by `./install.sh`. Your local rules stay in place.
+
 ## Using Comms alongside Design Eng
 
 [Comms](https://github.com/cfviotti/communication-skills) helps explain decisions and write PRs for readers who haven't seen the conversation. Design Eng works independently. To install both, keep the checkouts side by side and run these commands from this repository.
@@ -54,7 +72,7 @@ This registers both plugins. It does not enable background reviews or change you
 ## Maintenance
 
 - Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
-- `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review` for reminder and inbox tests.
+- `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules` for reminder, inbox and local customization tests.
 - `./update.sh` refreshes upstream copies for maintainers. Review the diff and check the patches before installing.
 - If you enabled the Codex reminder, run `python3 tools/codex_reminder.py remove` first. Then `./install.sh --uninstall` removes Design Eng and its Claude learning hooks. It keeps Comms, the local profiles and agreed details.
 

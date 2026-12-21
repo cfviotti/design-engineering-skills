@@ -9,6 +9,11 @@ These rules settle every clash between the vendor skills. When a vendor file say
 3. The vendor rule with the stronger evidence: a measured value, a cited source or a platform behavior beats an opinion.
 4. For layout, type, color and copy, Krehel. For motion and feel, Emil. For a checklist audit, Vercel.
 
+### Reuse the project's design system
+
+- If the project uses Storybook, check its stories for an existing component and its states before building a new control. Follow the project's component APIs.
+- If the project uses Tailwind, prefer its configured tokens and class composition helper over one-off values or a new utility. Keep the existing styling approach in projects that use other tools.
+
 ### Copy
 
 - Buttons use APA title case ("Save as Draft"). Short modal titles and field labels use APA title case; at six or more words, or with sentence punctuation, they use sentence case ("Are you sure?"). Full sentences (helper text, empty states, toasts) use sentence case.

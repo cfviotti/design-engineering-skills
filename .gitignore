@@ -12,3 +12,6 @@ learn/archive/*
 profiles/
 .tools/
 .DS_Store
+
+# Personal overrides live outside the published plugin.
+/house-rules.local.md

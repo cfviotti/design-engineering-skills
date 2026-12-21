@@ -138,11 +138,22 @@ root, build, mode, plugin, *routers = sys.argv[1:]
 final = f"{root}/dist"
 final_vendor = f"{final}/vendor"
 build_p = pathlib.Path(build)
+
+# Only the path enters the plugin. Edits to private rules need no rebuild.
+local_path = pathlib.Path(root) / "house-rules.local.md"
+local_note = ""
+if local_path.is_file():
+    local_note = (
+        f"Before applying these defaults, read `{local_path}` if available. "
+        "Use only rules that match the current project. Project instructions come first, "
+        "then local preferences, then plugin defaults.\n\n"
+    )
+
 rules = pathlib.Path(f"{root}/routers/house-rules.md").read_text().rstrip().replace("{{ROOT}}", final).replace("{{PLUGIN}}", plugin) + "\n"
-(build_p / "house-rules.md").write_text(rules)
+(build_p / "house-rules.md").write_text(local_note + rules)
 # carve is about code, so it inlines its own rules; the design rules cover UI.
 code_rules = pathlib.Path(f"{root}/routers/house-rules-code.md").read_text().rstrip().replace("{{PLUGIN}}", plugin) + "\n"
-(build_p / "house-rules-code.md").write_text(code_rules)
+(build_p / "house-rules-code.md").write_text(local_note + code_rules)
 rules_for = {"carve": ("house-rules-code.md", code_rules)}
 blurbs = {
     "look": ("Look", "Layout, type, color, copy, UX and design reviews (Krehel)"),
@@ -197,6 +208,9 @@ for r in routers:
     if "{{" in s:
         sys.exit(f"unfilled marker in {r}")
     no_dashes(s, f"router {r}")
+    if local_note and r not in learn_vars:
+        header, body = s.split("\n---\n", 1)
+        s = header + "\n---\n\n" + local_note + body.lstrip()
     d = skills / r
     d.mkdir(parents=True)
     (d / "SKILL.md").write_text(s)
