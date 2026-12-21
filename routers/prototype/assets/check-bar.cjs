@@ -1,7 +1,7 @@
 // Pass a Playwright Page with an unsaved edit. readDraft must observe the real task.
 const assert = require("node:assert/strict");
 
-async function checkBar(page, readDraft) {
+async function checkBar(page, readDraft, changes = []) {
     const button = (name) => page.getByRole("button", { name, exact: true });
     const options = button("Prototype Options");
     const reset = button("Reset");
@@ -44,6 +44,14 @@ async function checkBar(page, readDraft) {
         null,
         { timeout: 3000 }
     );
+    // Exercise real controls without reopening Options between changes.
+    for (const [index, change] of changes.entries()) {
+        await change(panel);
+        assert.ok(
+            (await panel.isVisible()) && (await options.getAttribute("aria-expanded")) !== "false",
+            `Prototype Options closed after change ${index + 1}`
+        );
+    }
     await page.keyboard.press("Escape");
     await panel.waitFor({ state: "hidden" });
     await options.and(page.locator(":focus")).waitFor({ timeout: 3000 });

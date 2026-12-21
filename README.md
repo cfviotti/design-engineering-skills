@@ -44,7 +44,7 @@ The skill checks [how the target is built](routers/prototype/references/build.md
 
 For a new React app or prototype without a design system, my [UI defaults](routers/house-rules.md#reuse-the-projects-design-system) are Tailwind, shadcn/ui and Motion-Primitives. A hover color needs only a utility class. For a list that rearranges as rows leave, I use Motion for React. [See the prototype examples](routers/prototype/references/build.md#choose-components-and-motion).
 
-Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
+Every working build includes a [prototype bar](routers/prototype/references/bar.md). **Prototype Options** can open a couple of controls or a full workspace of examples. It stays open while you change settings and switch scenarios. **Reset** restarts the current example. **Handoff** explains what to try, why it behaves that way and what is still simulated. You can return to your draft.
 
 Keep [the guide](routers/prototype/references/handoff.md) and [executable checks](routers/prototype/references/checks.md) current as you change the flow. For example, edit a reminder, leave to read the guide, then come back. A browser test should catch a lost draft. Handoff explains why the draft belongs to that meeting and what a save affects. At [migration](routers/prototype/references/migrate.md), replay those checks in the destination, even when the implementation changes completely.
 
