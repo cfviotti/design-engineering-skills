@@ -5,7 +5,7 @@
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 
-async function checkReviewedSave({ read, save }) {
+async function initialSave({ read, save }) {
     const north = await read("North");
     const south = await read("South");
     assert.equal(north.minutes, 30, "Start with a fresh North fixture");
@@ -23,13 +23,23 @@ async function checkReviewedSave({ read, save }) {
     assert.equal(committed.minutes, 20);
     assert.notEqual(committed.revision, north.revision);
     assert.ok(committed.revision != null);
+    return { first, committed, south };
+}
 
-    // Retrying the same intent while still current must not create a new revision.
+async function checkCurrentRetry(driver) {
+    const { first, committed, south } = await initialSave(driver);
+    const { read, save } = driver;
     const retry = await save({ ...first });
     assert.equal(retry.status, "saved");
     assert.equal(retry.revision, committed.revision);
     assert.deepEqual(await read("North"), committed, "Retry rewrote the original save");
+    assert.deepEqual(await read("South"), south, "An unrelated store changed");
+}
 
+async function checkReviewedSave(driver) {
+    // The first retry comes only after the intervening edit.
+    const { first, committed, south } = await initialSave(driver);
+    const { read, save } = driver;
     const second = await save({
         store: "North",
         minutes: 15,
@@ -41,6 +51,7 @@ async function checkReviewedSave({ read, save }) {
     assert.equal(latest.minutes, 15);
     assert.ok(latest.revision != null);
     assert.notEqual(latest.revision, committed.revision);
+    assert.equal(second.revision, latest.revision);
 
     // A stale success can mislead a user even when the newer value survived.
     const stale = await save({ ...first });
@@ -49,4 +60,4 @@ async function checkReviewedSave({ read, save }) {
     assert.deepEqual(await read("South"), south, "An unrelated store changed");
 }
 
-module.exports = { checkReviewedSave };
+module.exports = { checkCurrentRetry, checkReviewedSave };

@@ -25,6 +25,8 @@ Choose the boundary the reviewer needs to trust. Follow the destination and loca
 
 Keep one stateful implementation of the simulated behavior per scenario. A handler translates transport data, calls that operation and maps its result. The feature never reads a scenario name to decide whether a save worked. Keep the prototype independent of production credentials, private data and live side effects.
 
+Trace where each call actually runs. A browser worker cannot intercept a server-rendered page's initial fetch. For a server read and a browser write, use an isolated service both can reach or route both through the same server adapter. Sharing handler code across processes does not share state. Save, reload through the other runtime and check the result. Test isolation and missing handlers on both sides.
+
 ### Make interception safe to try
 
 - Check the installed version and host capabilities. For a browser worker, verify the script URL, scope and permission to register on the actual host. Use an isolated origin or scope. Wait for startup before mounting consumers. If setup fails, stop with a useful explanation or enter an explicitly isolated offline mode. Never fall through to the live service.

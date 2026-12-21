@@ -42,10 +42,12 @@ For service-dependent behavior, define the expected outcome once, independently 
 For example, [S3 in Handoff](handoff.md#worked-example) assumes the user must review again after a newer edit. The [runnable Node example](../assets/check-reviewed-save.cjs) takes a driver with two functions. Seed North and South at 30 in a fresh isolated fixture for each run. Return independent snapshots from `read`. Map only an actual revision conflict to `conflict`. Pass the original request identity and revision through unchanged.
 
 ```js
-const { checkReviewedSave } = require("./check-reviewed-save.cjs")
-// Each driver uses its own disposable data. Use the project's normal setup and cleanup.
-test("S3 in the simulator", () => checkReviewedSave(simulatedStores))
-test("S3 in the service", () => checkReviewedSave(integrationStores))
+const { checkCurrentRetry, checkReviewedSave } = require("./check-reviewed-save.cjs")
+// These fixture helpers create fresh stores per test and clean them up after the callback.
+for (const fixture of [simulatedStores, integrationStores]) {
+    test(fixture.name + " retries the current change", () => fixture.run(checkCurrentRetry))
+    test(fixture.name + " S3 retries after another edit", () => fixture.run(checkReviewedSave))
+}
 ```
 
 The example deliberately ignores the first acknowledgement. It catches a service that replays an outdated success and one that writes twice with a new revision. It does not drop network traffic, exercise another actor's permissions or count external effects. Where those matter, test the client losing the response after commit, a second actor changing scope, and the actual number of downstream effects at their owners. Test rejection before commit separately. Preserve the draft and verify the recovery someone sees.
