@@ -1,0 +1,43 @@
+# Match the product before building the first flow
+
+## Establish the minimum compatible stack
+
+Find the target app even when the prototype lives elsewhere. Inspect the relevant instructions, manifest and lockfile, build and styling configuration, component catalog and one representative neighboring feature. Check one real call site. A library accepting two framework versions does not tell you which one the app runs.
+
+Record a short compatibility note in the project's engineering notes. Keep internal paths out of a shared guide. Include the source revision, how to reproduce the build and these decisions.
+
+| Check | Evidence to collect | Decision it changes |
+| --- | --- | --- |
+| Runtime and tools | Resolved framework, renderer, types, build and styling versions | Match the app's major versions. Pin compatible dependencies even if the starter defaults to newer ones. |
+| Product surface | Entry points, navigation, available content area, themes, fonts, menus and portals | Reproduce the constraints that affect the task. Test inside the shell, including narrow and short windows. |
+| Reuse | Shared and domain components, supported imports, stories, tokens, class helper, existing data hooks and schemas | Use the real controls and domain conventions. Follow the app's styling restrictions throughout. |
+| Ownership | A neighboring feature's folders, state, queries, validation and tests | Mirror the boundaries you actually need. Avoid generating empty layers from a generic template. |
+
+If the destination is unknown, ask for it when that changes the build. For a standalone idea, choose and document a provisional stack and the assumptions to revisit. Never claim compatibility you could not check.
+
+### Reuse a package that is not published
+
+Prefer a supported workspace dependency or a pinned published version. When redistribution is permitted within the intended audience, a local package works too.
+
+1. Export the package from an identified revision to an ignored directory inside the private prototype. Build or pack it using its documented tooling. Include required tokens, fonts, presets, types and peer dependencies. Record the revision and a reproducible preparation command. Do not depend on an unrelated checkout's build output or copy fragments by line number.
+2. Use its public entry points. Verify a single compatible runtime, generated styles and required providers. Open a real control with a portal, focus handling or theme switching. Check the compiled artifact under the product's actual layout constraints.
+3. When reuse genuinely fails, isolate the smallest substitute behind the same public behavior. Name the missing capability, observable differences, replacement and check needed. A missing component does not justify changing the styling system. Respect stricter project rules.
+4. Check what the delivered bundle exposes, including source maps, fixtures and local paths. An ignored source directory alone does not keep bundled internals private. Never include private packages or examples in public skill material.
+
+Recheck actual imports, new styles, dependency versions and duplicate controls after the first working slice and when the feature grows. Installing a design system proves nothing about how much of it the screen uses.
+
+## Simulate the service, exercise the feature
+
+Follow the target's existing boundaries. For example, the host supplies identity and permissions, a feature hook calls the service, the domain computes the result, and UI displays it. The demo alone owns scenario selection, fixtures, reset, artificial delays and failure injection. A second consumer should be able to mount the feature without the demo bar. Prove that with a small independent consumer when reuse across hosts is part of the question.
+
+- Trace what the current service really accepts and preserves. Mark future operations as proposed. Design for the intended task even when today's backend lacks an operation.
+- Route the real user action through a replaceable service using the intended request, response and errors. Simulate state changes by stable identity. Make reopening read the resulting state. Keep unsaved drafts, saved data and transient view state separate. Avoid success screens wired directly to a fixture name.
+- Use synthetic data that fits the schema and has relationships. Change the shape as well as the count. A second dataset with different names, ordering and missing optional fields should work without editing feature code.
+- Pick failures that expose the design. Try an empty start, a crowded workspace, an unsuccessful save, stale data or permission loss as appropriate. Control latency and ordering. Distinguish fresh work from an immediate return. A late response after reset or navigation must not change the new session.
+- Make simulated effects explicit in the prototype shell and guide. Keep customer copy about the intended outcome. Verify the mock path makes no real mutations, uploads or notifications.
+
+## Make experiments comparable
+
+Keep the normal start intact. Put optional examples and alternatives outside the product surface, with reproducible starting data. Use the same task, content, viewport and input across alternatives. Change one decision, reuse the rest and isolate drafts where the rules differ. Explain what switching preserves or resets. Preserve an accessible reference revision before a large redesign.
+
+Test real journeys in the built app using the project's browser runner, such as Playwright. Drive by visible names and actions. Assert the visible outcome, affected records and an unaffected neighbor. Include keyboard, back, cancel, undo, retry and reopening where meaningful. Check real pointer paths, changing density, overflow and motion visually. A screenshot cannot show whether rapid input causes flicker or a later response overwrites a draft.

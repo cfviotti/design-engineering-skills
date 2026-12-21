@@ -11,10 +11,13 @@ keep_active = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(keep_active)
 
 FOLDERS = {
-    "look", "feel", "frame", "audit", "carve", "seam-check", "grilling", "learn-taste", "learn-standards",
+    "look", "feel", "frame", "prototype", "audit", "carve", "seam-check", "grilling", "learn-taste", "learn-standards",
     "look-better-layout", "look-variant", "feel-animate", "carve-codebase-design",
 }
 CASES = {
+    "$design-eng:prototype test a new flow": ["prototype"],
+    "/design-eng:prototype from an existing product": ["prototype"],
+    "The prototype is in src/prototype/index.ts": [],
     "/design-eng:look better-ui variant": ["look"],
     "pls use GOOD [$design-eng:look](/Users/x/.codex/plugins/cache/m/design-eng/local/skills/look/SKILL.md) here": ["look"],
     "remember pls /look and /feel ;)": ["look", "feel"],

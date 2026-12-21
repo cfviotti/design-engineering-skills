@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # Builds dist/ as the design-eng plugin (vendor copies + house-rule patches, the
-# routers, frame, seam-check, grilling, the learn skills, and each vendor skill on its own) and installs
+# routers, grilling, the learn skills, and each vendor skill on its own) and installs
 # it in Claude Code and Codex through the local marketplace in .claude-plugin/.
 #   ./install.sh            rebuild with the current mode (auto by default)
 #   ./install.sh --with-comms  also install the adjacent communication-skills checkout
 #   ./install.sh --learning     enable Claude transcript review across both clients
 #   ./install.sh --no-learning  remove the transcript review hooks
-#   ./install.sh --auto     agents may pick look/feel/audit/frame/carve/seam-check/grilling on their own
+#   ./install.sh --auto     agents may pick look/feel/audit/frame/prototype/carve/seam-check/grilling on their own
 #   ./install.sh --manual   they run only when called by name (/design-eng:look, $design-eng:look)
 #   ./install.sh --check    build into a temp folder only; proves the patches apply
 #   ./install.sh --uninstall  remove the plugin, the marketplace and the learn hooks (the repo stays)
-# look/feel/audit/frame/carve/seam-check and grilling follow the mode. learn-taste, learn-standards and every
+# look/feel/audit/frame/prototype/carve/seam-check and grilling follow the mode. learn-taste, learn-standards and every
 # vendor skill (design-eng:look:better-layout, design-eng:carve:codebase-design) are always manual-only.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN=design-eng
 MARKET=design-engineering-skills
-ROUTERS=(look feel audit frame carve seam-check)
+ROUTERS=(look feel audit frame prototype carve seam-check)
 LEARN=(learn-taste learn-standards)
 ALL=("${ROUTERS[@]}" "${LEARN[@]}")
 SETTINGS="$HOME/.claude/settings.json"
@@ -160,6 +160,7 @@ blurbs = {
     "feel": ("Feel", "Motion and interaction feel (Emil Kowalski)"),
     "audit": ("Audit", "Web Interface Guidelines checklist (Vercel)"),
     "frame": ("Frame", "Problem framing before design: who, job, evidence, signal"),
+    "prototype": ("Prototype", "Build, test and hand off an interactive product prototype"),
     "carve": ("Carve", "Code structure, interfaces and the library and host seam (Matt Pocock)"),
     "seam-check": ("Seam Check", "Report facts worked out twice and one-caller meanings across a seam, on a branch or PR"),
     "learn-taste": ("Learn Taste", "Review captured design taste into the design profile"),
@@ -196,7 +197,9 @@ def codex_yaml(folder, name, short, implicit):
 
 skills = build_p / "skills"
 for r in routers:
-    s = pathlib.Path(f"{root}/routers/{r}.md").read_text()
+    source = pathlib.Path(root) / "routers" / r
+    entry = source / "SKILL.md" if source.is_dir() else source.with_suffix(".md")
+    s = entry.read_text()
     s = s.replace("{{CLAUDE_INVOCATION}}", "disable-model-invocation: true\n" if mode == "manual" else "")
     if r in learn_vars:
         s = s.replace("{{LEARN_METHOD}}", method)
@@ -214,6 +217,11 @@ for r in routers:
     d = skills / r
     d.mkdir(parents=True)
     (d / "SKILL.md").write_text(s)
+    if source.is_dir():
+        for ref in sorted((source / "references").glob("*.md")):
+            no_dashes(ref.read_text(), ref.name)
+            (d / "references").mkdir(exist_ok=True)
+            shutil.copy2(ref, d / "references" / ref.name)
     name, short = blurbs[r]
     codex_yaml(d, name, short, mode == "auto" and r not in learn_vars)
 
@@ -279,7 +287,7 @@ manifest.mkdir()
 (manifest / "plugin.json").write_text(json.dumps({
     "name": plugin,
     "version": f"0.1.0-{mode}.g{fingerprint.hexdigest()[:12]}",
-    "description": "Design engineering skills: look, feel, audit and frame under one set of house rules, carve for code structure under its own, seam-check, grilling, each vendor skill on its own, and the learn-taste and learn-standards review loop.",
+    "description": "Design engineering skills: prototype, look, feel, audit and frame under one set of house rules, carve for code structure under its own, seam-check, grilling, each vendor skill on its own, and the learn-taste and learn-standards review loop.",
     "author": {"name": "Caio Viotti"},
 }, indent=2) + "\n")
 PY

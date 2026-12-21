@@ -50,9 +50,14 @@ These rules settle every clash between the vendor skills. When a vendor file say
 - Use realistic values or the real schema limits, never lorem ipsum. Krehel's `break` runs the stress test; it takes its scenario list from Emil's `break-ui` worst cases as well as its own.
 - Krehel's `state-machine` renders every state of one component.
 
+### Product prototypes
+
+- For an interactive product prototype, follow `{{PLUGIN}}:prototype` at `{{ROOT}}/skills/prototype/SKILL.md`. Start with the destination's actual runtime, styling system, components and feature conventions. Use isolated mock services for the intended experience, including behavior the product cannot support yet.
+- Every prototype has **Handoff** in its prototype bar from the first usable build. Keep observable behavior, rationale, interactions, motion, examples and evidence current on every change. Retire obsolete instructions. Keep the prototype controls separate from the product.
+
 ### Variants
 
-- Krehel's `variant` builds variants. They live on a separate, throwaway route or page, never in production code. Emil's `prototype` is not routed.
+- Krehel's `variant` builds variants. They live on a separate, throwaway route or page, never in production code. For an end-to-end product flow use `{{PLUGIN}}:prototype`. Emil's vendor skill of the same name stays excluded.
 
 ### Changing a screen that exists
 

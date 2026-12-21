@@ -44,6 +44,6 @@ Emil's files spend most of their words on restraint, and restraint is right for 
 
 Quick lookups: `{{V}}/emil/ui-cheatsheet.md` and `{{V}}/emil/performance-cheatsheet.md`.
 
-Run only when the user names it: `learn-taste`. Not routed: `break-ui` and `prototype` (look owns stress tests and variants).
+Run only when the user names it: `learn-taste`. The vendor skills `break-ui` and `prototype` stay excluded. Use `look` for stress tests and variants, and `{{PLUGIN}}:prototype` for interactive product prototypes.
 
 {{HOUSE_RULES}}

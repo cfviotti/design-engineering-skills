@@ -39,7 +39,7 @@ class LocalRulesTest(unittest.TestCase):
                 dist = root / "dist"
                 paths = [dist / "house-rules.md", dist / "house-rules-code.md"]
                 paths.extend(dist / "skills" / skill / "SKILL.md"
-                             for skill in ("look", "feel", "audit", "frame", "carve", "seam-check"))
+                             for skill in ("look", "feel", "audit", "frame", "prototype", "carve", "seam-check"))
                 for path in paths:
                     self.assertEqual(str(private) in path.read_text(), present, path)
                 for path in dist.rglob("*"):

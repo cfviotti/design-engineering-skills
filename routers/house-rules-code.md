@@ -9,6 +9,11 @@ These rules settle every clash with the vendor skills. When a vendor file says o
 3. These plugin defaults.
 4. The vendor skill.
 
+### Product prototypes
+
+- For an interactive prototype or its migration use `{{PLUGIN}}:prototype`. Inspect the target app's resolved versions, supported component imports, styling rules and a neighboring feature before scaffolding. Align these even in a separate project. Keep local package sources and preparation details in private project guidance.
+- During isolated exploration, leave the product and its libraries untouched. Represent missing capabilities at their intended boundary and document the difference. The library change rule below applies to authorized product integration. During migration, preserve the agreed behavior and use the destination's existing abstractions wherever they fit.
+
 ### A library and the app that uses it
 
 Every fact has one owner. A library owns its mechanisms and the facts they produce (where something is drawn, what a press hit, what is selected on its canvas). The app that uses it, the host, owns product meaning (what a click does, what a tag stands for).
