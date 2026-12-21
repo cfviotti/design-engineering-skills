@@ -7,7 +7,7 @@ description: Build or iterate a high-fidelity interactive product prototype with
 
 Give someone a real task they can finish without you explaining the controls. Give the next implementer enough evidence to reproduce the experience even if they discard the code.
 
-**Every prototype ships with a living Handoff, starting with the first working build.** Keep its size proportional to the behavior. A single interaction can fit in one short entry. Read [the handoff guide](references/handoff.md) when starting or changing one.
+**Every prototype ships with a living Handoff, starting with the first working build.** Keep its size proportional to the behavior. Use the [standard prototype bar](references/bar.md) for the stable frame and project-specific options. A single interaction can fit in one short entry. Read [the handoff guide](references/handoff.md) when starting or changing one.
 
 ## Pick up the right work
 
@@ -16,6 +16,8 @@ Give someone a real task they can finish without you explaining the controls. Gi
 - **Migration or readiness review.** Read [the migration guide](references/migrate.md). Assess if asked to assess. Change the product only when asked to implement there. A working prototype grants no permission to enable real writes, publish or remove another route.
 
 When a session changes, resume from the project's handoff, current source and actual running version. Reconcile newer feedback against them. If they disagree, identify which observation or decision changed. Do not silently turn a bug into the new requirement.
+
+For a question or a read-only assessment, answer from the supplied evidence and whatever you can inspect. State limitations. Leave the project, guide and delivery untouched. Apply the build and critic steps only to work you actually build or change.
 
 ## Bring in the relevant skills
 

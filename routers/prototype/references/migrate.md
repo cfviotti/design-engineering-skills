@@ -8,7 +8,7 @@ Pin the reference build and destination revision. Read the active requirements, 
 
 Find every caller of the old experience, including direct imports, deep links, alternative hosts and feature modes. Trace opening through closing, including effects on mount. For each entry point, record who can act, which data it reads, what a confirmation affects, what survives reopening and what must never change. Record the proposed replacement and proof still needed.
 
-A shared editor can have two different promises.
+For example, a shared editor might have two different promises. Verify them in the destination before adopting them.
 
 | Entry point | Commit | Cancel and reopen | Proof required |
 | --- | --- | --- | --- |

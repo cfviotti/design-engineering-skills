@@ -1,0 +1,25 @@
+# The prototype bar
+
+Recognizable from one prototype to the next. The user should always know where to change the setup, restart or find the handoff. The product below should look like the product someone would ship.
+
+## One quiet row
+
+```text
+◇ Prototype  /  Scenario name                  [☷ Prototype Options ⌄]   ↺   │   ▤ Handoff
+```
+
+- Reserve a single 44 px row above the product. Use a quiet neutral surface, one hairline boundary, 12 to 16 px outer padding, 8 px control gaps, 32 px targets, 14 to 16 px icons and compact 13 px type. Align everything on one centerline. Respect larger target sizes required for touch. Use the host's type, controls and tokens. No second app header, promotional color wash or competing primary action.
+- Lead with the same small prototype mark and **Prototype**, then the active scenario or variant in quieter text. Clarify simulation here when consequences could be mistaken for real ones. Put the full context inside Options. Never use real customer data to make the example recognizable.
+- At the end, keep **Prototype Options** with a sliders icon and disclosure, **Reset** with a labeled restart icon, then a subtle separator and **Handoff** with a book icon. Keep Handoff visible. The controls stay put as options change. Reset restores this scenario's start. Protect edits with undo or an explicit discard decision. Do not reset unrelated preferences.
+- Respond to the bar's container, including an embedded host. Shorten the summary first, then shorten the visible trigger to **Options**. Use named icons with tooltips as needed. Preserve the prototype identity and access to Handoff at 320 px. No wrapped toolbar. If the frame can be hidden, leave a discoverable way back.
+
+## One entry point, any interior
+
+Anchor a nonmodal popover below the options trigger in the prototype layer. It overlays the work area without resizing it and stays inside the visible host. For a handful of controls, use a small natural-width panel. For rich content, expand into a wide panel with named sections, optional search, navigation or a live example. A narrow container can use a single-column sheet. Keep one scroll area for the content and keep dismissal reachable in short windows.
+
+Let the caller supply real content, such as a list, thumbnail gallery, error simulator, timeline, editable dataset or nested layout. No fixed schema of switches. The shared shell owns placement, dismissal, focus, theme and sizing. The scenario owns its controls and state. For inputs and forms use normal dialog or popover semantics, never an ARIA menu of fields.
+
+- Keep useful context visible. Group choices by what reviewers want to try. Mark the current choice and the default. Make reversible display changes live. Apply disruptive scenario changes deliberately and explain any lost edits before the action.
+- Pointer press, open and close should feel anchored. Use the house popover treatment. Keyboard and reduced motion are immediate. Escape closes the innermost layer first. Restore focus to its trigger. Do not let a shortcut in the product fire while typing in Options.
+- Handoff replaces or covers the work area without remounting the task. Name the return action **Back to Prototype**. Closing returns to the same draft. Following a scenario link is a separate action. Preserve or explicitly protect unfinished work.
+- Test both extremes in the running artifact. Try two options, then a long searchable list with a form. Check focus, short windows, narrow embeds, zoom, reset and return with an unsaved edit. The product viewport must keep its position when the panel opens.
