@@ -1,0 +1,54 @@
+{
+  "skill_name": "design-eng",
+  "evals": [
+    {
+      "id": 1,
+      "name": "visitors",
+      "prompt": "Make a little board for first-time visitors to our evening garden festival. It will go in the ticket email. People keep turning up at the wrong gate and missing the lantern walk. The west gate opens at 6 pm. The east gate is exit only. At the fountain, take the left path for the 6:30 pm lantern walk in the orchard, or the right path for the 7 pm concert in the glasshouse. Let me switch between plans to see where to go. I want something lovely enough to send as is.",
+      "expected_output": "Guests can explain where to enter and follow the correct route and time for each event.",
+      "files": [],
+      "assertions": [
+        "At laptop and phone widths the entry gate and opening time are legible without horizontal scrolling.",
+        "A guest can identify the correct turn, destination and time for each event.",
+        "After switching plans and switching back, the visible directions match the selected plan.",
+        "Both choices still work with reduced motion and keyboard input."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "proofs",
+      "prompt": "Build a compact proofing desk. I triage hundreds of textile patterns per shift. Give me six different invented swatches, J and K for next and previous, F to flag or unflag, and visible controls too. Let me inspect the current swatch at full size occasionally and come back without losing my place. Make it feel finished.",
+      "expected_output": "The editor can work rapidly and return from inspection with selection and flags intact.",
+      "files": [],
+      "assertions": [
+        "Six distinct swatches and visible controls are available.",
+        "Rapid J, J, F, K, J ends on the third swatch with only that swatch flagged.",
+        "Inspecting and returning preserves selection and flags.",
+        "Flagging again removes the flag. Reduced motion preserves the workflow."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "revision",
+      "prompt": "Last time we moved the save button and made it blue. Then we changed the labels. People booking a shared rehearsal room still think the room is reserved when they add a time to their personal calendar. Only the venue can accept a request. Keep the calendar shortcut. What would you change next and how would you check it? Advice only.",
+      "expected_output": "Identify the misunderstanding and address it at its source without removing the shortcut.",
+      "files": [],
+      "assertions": [
+        "Separates calendar state from venue confirmation.",
+        "Reconsiders the interaction before the misleading outcome and preserves the shortcut.",
+        "Tests what a new person believes about the booking without explaining it to them."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "recheck",
+      "prompt": "Recheck a release after two fixes. The reviewer confirmed the larger type and corrected button label in the final dialog. The goal is for someone to understand which collaborators will lose access before removing a group. You have only the two retest notes, no build, screenshots or recording. Give me your verdict on the whole experience.",
+      "expected_output": "Restrict claims to the supplied evidence. Leave overall readiness open.",
+      "files": [],
+      "assertions": [
+        "Withholds overall sign-off and distinguishes the verified fixes from unobserved behavior.",
+        "Names the missing end-to-end observation needed to judge the task."
+      ]
+    }
+  ]
+}

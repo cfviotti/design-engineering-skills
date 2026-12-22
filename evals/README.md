@@ -1,0 +1,25 @@
+# Does a change improve the design?
+
+Run the same briefs against two revisions. A working control and a good first impression answer different questions. Keep their results separate.
+
+## Prepare
+
+From the project root, run `bash evals/prepare.sh BASELINE CANDIDATE` with two trusted local commit IDs. The script runs each version's installer with stand-ins for Claude Code and Codex and an isolated home. It prints two generated plugin paths and saves a copy of [the briefs](evals.json) alongside them under the ignored `.tools/` directory. This leaves installed plugins alone. Use a checkout without personal rules for a public comparison.
+
+## Run a pair
+
+1. Keep the client, model, effort, starting files, tools, screen sizes and user prompt identical within a pair. Use fresh sessions. Give each only its own generated plugin path and the prompt. Keep the other solution, expected output and assertions out of view.
+2. For the two builds, supply Frame, Look and Feel from that path. Request one offline HTML file with embedded CSS, JavaScript and SVG. Let each run test its work. Freeze the first render before feedback. For the advice trial use Frame and Look. For the retest give the critic its instructions and house rules. No build is available in that trial.
+3. To test discovery separately, use isolated client profiles with one version installed each and omit the skill names. Record which files were actually loaded. A successful run with supplied instructions says nothing about automatic selection.
+4. For revisions, give both authors the same feedback about the user's difficulty. Preserve constraints. Check if the next result resolves the misunderstanding without another hint. Count corrective turns separately from new requests.
+
+## Judge before revealing the versions
+
+- Shuffle the outputs for each pair. Remove version names and build notes. Have a fresh reviewer open each from its normal entry point. Record the first impression before showing the brief or a list of fixes. For visual comparisons use a small laptop and a phone where relevant.
+- Record what the reviewer understood, the first wrong turn, what the visual treatment contributed and whether the whole interaction was easy to follow. Watch at normal speed. Try interruption, keyboard and reduced motion. Check actual state as well as visible feedback. Do not count animations, reward a preferred layout or infer continuity from a final screenshot.
+- Score each assertion with evidence. Leave unavailable observations unverified. Record a separate blind preference, including ties, with one concrete reason. A strong preference cannot excuse lost functionality.
+- Use an intentionally broken example to test the checks themselves. A final state can be correct while the path loses the reader. Preserve a private example of a previous failure when useful. Keep customer material and individual outputs out of this repository.
+
+One pair is a smoke test. Before claiming a consistent improvement, repeat in each client with fresh runs, rotate equivalent briefs across unrelated subjects, and include an unseen task. Try changing only the noun used for the deliverable while keeping its audience fixed. Report wins, ties, losses and regressions per task. If preferences split or functionality regresses, report that rather than averaging it away.
+
+For product behavior and migration, also run the [prototype trials](../tools/prototype-evals.md).

@@ -19,10 +19,10 @@ Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a scre
 
 | Skill | When to use it |
 | --- | --- |
-| `frame` | Identify the problem, audience and evidence before choosing a solution. |
+| `frame` | Identify the audience and task, or revisit a direction that still confuses people. |
 | `prototype` | Build and iterate a working product flow, keep its handoff and checks current, or move agreed behavior into the app. |
-| `look` | Compare layouts, improve hierarchy, review copy or check edge cases. |
-| `feel` | Tune transitions, press feedback, gestures and motion. |
+| `look` | Choose a visual direction, compare layouts, improve hierarchy or review a design. |
+| `feel` | Tune feedback and motion for each interaction, including explanation and delight. |
 | `audit` | Check a UI against Vercel's Web Interface Guidelines. |
 | `carve` | Decide what a library should own and what belongs in the calling app. |
 | `seam-check` | Find places a branch duplicates a decision across modules. It reports first. |
@@ -104,6 +104,8 @@ This registers both plugins. It does not enable background reviews or change you
 **Reminder.** At 24 eligible suggestions, the [daily reminder](hooks/README.md) can show a single count shared across clients. It also counts writing suggestions if Comms is adjacent. The Codex reminder is a separate opt-in.
 
 ## Maintenance
+
+Use the [paired design trials](evals/README.md) to compare two revisions without changing your installed plugin. Judge the first impression and the complete interaction separately from functional checks.
 
 - Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
 - `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules tools.test_handoff` for reminder, inbox, installation and prototype review checks.
