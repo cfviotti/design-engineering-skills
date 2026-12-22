@@ -9,9 +9,16 @@ Start with what someone needs to accomplish. A manager wants to change the shipp
 3. **Explain the gap.** Label each relevant capability **existing** (cite the implementation and what you verified), **proposed** (needed by the intended flow) or **experimental** (one possibility under evaluation). Split an existing read from a proposed write. Keep unknowns visible. Preserve genuine product constraints such as ownership, access and data integrity. Challenge incidental limits such as today's endpoint shape. When a limit matters, show a case where removing it changes the user's decision.
 4. **Define what must hold.** Use ordinary language for the operation, inputs, output, who is allowed to act, what changes together, side effects and recovery. Keep technical details such as payloads, error codes and request keys in tests or private engineering notes. Reuse existing definitions. Extend the contract only where the experience needs more.
 
+Before borrowing an example, state what the user authorizes in the project's own terms. Keep the example's test idea. Leave out its entities, identifiers and policies unless the brief or the product calls for them.
+
 For example, the existing **read cutoff** returns the effective value and whether it follows the default. A proposed **review cutoff** shows which orders would change without updating them. **Save reviewed cutoff** must verify that the reviewed scope still holds. If an order leaves and another joins, an unchanged count cannot justify saving. An experiment might let the manager exclude individual orders. Keep the normal path and experimental choices distinct.
 
-Choose the policy that fits the promise. If a manager approved an exact list, a change in membership matters. If they chose a rule for future orders, establish when the rule takes effect. For a rule effective on save, an order arriving between preview and save stays untouched. The next matching order after save follows the rule. Check that the preview, receipt and stored result all tell that same story. Keep any unsettled policy visible in Handoff.
+**What happens to the next matching item?** Test the answer against the receipt and a fresh read.
+
+- **One batch.** The manager applies a change once to orders 11 and 12. Order 13 arrives afterward. Only 11 and 12 change. If 13 replaces 12 before the action, never silently apply it to the new list.
+- **Recurring rule.** The manager saves a rule for future orders. For a rule effective on save, an order arriving between preview and save stays untouched. The next matching order after save follows the rule.
+
+If the brief leaves this open and the choice changes the outcome, ask which behavior is intended. Record the open decision in Handoff. A preview alone authorizes neither action.
 
 ## Keep the real client path where it matters
 
