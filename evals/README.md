@@ -20,6 +20,12 @@ From the project root, run `bash evals/prepare.sh BASELINE CANDIDATE` with two t
 - Score each assertion with evidence. Leave unavailable observations unverified. Record a separate blind preference, including ties, with one concrete reason. A strong preference cannot excuse lost functionality.
 - Use an intentionally broken example to test the checks themselves. A final state can be correct while the path loses the reader. Preserve a private example of a previous failure when useful. Keep customer material and individual outputs out of this repository.
 
+## Does it need fewer corrections?
+
+Before running a new comparison, write down the misunderstanding a first-time reader must avoid and what would count as success. Keep those criteria fixed for both versions. After both authors finish their own checks, save the results and do a blind first read. If a reader gets lost, record the specific wrong turn. A switch can end in the right state while the old and new cues briefly contradict each other.
+
+Keep a record per task of first-try success, whether the same difficulty returned after a correction, and how many more corrections it took to resolve. Mark unfinished or abandoned work separately. Silence is not acceptance. Keep new requirements out of this count. When a check passes for both versions but overlooks a meaningful difference, add a stronger test for the next comparison and preserve the original grades.
+
 One pair is a smoke test. Before claiming a consistent improvement, repeat in each client with fresh runs, rotate equivalent briefs across unrelated subjects, and include an unseen task. Try changing only the noun used for the deliverable while keeping its audience fixed. Report wins, ties, losses and regressions per task. If preferences split or functionality regresses, report that rather than averaging it away.
 
 For product behavior and migration, also run the [prototype trials](../tools/prototype-evals.md).
