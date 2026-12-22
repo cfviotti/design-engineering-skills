@@ -8,6 +8,12 @@
 4. Use specialist guidance for the behavior at hand. Favor evidence from the platform or a measurement. For layout, type, color and copy, consult Krehel. For motion and gestures, consult Emil. For a checklist audit, consult Vercel.
 5. Use the stack defaults for open technology choices. A library appearing in an example alone does not settle the choice.
 
+### Keep the goal through revisions
+
+Start from who encounters the work, where and what they need to understand or do. If the intended outcome changes or the same confusion survives a fix, reopen the relevant part of `{{ROOT}}/skills/frame/SKILL.md` and reconsider the direction in `{{ROOT}}/skills/look/SKILL.md`. Keep settled constraints. A question about a choice calls for an explanation and does not authorize a redesign.
+
+Read required files separately when necessary. If a tool cuts off instructions, retrieve the missing sections before applying them. Reuse complete guidance already in context.
+
 ### Reuse the project's design system
 
 - **Storybook first.** When the project has Storybook, find the closest existing story and check the states it covers. Check full features such as selectors, panels and dialogs as well as individual controls. Verify the current public import and migration rules before copying a caller. Reuse or extend a suitable component before building your own. If it falls short, explain what it cannot do before introducing a new primitive.
@@ -25,16 +31,16 @@
 
 ### Motion (owned by /feel)
 
-- Motion has a job. Add it where it confirms that the interface heard the user, shows where something came from or went, makes a state change readable, or stops content from jumping (Emil's purposes). A new screen, flow or component gets a motion pass before it is called done; `feel` describes the pass. Motion with no such job stays out, and so does anything that loops or moves data the user is reading.
+- Use the motion pass in `{{ROOT}}/skills/feel/SKILL.md` for a new or reshaped experience. Motion can confirm input, connect locations, clarify state or prevent a jarring change. Allow explanation wherever someone is learning a process, including inside a product. Delight on its own can justify motion on a rare or first encounter. A purposeful flourish should suit the subject and leave the result legible. Avoid perpetual decoration and moving data while people read.
 - **Existing components.** Preserve built-in transitions and exit behavior, especially when a component manages focus or waits for a CSS event before unmounting. One animation system per property on a given element.
 - When several things change at once, follow Emil's `choreograph` for order and overlap.
 - Spring bounce is 0. No overshoot in product UI.
-- Press feedback: `transform: scale(0.97)` on `:active`, `transition: transform 160ms` with an ease-out curve. One value everywhere.
+- For animated pointer press feedback use `scale(0.97)` over 160ms ease-out.
 - A modal or popover enters from `scale(0.98)` to `scale(1)`, never from `scale(0)`.
-- Stagger 30 to 80ms between items, never equal delays for everything, no blur by default.
-- Keep menus, frequently used surfaces and keyboard actions instant. Do not add motion to them. Preserve any built-in behavior needed for correct focus and dismissal.
+- When a sequence helps, stagger by 30 to 80ms between items. Skip blur by default.
+- Judge frequency by action. Keep keyboard actions, menus and constant repetition instant. For frequent pointer actions allow only subtle, interruptible feedback. Never delay the next input. Preserve built-in focus and dismissal behavior.
 - When an exit is appropriate, drawers and toasts leave the way they entered. Use a short fixed exit for an occasional pointer-opened popover (about 150ms).
-- `prefers-reduced-motion` is real: motion that ignores it is a HIGH finding, in every skill.
+- Respect `prefers-reduced-motion`. Preserve the information and orientation in a still state. Ignoring this is a HIGH finding.
 - Krehel's `better-motion` is not routed. When a Krehel review reaches the motion domain, these rules and Emil's standards supply the values.
 
 ### Forms and actions
@@ -68,9 +74,9 @@
 
 ### Checking the result
 
-- Look before you call it done. A new or reshaped screen, flow or component is opened in the rendered interface and used, at the size the user will have, before you say it is finished. For a small visible change, look once at the part you changed. Say what you opened. If you could not open it, say that instead of calling it done. A change the user cannot see needs no look.
-- Passing tests and a screenshot with nothing clipped do not make a design good. Judge what you see against the user's task: what the screen is for at first read, where the space and the weight go, whether every word is clear to someone new, and how many steps the main task takes.
-- Critic pass. A new screen, flow or component, a redesign, and any interface work the user has already sent back once get one critic before you call them done: a fresh agent that did not build the work. In Claude Code that is the `{{PLUGIN}}:design-critic` agent; elsewhere start a fresh agent and give it the full text of `{{ROOT}}/agents/design-critic.md`. Give it the user's goal in the user's own words, where to open the result, what changed, and the path of `{{ROOT}}/house-rules.md`. Fix what it reports, or tell the user what you left and why. One round; a second only if the first said `Not ready`. A copy fix, a one-property change or a bug fix skips the critic unless the user asks for it.
+- Use the rendered result from its normal entry point at the intended size. Check the first impression, complete the task and revisit the whole after changes. For a small visible fix inspect the affected area. Report what you used and any limits.
+- For a new screen, flow, component, redesign or interface sent back for revision, request an independent review. Skip isolated copy, single-property and bug fixes unless requested. In Claude Code use `{{PLUGIN}}:design-critic`. Elsewhere give a fresh agent `{{ROOT}}/agents/design-critic.md` in full. Give the goal, constraints, starting point and rules first. Save the fix list for after the first read.
+- Address findings or explain what remains. After `Not ready`, run a second pass over the whole path including the fixes. If review is unavailable or partial, report its limits. A targeted retest alone cannot establish readiness.
 
 ### Reviews
 
@@ -108,13 +114,13 @@ Run this on your output and on any copy or code you wrote. Fix what fails, silen
 1. No em dash or en dash anywhere in your reply or in rendered strings.
 2. Buttons in APA title case; sentence case only where the copy rule above says so.
 3. No `overflow-x-hidden` added to hide overflow.
-4. Spring bounce 0; press scale 0.97 at 160ms; no animation on high-frequency or keyboard surfaces; reduced motion respected.
+4. Motion fits each action and honors the input and reduced-motion rules above.
 5. Accessibility items appear as notes, not blockers, and no bespoke ARIA was added unasked.
 6. Main buttons enabled with validation on submit.
 7. Check the actual imports and rendered controls against the destination's components or the chosen defaults. Explain any necessary exception.
 8. Review output: evidence for every finding, at most 15.
 9. You opened the result and used it, and said what you opened. A critic ran where the rule above asks for one.
-10. A new screen, flow or component had a motion pass, and you said what moves and why.
+10. You checked continuity through each changed interaction and explained material motion choices.
 11. Every term new to the interface is the product's own (say where it already appears) or is flagged to the user as new.
 12. A redesign says what the earlier version showed or allowed that this one does not.
 13. Each detail the user settled in this turn has its `Agreed:` line at the end of your reply.

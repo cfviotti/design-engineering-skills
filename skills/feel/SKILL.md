@@ -1,6 +1,6 @@
 ---
 name: feel
-description: Motion and interaction feel for interfaces, from Emil Kowalski's skills under house rules. Animations, transitions, springs and easing, stagger and choreography, drag, swipe and sheet gestures, press and hover states, popover origin and tooltip timing, janky or dropped-frame animation, layout shift, removing excess motion, naming a motion effect, and making a web app feel native on a phone. Use when adding, fixing, reviewing or removing motion, or when UI feels off, slow, laggy or unresponsive. Static layout, type, color and copy go to look; a guidelines checklist goes to audit.
+description: Motion and interaction feel for interfaces, from Emil Kowalski's skills under house rules. Animations, transitions, springs and easing, stagger and choreography, drag, swipe and sheet gestures, press and hover states, popover origin and tooltip timing, janky or dropped-frame animation, layout shift, removing excess motion, naming a motion effect, and making a web app feel native on a phone. Use when building interactions, guiding attention, illustrating change, adding, reviewing or removing motion, or when UI feels abrupt, slow or unresponsive. Static layout, type, color and copy go to look; a guidelines checklist goes to audit.
 {{CLAUDE_INVOCATION}}---
 
 # feel
@@ -34,13 +34,11 @@ Routes motion and interaction work to Emil Kowalski's skills, then applies the h
 
 ## Motion pass
 
-Emil's files spend most of their words on restraint, and restraint is right for surfaces used all day. It does not mean never looking for motion. The gate decides each moment; work where nobody ran the gate is unfinished, in the same way as work with no hover or pressed states. Expect the gate to reject most moments on a surface used all day, and build the ones it passes.
-
-1. List each moment in this work where something changes on screen: it appears, leaves, moves, changes state, or responds to a press or a drag.
-2. Read `{{V}}/emil/find-animation-opportunities/SKILL.md` and put each moment through its Gate. Skip that file's canned first reply, and ignore its rule against editing code: here you build what survives. Each moment ends up with a purpose in Emil's words (feedback, spatial consistency, state indication, preventing a jarring change) or with "no motion" and the gate question that rejected it.
-3. For each useful change, apply the house rules below to choose between the existing component, a utility class and an animation library. Then use `{{V}}/emil/animate/SKILL.md` for one element, `{{V}}/emil/choreograph/SKILL.md` when several move together. Values come from those files and the house rules.
-4. Use the result in the browser and watch each change. A change you cannot follow at normal speed is not done.
-5. Tell the user in two to four lines what moves and why, and what stays instant and why.
+1. Walk the whole interaction from intent through response, arrival and return. Include what appears, moves, leaves or settles around the control. Identify the moment where someone could lose their place or miss the result.
+2. Read `{{V}}/emil/find-animation-opportunities/SKILL.md`. Apply its Gate **per moment**, using the audience and expected repetition of that action. A person can repeat one action all day and see another only once. If frequency is uncertain, say what you assumed. Skip the canned reply and implement what survives the Gate.
+3. Name what each change accomplishes or why it stays instant. Use the motion rules below. Read `{{V}}/emil/animate/SKILL.md` for one element and `{{V}}/emil/choreograph/SKILL.md` when changes need to work together. Follow a matching recipe where available.
+4. In the browser, watch the path at normal speed from the user's starting point. Can you follow the change and see the result without hunting, including on a small screen? Interrupt or reverse it where possible. Check keyboard and reduced motion separately. A final screenshot or a focus assertion alone cannot answer this. If you cannot observe motion, say what remains unchecked.
+5. Briefly describe the important motion choices and what stayed instant. Avoid narrating every control.
 
 Quick lookups: `{{V}}/emil/ui-cheatsheet.md` and `{{V}}/emil/performance-cheatsheet.md`.
 

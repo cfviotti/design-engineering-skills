@@ -31,9 +31,9 @@ Use the project's instructions, then matching local rules, then the plugin defau
 
 | When | Use it for |
 | --- | --- |
-| New task or changed user decision | `frame` to resolve the problem and success signal. Reuse an existing brief. |
+| New task, changed decision or repeated confusion about the same outcome | `frame` to resolve the problem and success signal. Reuse an existing brief. |
 | Choosing a boundary between feature, host, service or shared package | `carve` to decide who owns the fact or action. Respect the prototype's isolation. |
-| Building or reshaping an interface | `look` for hierarchy, copy, layout and stress states in the rendered flow. |
+| Building or reshaping an interface | `look` for visual direction, hierarchy, copy, layout and stress states in the rendered flow. |
 | New or changed interactions | `feel` for input, continuity, interruption and reduced motion. Include the motion pass that `look` requests. |
 
 Use `comms:write` if installed when explaining a tradeoff, writing the handoff or reporting results. Otherwise explain the action, consequence, scope and uncertainty in the words the user sees. The workflow works without Comms.

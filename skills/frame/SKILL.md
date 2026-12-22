@@ -1,6 +1,6 @@
 ---
 name: frame
-description: Problem framing before design or product work. Who it is for, who decides or pays, what they are trying to get done, what evidence says it is a problem, how they manage today, what it means for the company, how we would know it worked, and what we are not doing, written down before any screen, flow or feature is proposed. Use when asked to build or design a new feature, flow, screen or page, when a request jumps straight to a solution, before a change to how an existing flow behaves, or when asked who something is for, why we are building it, what problem it solves or how to measure it. It sizes itself and skips copy fixes, visual polish and bugs. How it should look goes to look; motion goes to feel.
+description: Frame a new product, flow, screen, explainer or presentation before designing it. Identify the audience, the decision or task, evidence and a way to tell whether it worked. Revisit the frame if feedback challenges the direction, even on an existing design. Skip isolated polish and bug fixes. Visual direction goes to look and motion goes to feel.
 {{CLAUDE_INVOCATION}}---
 
 # frame
@@ -9,21 +9,34 @@ Before proposing a solution, write down the problem it solves and how we would k
 
 Write it in plain language. Never name a framework in the output ("jobs to be done", "HEART", "double diamond"); use what the framework asks for, not its label.
 
-## 1. Size the request first
+## 1. Start with the encounter
+
+Use where people arrive from, what they know and how often they return. A name like "report" tells you little about the job. Different parts of the same design can serve different needs.
+
+| What someone is doing | What success looks like |
+| --- | --- |
+| Using a product to make a choice | They can predict the consequence, act and recover. |
+| Running a repeated operation | They can spot exceptions, act again and keep their place. |
+| Exploring an explanation on their own | They can tell someone else the main point, find its basis and see where it stops applying. |
+| Following a presentation | They can follow the argument at the speaker's pace and recall the takeaway. |
+
+These are examples. Keep the relevant test with the brief through handoffs and revisions. When feedback questions the premise or repeated corrections point to the same difficulty, revisit the affected job and signal **before** treating it as polish. Name what the current design makes hard, preserve settled requirements and reconsider the structure if needed.
+
+### Size the request
 
 | The request | What to do |
 | --- | --- |
-| A copy fix, visual polish, a bug, a refactor, or a change inside a design already agreed | Skip framing, but confirm the thing the request names exists and works as the request assumes. If it does not, say so before doing the work. |
-| A change to how an existing flow behaves, or a new control inside a capability that already exists | Short frame: Who, Job, Today, Signal. Four lines. |
+| An isolated copy fix, visual polish, bug, refactor or change within an agreed direction | Skip framing, but confirm the thing the request names exists and works as the request assumes. If it does not, say so before doing the work. |
+| A changed flow, a new control, or a revision that calls the design direction into question | Short frame: Who, Job, Today, Signal. Four lines. |
 | A new capability, flow, screen or page; a change to plans, pricing, limits or onboarding; a change to how much a user is charged | Full frame. |
 
-When unsure, use the short frame. A full frame on a one-line change is ceremony: it wastes the user's time and teaches them to skip this skill.
+When the job is to explain or present, use a short frame for new work or a challenged direction. Use the brief and source material as evidence. State what should be clear at first glance, what should stick and a plausible misreading to prevent. Use that as the test for the design critic. Skip product discovery, analytics and commercial questions unless relevant. When unsure, use the short frame.
 
 If the request already comes framed (a brief, a ticket with a problem statement, a doc), do not redo it. Fill only the missing lines and say which ones you added.
 
 ## 2. Read before asking
 
-Look at what exists before asking the user anything:
+Read the relevant sources available for this task. For product work, check the following before asking the user anything.
 
 - Whether this was already built, started or decided: search open and merged pull requests, tickets and design decisions on the same topic. If it was, lead with that finding. The frame then checks the existing work against the request instead of starting over, and a past decision against it is named before anything is proposed.
 - The product as it is today: the current screen or flow, and its defaults as the code sets them. A frame that ignores today's behavior is a guess. When a ticket or doc describes "today" differently from the code, the code is today: say where they disagree. Today's code says what exists now. It does not limit what a prototype or a design for the future may show: note what the backend cannot do yet as a gap to build, and design the intended experience unless the user asks to stay within today's limits.
@@ -61,7 +74,7 @@ Then the work the user asked for follows, with the frame as its brief: a plan, o
 - If one answer could make the whole frame moot (the work already exists, or a past decision rules it out), ask that question alone, with what you found, and stop until the user answers. Otherwise ask alongside the frame and keep going.
 - If the user says to just build it, write the short frame with tagged assumptions and build. The frame still exists; it does not block.
 
-## 6. Signals
+## 6. Product metrics (when relevant)
 
 - Pick the signal from the job. Kinds to choose from: task success (they finished, faster, with fewer errors), adoption (they started using it), retention (they came back to it), or a business outcome (an upgrade, an expansion). Look at one or two kinds, never all, and still name one success signal.
 - Clicks and page views are not success unless the click is the job.
@@ -72,12 +85,12 @@ Then the work the user asked for follows, with the frame as its brief: a plan, o
 ## Final check before you answer
 
 1. The frame's size matches the request. No full frame on a small change, and even a skipped frame confirmed that the thing named exists.
-2. Existing work and past decisions on the same topic were searched, and any found lead the reply.
+2. The frame uses the relevant sources and respects prior decisions.
 3. Every claim about users or the business carries a source or `[assumption]`. Nothing invented.
 4. The job reads as the user's goal, not as our feature.
 5. Users, buyers and admins are named apart wherever they differ.
-6. One success signal and one guardrail, each with a baseline or "unknown".
-7. Directions come after the frame and differ in substance.
+6. The test fits the encounter. For product metrics, include a guardrail and a baseline or "unknown".
+7. For a full frame, directions differ in substance.
 8. No em dash or en dash anywhere. The project's own rules win over this skill.
 
 ## Where the rules come from

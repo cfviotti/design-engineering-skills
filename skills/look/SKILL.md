@@ -1,11 +1,19 @@
 ---
 name: look
-description: Visual design and UX for interfaces, from Jakub Krehel's skills under house rules. Layout, spacing, grouping, hierarchy, typography, color and tokens, surfaces, radius, shadows, icons, interface copy, edge cases with worst-case data, component states, design variants, and ranked design reviews of a screen, a flow or a diff. Use when building or changing UI and the question is how it should look, read or be structured, or when asked to review a design. Motion goes to feel; a guidelines checklist goes to audit.
+description: Visual direction, composition and UX for product screens, interactive explanations and presentations. Use for new designs, redesigns, variants, hierarchy, layout, typography, color, icons, copy, component states and visual reviews. Reconsider the whole when revisions still feel off. Routes to Jakub Krehel's skills under house rules. Motion goes to feel and a guidelines checklist goes to audit.
 {{CLAUDE_INVOCATION}}---
 
 # look
 
-Routes interface design work to Jakub Krehel's skills, then applies the house rules below. You do the work the routed skill describes; this file only picks the skill and settles conflicts.
+## Choose a direction before refining details
+
+For new work or a challenged direction, start with `{{ROOT}}/skills/frame/SKILL.md`. Reuse the brief. Skip this step for a bounded fix or a review.
+
+- Imagine the first view without a walkthrough. Choose what draws the eye, what the person should notice next and what can wait. Match the mood to the occasion and the destination.
+- Where the composition is open, compare two approaches to that task before building one. Try changing what tells the story, such as a worked example versus a comparison. Choose the approach that makes the hardest relationship easiest to grasp. Use the user's chosen direction when settled. Build multiple variants only when requested.
+- Make one deliberate visual choice specific to the subject. It could be the pacing of type, the shape of real data or an illustration that replaces a paragraph. If the same layout would fit unrelated content unchanged, check whether a familiar pattern helps the task or hides its meaning. Respect established conventions.
+
+Check the rendered whole again after the specialist passes. Can the first view deliver what you chose, even before someone reads the details?
 
 ## How to route
 
@@ -29,9 +37,7 @@ Routes interface design work to Jakub Krehel's skills, then applies the house ru
 | Several variants of a component to compare and pick | `{{V}}/krehel/variant/SKILL.md` |
 Run only when the user names them: `afk`, `upskill`, `build-design`, `explain-interface`, `better-accessibility` (same folder pattern).
 
-A new feature, flow, screen or page gets a frame first: run `{{PLUGIN}}:frame` before routing here (it sizes itself and skips small changes).
-
-Animation, transitions, gestures and interaction feel are not routed here: `feel` owns them. When the work adds or reshapes a screen, flow or component, do the motion pass before you call it done: read `{{ROOT}}/skills/feel/SKILL.md` and follow its "Motion pass" section.
+For new or changed interactions, follow the motion pass in `{{ROOT}}/skills/feel/SKILL.md` through the complete experience.
 
 {{HOUSE_RULES}}
 
