@@ -18,11 +18,17 @@ These rules settle every clash with the vendor skills. When a vendor file says o
 
 ### Before changing an interface
 
-Describe how a real caller would use the design. If the state can change mid-action, carry what the caller chose and resolve everything else from current state when applying it. Show which side owns the accepted result throughout. Check whether the destination already moved the responsibility or fixed the same problem. Preserve that behavior even when the files merge cleanly.
+Walk through a real caller before proposing signatures. Start with the existing operations. For each addition, name a required outcome that the current interface cannot provide. Drop additions that only serve a possible future use.
 
-One caller can use direct code. Introduce another layer only for a real variation. Even with one caller, a guarantee that only the owner can enforce belongs there. Explain the missing capability before proposing a change in a second repository. Respect the authorized scope.
+For a change with side effects, work backwards from the write.
 
-During implementation, exercise the first complete action across both sides. For stateful behavior, try reaching the same state another way. Give a concrete action and expected result for success, rejection where applicable, and an existing caller using defaults. Check for unintended writes and commands. Use `{{PLUGIN}}:seam-check` for a review of the actual change, including work in progress. For design advice alone, give the check you would run.
+1. Which input did the caller choose? Bind the action to that choice. A failed attempt can offer a different target. Stop there unless automatic substitution is explicitly allowed.
+2. What could change before the write? Let the owner resolve untouched values and check the current state when applying the action. Keep earlier checks that prevent an invalid action from reaching confirmation.
+3. Trace the rejected path first, then success. Show what each path returns and what stays unchanged. Walk the example as written, including each caller's actual arguments, return values and guards. A correct explanation cannot repair a missing check in the example.
+
+Use direct code for one caller unless something really varies. Even with one caller, a guarantee only the owner can enforce belongs there. Look for responsibilities the destination has already moved. Respect the authorized scope and explain any proposed change in a second repository.
+
+During implementation, exercise the first complete action across both sides. For stateful behavior, reach the same state another way. Check for unintended effects and try an existing caller using defaults. For advice alone, give the action and expected result. Use `{{PLUGIN}}:seam-check` to review the actual change, including work in progress.
 
 ### A published library's public surface
 
@@ -65,7 +71,7 @@ Run this on your output. Fix what fails, silently.
 
 1. The owner guarantees the mechanism. The caller chooses the meaning. Neither duplicates the other's decision.
 2. Nothing public in a library is named for one product or covers one corner without saying so.
-3. The proposal explains what existing callers keep and why any new capability is needed. Trace the actual example, including code snippets, against the original preconditions. If the first choice fails, check that nothing commits a different choice without authority. If only one field changes, the caller can express that without copying unrelated owner state.
+3. The example preserves the original preconditions, the caller’s choice and the behavior of existing callers.
 4. No test-only seam was proposed.
 5. No glossary or decision record was written without a yes.
 6. Reports are inside the project, in a git-ignored folder.
