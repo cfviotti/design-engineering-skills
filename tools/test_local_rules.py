@@ -57,6 +57,11 @@ class LocalRulesTest(unittest.TestCase):
                     self.assertEqual(text.count(stack), 1, name)
                 self.assertEqual(paths[0].read_text().count(stack), 1)
                 self.assertNotIn(stack, paths[1].read_text())
+                seams = (root / "preferences" / "seams.md").read_text().strip()
+                for path in paths:
+                    shared = path == paths[1] or path.parent.name in ("carve", "seam-check")
+                    self.assertEqual(path.read_text().count(seams), int(shared), path)
+                    self.assertNotIn("{{SEAMS}}", path.read_text(), path)
                 for path in dist.rglob("*"):
                     if path.is_file():
                         self.assertNotIn(marker.encode(), path.read_bytes(), path)

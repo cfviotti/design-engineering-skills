@@ -1,6 +1,6 @@
 ---
 name: carve
-description: Code structure and interfaces, from Matt Pocock's skills under house rules. Designing or changing a module's interface, deciding where the seam between two parts goes, what belongs in a library and what belongs in the app that uses it, scanning a code base for shallow modules and for facts worked out twice across a seam, and settling the words a project uses (glossary, decision records). Use when designing or restructuring code, when a library and its host disagree about who owns something, or when asked for an architecture review. How a screen looks goes to look; motion goes to feel; an interview about a plan goes to grilling.
+description: Design interfaces and decide which layer should own a fact, operation, or product choice across modules, clients and services, components and screens, or libraries and apps. Use for code structure, interface changes, architecture reviews, project vocabulary and decision records. Route implementation checks to seam-check, visual design to look, motion to feel and interviews to grilling.
 {{CLAUDE_INVOCATION}}---
 
 # carve
@@ -17,13 +17,13 @@ Routes code design work to Matt Pocock's skills, then applies the house rules be
 
 | The request is about | Skill |
 | --- | --- |
-| Designing or changing an interface, where a seam goes, who owns a fact, what belongs in a library or in its host | `{{V}}/pocock/codebase-design/SKILL.md`, read with the library rules below |
+| Designing or changing an interface, where a seam goes, who owns a fact, what belongs in a library or in its host | `{{V}}/pocock/codebase-design/SKILL.md`, read with the ownership rules below |
 | Comparing several shapes for one interface before choosing | `{{V}}/pocock/codebase-design/DESIGN-IT-TWICE.md` |
 | Settling a project's words, a glossary, a decision record | `{{V}}/pocock/domain-modeling/SKILL.md` |
 | An interview about a design that also settles its words as it goes | `{{V}}/pocock/grilling/SKILL.md`, then `{{V}}/pocock/domain-modeling/SKILL.md` |
 
-Run only when the user names it or asks for a scan or review of a code base: `improve-codebase-architecture` (same folder pattern). It reads widely, spawns a subagent and writes a report. When the code base is a library or its host, the scan also looks for the two failures in the library rules below, and reports each one as a candidate.
+Run only when the user names it or asks for a scan or review of a code base: `improve-codebase-architecture` (same folder pattern). It reads widely, spawns a subagent and writes a report. On a scan, also report candidates where the caller recreates a fact the owner knows or the owner decides what one caller means.
 
-A plain interview about a plan with no code question is `{{PLUGIN}}:grilling`, not this router. Checking a finished branch or pull request for seam problems is `{{PLUGIN}}:seam-check`.
+A plain interview about a plan with no code question is `{{PLUGIN}}:grilling`, not this router. Checking an implementation in progress, a branch or a pull request for seam problems is `{{PLUGIN}}:seam-check`.
 
 {{HOUSE_RULES}}

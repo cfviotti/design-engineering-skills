@@ -12,26 +12,21 @@ These rules settle every clash with the vendor skills. When a vendor file says o
 ### Product prototypes
 
 - For an interactive prototype or its migration use `{{PLUGIN}}:prototype`. Inspect the target app's resolved versions, supported component imports, styling rules and a neighboring feature before scaffolding. Align these even in a separate project. Keep local package sources and preparation details in private project guidance.
-- During isolated exploration, leave the product and its libraries untouched. Represent missing capabilities at their intended boundary and document the difference. The library change rule below applies to authorized product integration. During migration, preserve the agreed behavior and use the destination's existing abstractions wherever they fit.
+- During isolated exploration, leave the product and its libraries untouched. Represent missing capabilities at their intended boundary and document the difference. Changes to the actual owner require authorized product integration. During migration, preserve the agreed behavior and use the destination's existing abstractions wherever they fit.
 
-### A library and the app that uses it
+{{SEAMS}}
 
-Every fact has one owner. A library owns its mechanisms and the facts they produce (where something is drawn, what a press hit, what is selected on its canvas). The app that uses it, the host, owns product meaning (what a click does, what a tag stands for).
+### Before changing an interface
 
-Two failures follow from getting this wrong, in opposite directions. Check for both:
+Describe how a real caller would use the proposed design. Include one example that must keep working. Check whether the destination already moved the responsibility or fixed the same problem. Preserve that behavior even when the files merge cleanly.
 
-- The library decides one product's meaning, and fits one host.
-- The host works out again a fact the library already has, and drifts from it.
+One caller can use direct code. Introduce another layer only for a real variation. Even with one caller, a guarantee that only the owner can enforce belongs there. Explain the missing capability before proposing a change in a second repository. Respect the authorized scope.
 
-Size is never the test. A large capability that only the library can do well belongs in the library.
-
-When the library lacks a fact or a call the host needs, add it to the library under a neutral name and then use it. Do not write around the gap in the host, and do not treat the library change as out of scope: the task needs it, so it is part of the task. Say so before starting, since it means a change in a second repository.
-
-A host never: runs a second copy of a check the library already ran (a hit test, a layout pass); keeps its own answer to a state the library holds; matches on the text of the library's ids; redoes arithmetic the library applies; asks for a library option named after one of its own features.
+During implementation, exercise the first complete action across both sides. For stateful behavior, try reaching the same state another way. Check the intended effect, any unintended writes or commands, and the example that must keep working. Use `{{PLUGIN}}:seam-check` for a review of the actual change, including work in progress. For design advice alone, give the check you would run.
 
 ### A published library's public surface
 
-For anything public in a library that developers outside its repository use, these seven questions outrank the depth test. A small interface is not better when it hides a product decision.
+For a public library, the host is the app that uses it. The library owns the mechanisms and their results. The host chooses their product meaning. Avoid repeating the library's work in the host, parsing its identifiers, or keeping a second source of truth. These seven questions outrank the depth test.
 
 1. Is it named for what it does, with no product word?
 2. Does it cover the whole library, not one corner of it: every shape or type, every input, every mode it applies to? A case is put off only for a stated reason, the docs name it, and the library reports it as unsupported.
@@ -42,8 +37,6 @@ For anything public in a library that developers outside its repository use, the
 7. Does it stop hosts from each recomputing the same thing?
 
 When 1, 3 or 5 is "no", keep the mechanism in the library under a neutral name and move the meaning to the host. Any other "no" sends the proposal back to be reshaped. It is never a reason to build the same thing inside one host.
-
-Inside one code base the vendor's own test stands: one caller means direct code, two or more means consider a seam.
 
 ### Tests
 
@@ -70,9 +63,9 @@ Apply the precedence above to every check. When project instructions or a matchi
 
 Run this on your output. Fix what fails, silently.
 
-1. Both library and host failures were checked, and neither was introduced.
+1. The owner guarantees the mechanism. The caller chooses the meaning. Neither duplicates the other's decision.
 2. Nothing public in a library is named for one product or covers one corner without saying so.
-3. A missing library ability is added to the library, not written around.
+3. The proposal explains what existing callers keep and why any new capability is needed.
 4. No test-only seam was proposed.
 5. No glossary or decision record was written without a yes.
 6. Reports are inside the project, in a git-ignored folder.

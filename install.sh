@@ -161,7 +161,9 @@ rules = (design.replace("{{STACK}}", stack)
                .replace("{{PLUGIN}}", plugin))
 (build_p / "house-rules.md").write_text(local_note + rules)
 # carve is about code, so it inlines its own rules; the design rules cover UI.
-code_rules = (preferences / "engineering.md").read_text().rstrip().replace("{{PLUGIN}}", plugin) + "\n"
+seams = (preferences / "seams.md").read_text().strip()
+code_rules = ((preferences / "engineering.md").read_text().rstrip()
+              .replace("{{SEAMS}}", seams).replace("{{PLUGIN}}", plugin) + "\n")
 (build_p / "house-rules-code.md").write_text(local_note + code_rules)
 rules_for = {"carve": ("house-rules-code.md", code_rules)}
 blurbs = {
@@ -170,8 +172,8 @@ blurbs = {
     "audit": ("Audit", "Web Interface Guidelines checklist (Vercel)"),
     "frame": ("Frame", "Problem framing before design: who, job, evidence, signal"),
     "prototype": ("Prototype", "Build, test and hand off an interactive product prototype"),
-    "carve": ("Carve", "Code structure, interfaces and the library and host seam (Matt Pocock)"),
-    "seam-check": ("Seam Check", "Report facts worked out twice and one-caller meanings across a seam, on a branch or PR"),
+    "carve": ("Carve", "Design interfaces and decide which side owns each behavior (Matt Pocock)"),
+    "seam-check": ("Seam Check", "Check ownership and caller behavior across a change, including work in progress"),
     "learn-taste": ("Learn Taste", "Review captured design taste into the design profile"),
     "learn-standards": ("Learn Standards", "Review captured engineering standards into the engineering profile"),
 }
@@ -215,7 +217,7 @@ for r in routers:
             s = s.replace(k, v)
         s = s.replace("{{REPO}}", root)
     s = s.replace("{{HOUSE_RULES}}", rules_for.get(r, ("", rules))[1]).replace("{{V}}", final_vendor).replace("{{PLUGIN}}", plugin)
-    s = s.replace("{{ROOT}}", final).replace("{{KREHEL_INDEX}}", krehel_index())
+    s = s.replace("{{SEAMS}}", seams).replace("{{ROOT}}", final).replace("{{KREHEL_INDEX}}", krehel_index())
     if "{{" in s:
         sys.exit(f"unfilled marker in {r}")
     no_dashes(s, f"router {r}")
