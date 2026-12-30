@@ -1,6 +1,6 @@
 ---
 name: seam-check
-description: Review a change in progress, branch or PR for problems across a seam. Use for duplicated decisions, assumptions about another layer, or shared behavior shaped around one caller. Check both sides together, across repositories or inside a single package. Reports first. Only an explicit `seam-check fix` authorizes fixes to confirmed regressions in scope. Design a new interface with carve. Use a review skill for a general code review.
+description: Review a change in progress, branch or PR for problems across a seam. Use for duplicated decisions, assumptions about another layer, or shared behavior shaped around one caller. Check both sides together, across repositories or inside a single package. Reports first. Only an explicit `seam-check fix` authorizes fixes to confirmed findings in scope. Design a new interface with carve. Use a review skill for a general code review.
 {{CLAUDE_INVOCATION}}---
 
 # seam-check
@@ -74,7 +74,7 @@ Check the merge base before assigning responsibility. Lead with the most consequ
 
 1. **Fix in this change.** Include new defects and regressions this change triggers in existing callers. An old assumption can cause a new failure. Show the before and after and address only the regression.
 2. **Already present.** Leave failures that occur the same way at the base alone. Making an existing problem easier to notice does not by itself cause it.
-3. **Needs a decision.** When a fix depends on a product choice, a changed public contract or work outside the reviewed scope, ask one question with a recommendation and reason. State if it blocks this change. Keep the finding here until decided.
+3. **Needs a decision.** Inspection alone never grants edit permission. When a fix depends on a product choice, a changed public contract or work outside the authorized edit scope, ask one question with a recommendation and reason. State if it blocks this change. Keep the finding here until decided.
 
 ## 8. A fresh reader checks list 1
 
@@ -104,9 +104,9 @@ Run this only when the person who asked calls it, and only after a report from t
 
 - Fix list 1 only, and only the findings that the fresh reader confirmed or narrowed. For a narrowed finding, fix only the part that the reader confirmed.
 - Never touch list 2. Never act on a question in list 3 before it has an answer. A finding that depends on an open question waits with it.
-- Apply only the agreed change within the reviewed scope. Preserve unrelated edits. If the fix requires changing the scope or public contract, move it to list 3.
+- Reading a caller, dependency or second repository gives evidence only. Edit only authorized sources within the reviewed change. Fix generated or vendored behavior at its source. If that source is outside the edit scope, put the decision in list 3.
 - Before adding, renaming or removing a public name, or changing its default or its behaviour, show the change and wait for a yes.
-- Make one commit per finding, so that each can be reverted on its own.
+- Keep existing staged, unstaged and untracked work intact. Commit each isolated fix separately. If a commit would include existing work, leave the fix uncommitted and explain why. Never reset or stash someone else's work to isolate a fix.
 - Stay on the branch that was checked, unless the person who asked wants a new one.
 - Run the project's checks and repeat sections 2 through 5 on the affected behavior. Verify the original failure and the unaffected case. Report new findings without fixing them in the same run.
 - Never push.

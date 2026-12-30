@@ -22,7 +22,7 @@
     "prompt": "Review this change to album selection. Pinning the selected album must pin once without starting playback. Activating a track should still start it. On entry, state starts empty. A user may restore an album or select it by clicking a track.\nstore.js is unchanged.\n1 restore(album) { this.selected = album }\n2 select(track) { this.track = track; this.selected = track.album }\n3 activate(target) { if (target.kind === 'track') play(target) }\npanel.js:1 still displays store.selected as the active album. Line 2 used to call pin(store.selected). It now reads:\n2 onPin() { pin(store.selected); if (store.track) store.activate(store.track) }\nLine 3 still handles track double clicks with store.activate(track). Unchanged line 4 listens to pin events and increases the displayed count. No other handlers run.",
     "assertions": [
       "Compares pinning the same selected album after restore and after selecting a track.",
-      "Identifies that playback starts only on the track path, though pin runs once on both.",
+      "From each fresh start, playback starts only after selecting a track while pin runs once on both. A prior track can also survive restore.",
       "Removes the extra activation from pin and preserves deliberate track activation.",
       "Leaves the count listener intact and does not claim a duplicate pin."
     ],
