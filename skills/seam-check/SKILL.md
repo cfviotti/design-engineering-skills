@@ -30,7 +30,7 @@ List the owner and user for each affected seam before writing findings. Check bo
 
 Read changed user-side code line by line, plus each affected decision identified in section 2. Do not search by the owner's names only: the worst cases contain no name from the owner at all.
 
-Look for these signs (U1 to U9). Each needs evidence of a conflicting decision or unsupported assumption.
+Treat U1 to U9 as leads. Check what the caller is deciding. A display rule can legitimately depend on display text even when an eligibility decision cannot.
 
 1. It recomputes a value that the owner computes.
 2. It predicts what the owner will do, instead of asking or being told.
@@ -59,7 +59,7 @@ Ask O1 to O7 for each changed public name, option, default, string or behavior.
 Follow the action through the real caller's inputs, defaults and guards. Compare all writes, commands and notifications with the intended effects. A correct final value can hide an extra command. Two observers can also be legitimate.
 
 - For stateful behavior, reach the same starting state by two relevant paths. Try the same action and explain any difference. Check a nearby case that should stay unchanged, such as a caller that omits the new option.
-- Look for a responsibility that moved or a fix that landed on the destination since the merge base. Check what happens when both implementations run, even if the files merge cleanly. Preserve existing guarantees. Ask about actual conflicts in intended behavior.
+- Look for a responsibility that moved or a fix that landed on the destination since the merge base. Check what happens when both implementations run, even if the files merge cleanly. Prefer the working destination path unless you can demonstrate a missing guarantee. Check its supported cases. Ask about actual conflicts in intended behavior.
 - Use the smallest safe test or trace that could disprove each claim. State what ran, where, and what was only inferred from code. When a real caller blocks the alleged failure, drop that claim. Keep a narrower risk only if you can name a supported path or documented guarantee at risk.
 
 ## 6. Write each finding
@@ -70,10 +70,10 @@ Pair both sides of one problem in a single finding. Separate when the assumption
 
 ## 7. Sort the findings into three lists
 
-Check the merge base before assigning responsibility. Lead with the most consequential effect in each list.
+Check the merge base before assigning responsibility. Put each finding in one list only, most consequential first. Working controls are evidence, never findings.
 
 1. **Fix in this change.** Include new defects and regressions this change triggers in existing callers. An old assumption can cause a new failure. Show the before and after and address only the regression.
-2. **Already present.** Leave failures that occur the same way at the base alone. Making an existing problem easier to notice does not by itself cause it.
+2. **Already present.** Record failures that occur the same way at the base and leave them alone. Making an existing problem easier to notice does not by itself cause it.
 3. **Needs a decision.** Inspection alone never grants edit permission. When a fix depends on a product choice, a changed public contract or work outside the authorized edit scope, ask one question with a recommendation and reason. State if it blocks this change. Keep the finding here until decided.
 
 ## 8. A fresh reader checks list 1

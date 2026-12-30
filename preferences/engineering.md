@@ -18,11 +18,11 @@ These rules settle every clash with the vendor skills. When a vendor file says o
 
 ### Before changing an interface
 
-Describe how a real caller would use the proposed design. Include one example that must keep working. Check whether the destination already moved the responsibility or fixed the same problem. Preserve that behavior even when the files merge cleanly.
+Describe how a real caller would use the design. If the state can change mid-action, carry what the caller chose and resolve everything else from current state when applying it. Show which side owns the accepted result throughout. Check whether the destination already moved the responsibility or fixed the same problem. Preserve that behavior even when the files merge cleanly.
 
 One caller can use direct code. Introduce another layer only for a real variation. Even with one caller, a guarantee that only the owner can enforce belongs there. Explain the missing capability before proposing a change in a second repository. Respect the authorized scope.
 
-During implementation, exercise the first complete action across both sides. For stateful behavior, try reaching the same state another way. Check the intended effect, any unintended writes or commands, and the example that must keep working. Use `{{PLUGIN}}:seam-check` for a review of the actual change, including work in progress. For design advice alone, give the check you would run.
+During implementation, exercise the first complete action across both sides. For stateful behavior, try reaching the same state another way. Give a concrete action and expected result for success, rejection where applicable, and an existing caller using defaults. Check for unintended writes and commands. Use `{{PLUGIN}}:seam-check` for a review of the actual change, including work in progress. For design advice alone, give the check you would run.
 
 ### A published library's public surface
 
