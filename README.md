@@ -24,10 +24,12 @@ Try `/design-eng:look` in Claude Code or `$design-eng:look` in Codex with a scre
 | `look` | Choose a visual direction, compare layouts, improve hierarchy or review a design. |
 | `feel` | Tune feedback and motion for each interaction, including explanation and delight. |
 | `audit` | Check a UI against Vercel's Web Interface Guidelines. |
-| `carve` | Decide what a library should own and what belongs in the calling app. |
-| `seam-check` | Find places a branch duplicates a decision across modules. It reports first. |
+| `carve` | Design an interface. Decide what one side guarantees and what the caller chooses. |
+| `seam-check` | Follow a change through both sides, including unchanged callers. Review work in progress or a PR. It reports first. |
 | `grilling` | Interview the author about unresolved choices in a plan. |
 | `learn-taste` and `learn-standards` | Review suggested preferences and approve or reject each one. Manual only. |
+
+Use `carve` before changing a boundary. For example, decide which layer can confirm a reservation and which one shows the result. Once the first action works across both sides, run `seam-check` on that change. It can catch a client that still assumes success before confirmation. Review findings before asking for `seam-check fix`. Public contract changes require approval.
 
 The default mode lets agents select relevant skills. Use `./install.sh --manual` for explicit invocation or `./install.sh --auto` to switch back. Bundled skills can also be selected directly, for example `design-eng:look:better-layout`. These individual skills are manual only.
 
@@ -55,7 +57,8 @@ Keep [the guide](skills/prototype/references/handoff.md) and [executable checks]
 | Change | Where to look |
 | --- | --- |
 | Layout, interaction and review standards | [preferences/design.md](preferences/design.md) |
-| Code boundaries and ownership | [preferences/engineering.md](preferences/engineering.md) |
+| Ownership questions shared by Carve and Seam Check | [preferences/seams.md](preferences/seams.md) |
+| Interface design and public library defaults | [preferences/engineering.md](preferences/engineering.md) |
 | Component libraries, styling, motion and API mocking defaults | [preferences/stack.md](preferences/stack.md) |
 | Personal or project-specific exceptions | Copy [preferences/overrides.example.md](preferences/overrides.example.md) as shown below. |
 
@@ -105,7 +108,7 @@ This registers both plugins. It does not enable background reviews or change you
 
 ## Maintenance
 
-Use the [paired design trials](evals/README.md) to compare two revisions without changing your installed plugin. Judge the first impression and the complete interaction separately from functional checks.
+Use the [interface trials](evals/README.md#interface-design-and-review) to compare ownership advice and review findings. Use the [paired design trials](evals/README.md) to compare two revisions without changing your installed plugin. Judge the first impression and the complete interaction separately from functional checks.
 
 - Pull updates and run `./install.sh` to rebuild with your current mode. Run one installer option at a time.
 - `./install.sh --check` checks skill recognition and renders the patched sources without installing anything. Run `python3 -m unittest tools.test_review tools.test_local_rules tools.test_handoff` for reminder, inbox, installation and prototype review checks.

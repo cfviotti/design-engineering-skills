@@ -29,3 +29,14 @@ Keep a record per task of first-try success, whether the same difficulty returne
 One pair is a smoke test. Before claiming a consistent improvement, repeat in each client with fresh runs, rotate equivalent briefs across unrelated subjects, and include an unseen task. Try changing only the noun used for the deliverable while keeping its audience fixed. Report wins, ties, losses and regressions per task. If preferences split or functionality regresses, report that rather than averaging it away.
 
 For product behavior and migration, also run the [prototype trials](../tools/prototype-evals.md).
+
+## Interface design and review
+
+Use [boundaries.json](boundaries.json) with the two plugin paths from Prepare. These trials cover design advice and review decisions. They do not measure automatic skill selection, independent reviewer availability or fix mode.
+
+1. Give each fresh author only the case prompt and its rendered skill. For Carve include its routed `vendor/pocock/codebase-design/SKILL.md`. For Seam Check request sections 1 through 7. Include the same source evidence and tool permissions on both sides. Keep the assertions and the alternate answer hidden.
+2. Freeze both answers. Shuffle A and B independently per case. Have a fresh judge score each assertion from evidence in each answer. The one-based `critical` indices flag decisions that could lead to a broken implementation. Check every new miss. Equivalent behavior earns credit regardless of terms or example values.
+3. Ask which answer leads to the better decision and why. Allow ties. Check disputed claims against the supplied code. Record false alarms on working paths, unnecessary public changes and omissions separately from preference.
+4. Report each skill and client separately. Repeat with fresh contexts and include a new case the author of the instructions has never seen. Keep a first run even when you revise the instructions. If both answers score equally, say what the test could and could not distinguish.
+
+Keep individual answers, grading records and private cases outside this repository.
