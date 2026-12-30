@@ -65,7 +65,7 @@ Run this on your output. Fix what fails, silently.
 
 1. The owner guarantees the mechanism. The caller chooses the meaning. Neither duplicates the other's decision.
 2. Nothing public in a library is named for one product or covers one corner without saying so.
-3. The proposal explains what existing callers keep and why any new capability is needed.
+3. The proposal explains what existing callers keep and why any new capability is needed. Trace the actual example, including code snippets, against the original preconditions. If the first choice fails, check that nothing commits a different choice without authority. If only one field changes, the caller can express that without copying unrelated owner state.
 4. No test-only seam was proposed.
 5. No glossary or decision record was written without a yes.
 6. Reports are inside the project, in a git-ignored folder.

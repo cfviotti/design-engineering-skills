@@ -64,17 +64,17 @@ Follow the action through the real caller's inputs, defaults and guards. Compare
 
 ## 6. Write each finding
 
-Give the file and line, the relevant U or O check or combined behavior from section 5, the assumption each side makes, and the observed or predicted consequence. Explain the trigger and the evidence. Name the smallest fix and where it belongs. If it requires a new capability, explain why existing ones fall short and propose a neutral name.
+Give the file and line, the relevant U or O check or combined behavior from section 5, the assumption each side makes, and the observed or predicted consequence. Show one concrete input and the expected and actual outcomes. If you only traced code, give the predicted outcome and say so. Name the smallest fix and where it belongs. If it requires a new capability, explain why existing ones fall short and propose a neutral name.
 
 Pair both sides of one problem in a single finding. Separate when the assumption first appeared from when it started breaking a supported use.
 
 ## 7. Sort the findings into three lists
 
-Check the merge base before assigning responsibility. Put each finding in one list only, most consequential first. Working controls are evidence, never findings.
+Check the merge base before assigning responsibility. Put each finding in one list only, most consequential first. Working controls are evidence, never findings. Never turn a supported choice into a defect because a caller misuses it.
 
 1. **Fix in this change.** Include new defects and regressions this change triggers in existing callers. An old assumption can cause a new failure. Show the before and after and address only the regression.
 2. **Already present.** Record failures that occur the same way at the base and leave them alone. Making an existing problem easier to notice does not by itself cause it.
-3. **Needs a decision.** Inspection alone never grants edit permission. When a fix depends on a product choice, a changed public contract or work outside the authorized edit scope, ask one question with a recommendation and reason. State if it blocks this change. Keep the finding here until decided.
+3. **Needs a decision.** Inspection alone never grants edit permission. When a fix depends on a product choice, a changed public contract or work outside the authorized edit scope, ask one question with a recommendation and reason. State if it blocks this change. Keep the finding here until decided. Leave this list empty if the contract or current destination already settles the decision. A hypothetical behavior change is no reason to block a release.
 
 ## 8. A fresh reader checks list 1
 
@@ -118,7 +118,7 @@ Run this only when the person who asked calls it, and only after a report from t
 3. Every finding has a file and line, and says what a person using the product sees.
 4. Paired findings are written once.
 5. The merge base establishes cause. The destination check covers overlapping changes.
-6. Every question carries a recommendation.
+6. Each question changes the proposed fix and carries a recommendation. Each blocker names a requirement the change would violate.
 7. The counts distinguish independent review from unchecked claims.
 8. No tracked file was changed, unless this is `seam-check fix`.
 9. No em dash or en dash anywhere. The project's own rules win over this skill.
