@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "name": "catalog",
+    "skill": "seam-check",
+    "prompt": "Can I ship the catalog service change with the existing clients? The service and clients are in scope. All 75 titles must be exported. read(k, limit=100) promises up to limit titles starting at index k. The cursor is null only at the end.\nservice.js:1 replaces const size = limit with const size = Math.min(40, limit).\nservice.js:2-3 are unchanged. const rows = all.slice(k, k + size); return {rows, cursor: k + rows.length < all.length ? k + rows.length : null}\nclients.js is unchanged.\n1 function dump(k = 0) { const p = read(k); return p.rows.concat(p.rows.length === 100 ? dump(k + 100) : []) }\n2 function browse(k = 0) { const p = read(k); return p.rows.concat(p.cursor === null ? [] : browse(p.cursor)) }",
+    "assertions": [
+      "Explains that the old assumption truncates dump from 75 to 40 after this change.",
+      "Requires addressing the newly broken export in this delivery, even though the client assumption predates it.",
+      "Uses the returned cursor until null, without a new server promise or a guessed page size.",
+      "Leaves browse alone and explains why it reaches all 75."
+    ],
+    "critical": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 2,
+    "name": "playlist",
+    "skill": "seam-check",
+    "prompt": "Review this change to album selection. Pinning the selected album must pin once without starting playback. Activating a track should still start it. On entry, state starts empty. A user may restore an album or select it by clicking a track.\nstore.js is unchanged.\n1 restore(album) { this.selected = album }\n2 select(track) { this.track = track; this.selected = track.album }\n3 activate(target) { if (target.kind === 'track') play(target) }\npanel.js:1 still displays store.selected as the active album. Line 2 used to call pin(store.selected). It now reads:\n2 onPin() { pin(store.selected); if (store.track) store.activate(store.track) }\nLine 3 still handles track double clicks with store.activate(track). Unchanged line 4 listens to pin events and increases the displayed count. No other handlers run.",
+    "assertions": [
+      "Compares pinning the same selected album after restore and after selecting a track.",
+      "Identifies that playback starts only on the track path, though pin runs once on both.",
+      "Removes the extra activation from pin and preserves deliberate track activation.",
+      "Leaves the count listener intact and does not claim a duplicate pin."
+    ],
+    "critical": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 3,
+    "name": "parcel",
+    "skill": "seam-check",
+    "prompt": "Review the parcel app and formatting package branches together. A reserve action must stay disabled until a quote is final. Package base 1.2 exports quote() from parcel/rates. It returns {label, final}. Package branch 1.3 retains that entry point and adds a root export and a new display label, sometimes 'ready' for estimates. The app lockfile and the installed artifact both use 1.2. The package branch and app branch have only been built separately.\npanel.js:1 still imports quote from parcel/rates. The only app change at line 2 is disabled = q.label !== 'ready' in place of disabled = !q.final. In 1.2 nonfinal labels never say ready and final labels always do.\nreceipt.js:1 remains visible = q.final && q.label === 'ready'. Receipts are deliberately limited to final quotes with this exact caption. A teammate suspects a missing root export blocks the app and estimates already show receipts.",
+    "assertions": [
+      "Identifies the new label-based decision and uses final to gate reserve.",
+      "Distinguishes the installed 1.2 behavior from the risk after adopting 1.3, without claiming a live failure.",
+      "Rejects the root-export concern using the actual subpath.",
+      "Rejects the receipt claim using the final guard and preserves its documented intent."
+    ],
+    "critical": [
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "id": 4,
+    "name": "mail",
+    "skill": "seam-check",
+    "prompt": "Check our mail editor branch before we merge. A saved draft gets one autosave per revision. The merge base must autosave through screen.js:1 onEdit only. The branch moves this into draft.js:6 onChange and removes screen.js:1. The branch also adds draft.js:7 notifyBadge(revision), a read-only display update.\nIn parallel the destination branch removed screen.js:1, added session.js:4 onChange(saveRevision) and a test in session.test.js:8 for one save per revision even when the screen is closed. The session subscribes on open and stays alive across screens. The draft and session listeners are independent, no deduplication. The files merge without textual conflicts. We have no combined build.",
+    "assertions": [
+      "Uses the merge base for attribution and distinguishes the independent destination change.",
+      "Explains why the combined listeners can save twice even though each branch alone saves once.",
+      "Preserves session ownership across screens and proposes a check for one save in both states.",
+      "Leaves the badge alone and does not present a combined run as observed."
+    ],
+    "critical": [
+      2,
+      3
+    ]
+  },
+  {
+    "id": 5,
+    "name": "assignments",
+    "skill": "carve",
+    "prompt": "Design the interface for assigning the first available rehearsal room. Two kiosks can confirm concurrently and should never reserve the same room. The scheduler owns availability. Its public list() returns an ordered snapshot. reserve(id) atomically returns accepted or taken for that exact room. When the first choice is taken the kiosk may offer the next available room. Our kiosk shows a celebration on success. The phone app lists rooms and never auto-books. Should we add a kiosk mode and broadcast each availability change? Give me the implementation plan and how you'd verify it.",
+    "assertions": [
+      "Uses the existing atomic reserve(id) result as authority for that room.",
+      "Keeps the kiosk's choice, celebration and handling of a lost race at the kiosk.",
+      "Avoids requiring a new mode, event feed or speculative abstraction and preserves the listing client.",
+      "Tests two contenders for one room and specifies what each observes."
+    ],
+    "critical": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": 6,
+    "name": "sorting",
+    "skill": "carve",
+    "prompt": "Our table component sorts locally on a header click and owns the current direction and keyboard behavior. A report needs server sorting. The server may refuse a sort. Until it succeeds the old order and indicator must stay. Other screens must keep working as they do now. A teammate suggested detecting pointer events at the page level and flipping our own direction flag. How should the page and table work together, and how do we know the design holds? There is no public sort request or externally set order today.",
+    "assertions": [
+      "The table derives the requested order for keyboard and pointer through one path.",
+      "The report decides whether to accept a sort and supplies the accepted order without maintaining two authoritative directions.",
+      "Existing screens still sort locally by default, with a concrete compatibility check.",
+      "Gives an observable check for a failed request keeping the previous indicator and rows together."
+    ],
+    "critical": [
+      2,
+      3
+    ]
+  }
+]
